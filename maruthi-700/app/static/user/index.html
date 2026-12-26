@@ -10,7 +10,7 @@
     --gold: #10b981;
     --gold-dark: #047857;
     --gold-light: #d1fae5;
-    --ink: #0a 1128;
+    --ink: #0a1128;
     --muted: #52607a;
     --bg: #eef2ff;
     --card: #ffffff;
@@ -45,6 +45,101 @@
   }
 
   .hide { display: none !important; }
+
+  /* Auth / Login & Register */
+  .auth {
+    min-height: 100vh;
+    padding: 28px 18px 40px;
+    background: linear-gradient(160deg, var(--surface-dark) 0%, #0f172a 55%, #0f766e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .hero {
+    text-align: center;
+    color: #f8fafc;
+  }
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+  }
+  .hero p {
+    margin-top: 4px;
+    color: #99f6e4;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+  .box {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .tabs button {
+    border: none;
+    background: transparent;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tabs button.on {
+    background: var(--ink);
+    color: #5eead4;
+  }
+  .auth form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .auth label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .auth input {
+    width: 100%;
+    padding: 12px 13px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+  }
+  .auth input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .btn-gold {
+    margin-top: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  }
 
   /* Header */
   .top {
@@ -136,7 +231,7 @@
     color: var(--ink);
   }
 
-  /* 2. Scrolling Ticker Strip (Refer and Earn 200) */
+  /* Scrolling Ticker Strip (Refer and Earn 200) */
   .ticker-wrap {
     margin: 4px 16px 14px;
     background: linear-gradient(90deg, #0a1128 0%, #132247 100%);
@@ -176,7 +271,7 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* 3. Section Pill Tabs (Main Markets & Result) */
+  /* Section Pill Tabs (Main Markets & Result) */
   .sec-tabs {
     margin: 0 16px 12px;
     display: flex;
@@ -245,7 +340,7 @@
     margin-top: 4px;
   }
 
-  /* 5. Blinking / Pulsing Status Badge */
+  /* Blinking / Pulsing Status Badge */
   .badge {
     display: inline-flex;
     align-items: center;
@@ -295,7 +390,7 @@
     box-shadow: none;
   }
 
-  /* 5. Alternating Timing Line (flips every 3s) */
+  /* Alternating Timing Line (flips every 3s) */
   .m-times {
     margin-top: 9px;
     padding-top: 8px;
@@ -443,7 +538,7 @@
     text-align: center;
   }
 
-  /* 6. Closed Market Timing Modal */
+  /* Closed Market Timing Modal */
   .modal {
     position: fixed;
     inset: 0;
@@ -603,9 +698,40 @@
 <body>
 <div class="wrap">
 
+  <!-- AUTH: LOGIN & REGISTER -->
+  <section id="authPage" class="auth">
+    <div class="hero">
+      <h1>HANUMAN 800</h1>
+      <p>Main Markets</p>
+    </div>
+    <div class="box">
+      <div class="tabs">
+        <button id="tLogin" class="on" type="button">Login</button>
+        <button id="tReg" type="button">Register</button>
+      </div>
+      <form id="fLogin">
+        <label for="lMob">Mobile number</label>
+        <input id="lMob" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number">
+        <label for="lPw">Password</label>
+        <input id="lPw" type="password" required placeholder="Enter password">
+        <button class="btn-gold" type="submit">Login</button>
+      </form>
+      <form id="fReg" class="hide">
+        <label for="rName">Full name</label>
+        <input id="rName" required maxlength="100" placeholder="Enter your name">
+        <label for="rMob">Mobile number</label>
+        <input id="rMob" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number">
+        <label for="rMail">Email (optional)</label>
+        <input id="rMail" type="email" maxlength="200" placeholder="you@example.com">
+        <label for="rPw">Password</label>
+        <input id="rPw" type="password" minlength="4" required placeholder="At least 4 characters">
+        <button class="btn-gold" type="submit">Create Account</button>
+      </form>
+    </div>
+  </section>
+
   <!-- HOME / RESULT SCREEN -->
-  <section id="homePage">
-    <!-- 1. Header & Quick Actions -->
+  <section id="homePage" class="hide">
     <header class="top">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
       <div class="brand"><span>HANUMAN</span> 800</div>
@@ -629,7 +755,6 @@
       </div>
     </div>
 
-    <!-- 2. Scrolling Ticker Strip -->
     <div class="ticker-wrap" aria-label="Announcement ticker">
       <div class="ticker-track">
         <span class="ticker-item"><span class="ticker-dot">📢</span> Refer and Earn 200</span>
@@ -641,20 +766,16 @@
       </div>
     </div>
 
-    <!-- 3. Section Pill Tabs -->
     <div class="sec-tabs">
       <button type="button" class="sec-tab on" id="tabMarkets">Main Markets</button>
       <button type="button" class="sec-tab" id="tabResult">Result</button>
     </div>
 
-    <!-- Main Markets List -->
     <div class="markets" id="marketList"></div>
-
-    <!-- Dedicated Result Page View -->
     <div class="markets hide" id="resultList"></div>
   </section>
 
-  <!-- 7. DEPOSIT VIEW (Fixed Presets) -->
+  <!-- DEPOSIT VIEW -->
   <section id="depPage" class="hide">
     <header class="subhead">
       <button class="back" id="depBack" type="button">←</button>
@@ -663,8 +784,8 @@
     <div class="pad">
       <div class="u-strip">
         <div>
-          <b>@DemoUser</b>
-          <span>+91 9876543210</span>
+          <b id="dName">@DemoUser</b>
+          <span id="dMob">+91 9876543210</span>
         </div>
         <div style="text-align:right">
           <small>Available Balance</small>
@@ -674,7 +795,6 @@
 
       <input id="dAmt" class="amt-big" type="number" min="300" value="300" placeholder="₹ 300">
 
-      <!-- Duplicate 300 replaced with 700 -->
       <div class="presets" id="presets">
         <button type="button" class="preset on" data-amt="300">₹300</button>
         <button type="button" class="preset" data-amt="500">₹500</button>
@@ -690,7 +810,7 @@
     </div>
   </section>
 
-  <!-- 6. CLOSED MARKET TIMING POPUP MODAL -->
+  <!-- CLOSED MARKET TIMING POPUP MODAL -->
   <div class="modal hide" id="closedModal">
     <div class="modal-box">
       <div class="cm-head">
@@ -698,7 +818,7 @@
         <button type="button" class="cm-close" id="cmCloseBtn">✕</button>
       </div>
       <div class="cm-sub">
-        <span id="cmDate">📅 Monday 21 Dec 2026</span>
+        <span id="cmDate">📅 Saturday 26 Dec 2026</span>
         <span class="cm-pill" id="cmBadge">Closed for Today</span>
       </div>
       <table class="cm-table">
@@ -727,12 +847,12 @@
   </div>
 
   <!-- Bottom Nav -->
-  <nav class="bnav" id="bnav">
+  <nav class="bnav hide" id="bnav">
     <button type="button" data-toast="History view (demo)"><span>📜</span>HISTORY</button>
     <button type="button" data-toast="Passbook view (demo)"><span>📒</span>PASSBOOK</button>
     <button type="button" class="on" id="navHome"><span>🏠</span>HOME</button>
     <button type="button" id="navFunds"><span>₹</span>FUNDS</button>
-    <button type="button" data-toast="WhatsApp support (demo)"><span>💬</span>SUPPORT</button>
+    <button type="button" id="navLogout"><span>🚪</span>LOGOUT</button>
   </nav>
 
   <div id="toast" role="status"></div>
@@ -764,13 +884,13 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('on'), 2300);
 }
 
-// 4. Internal 24-hour comparison math
+// Internal 24-hour comparison math
 function toMin(hhmm) {
   const [h, m] = hhmm.split(':').map(Number);
   return h * 60 + m;
 }
 
-// 4. 12-hour AM/PM formatter for UI display
+// 12-hour AM/PM formatter for display
 function fmt12(hhmm) {
   let [h, m] = hhmm.split(':').map(Number);
   const ampm = h >= 12 ? 'PM' : 'AM';
@@ -796,6 +916,43 @@ function getMarketState(m) {
   }
   return { open: false, label: 'CLOSED' };
 }
+
+function showPage(id) {
+  ['authPage', 'homePage', 'depPage'].forEach(p => $(p).classList.toggle('hide', p !== id));
+  $('bnav').classList.toggle('hide', id === 'authPage');
+  window.scrollTo(0, 0);
+}
+
+function authTab(mode) {
+  const isLogin = mode === 'login';
+  $('tLogin').classList.toggle('on', isLogin);
+  $('tReg').classList.toggle('on', !isLogin);
+  $('fLogin').classList.toggle('hide', !isLogin);
+  $('fReg').classList.toggle('hide', isLogin);
+}
+$('tLogin').onclick = () => authTab('login');
+$('tReg').onclick = () => authTab('register');
+
+$('fLogin').onsubmit = e => {
+  e.preventDefault();
+  const mob = $('lMob').value.trim();
+  if (!/^\d{10}$/.test(mob)) return toast('Enter a 10-digit mobile number');
+  $('dName').textContent = '@User_' + mob.slice(-4);
+  $('dMob').textContent = '+91 ' + mob;
+  toast('Logged in (demo)');
+  showPage('homePage');
+};
+
+$('fReg').onsubmit = e => {
+  e.preventDefault();
+  const name = $('rName').value.trim();
+  const mob = $('rMob').value.trim();
+  if (!/^\d{10}$/.test(mob)) return toast('Enter a 10-digit mobile number');
+  $('dName').textContent = '@' + name.replace(/\s+/g, '');
+  $('dMob').textContent = '+91 ' + mob;
+  toast('Account created (demo)');
+  showPage('homePage');
+};
 
 let showResultsLine = false;
 
@@ -845,7 +1002,6 @@ function renderResultsPage() {
   `).join('');
 }
 
-// Alternate timing line every 3 seconds with smooth fade
 setInterval(() => {
   showResultsLine = !showResultsLine;
   document.querySelectorAll('.time-flip').forEach(el => el.classList.add('fading'));
@@ -854,7 +1010,6 @@ setInterval(() => {
   }, 250);
 }, 3000);
 
-// 6. Closed market popup modal handler
 function openClosedModal(m) {
   const today = new Date().toLocaleDateString('en-IN', {
     weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
@@ -886,7 +1041,6 @@ $('closedModal').onclick = e => {
   if (e.target.id === 'closedModal') $('closedModal').classList.add('hide');
 };
 
-// 3. Tabs: Main Markets / Result
 function switchTab(tab) {
   const isRes = tab === 'result';
   $('tabMarkets').classList.toggle('on', !isRes);
@@ -897,16 +1051,11 @@ function switchTab(tab) {
 $('tabMarkets').onclick = () => switchTab('markets');
 $('tabResult').onclick = () => switchTab('result');
 
-// 7. Deposit view toggle & presets
-function showPage(id) {
-  $('homePage').classList.toggle('hide', id !== 'homePage');
-  $('depPage').classList.toggle('hide', id !== 'depPage');
-  window.scrollTo(0, 0);
-}
 $('goDep').onclick = () => showPage('depPage');
 $('navFunds').onclick = () => showPage('depPage');
 $('depBack').onclick = () => showPage('homePage');
 $('navHome').onclick = () => { showPage('homePage'); switchTab('markets'); };
+$('navLogout').onclick = () => { authTab('login'); showPage('authPage'); toast('Logged out (demo)'); };
 
 $('presets').onclick = e => {
   const b = e.target.closest('.preset');
@@ -924,6 +1073,7 @@ document.querySelectorAll('[data-toast]').forEach(btn => {
 
 renderMarkets();
 renderResultsPage();
+showPage('authPage');
 </script>
 </body>
 </html>
