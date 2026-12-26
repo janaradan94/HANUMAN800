@@ -34,7 +34,7 @@ MAX_MONEY = Decimal("10000000")   # 1 crore per entry
 
 pool = ConnectionPool(DATABASE_URL, min_size=1, max_size=10, kwargs={"row_factory": dict_row}, open=True)
 # Two separate apps share this code and the database:
-#   user_app  -> customers (also mounts admin_app at /admin)
+#   user_app  -> customers (also mounts admin_app at /admin and exposes /api/admin/* for standalone admin host)
 #   admin_app -> standalone admin app (can also run as its own Render service)
 user_api = APIRouter()
 admin_api = APIRouter()
@@ -388,22 +388,28 @@ admin_api.add_api_route("/api/health", health)
 STATIC = Path(__file__).parent / "static"
 
 cors_raw = os.environ.get("CORS_ORIGINS", "").strip()
-cors_origins = [o.strip() for o in cors_raw.split(",") if o.strip()] if cors_raw else ["*"]
+default_origins = [
+    "https://hanuman800-admin.onrender.com",
+    "https://hanuman800-1.onrender.com",
+]
+cors_origins = [o.strip().rstrip("/") for o in cors_raw.split(",") if o.strip()] if cors_raw else default_origins
+allow_all = "*" in cors_origins
 
 user_app = FastAPI(title="DC SARA777 - User API", version="1.0.0")
 user_app.add_middleware(
     CORSMiddleware,
-    allow_origins=cors_origins,
-    allow_credentials=cors_origins != ["*"],
+    allow_origins=["*"] if allow_all else cors_origins,
+    allow_credentials=not allow_all,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 user_app.include_router(user_api)
+user_app.include_router(admin_api)
 user_app.mount("/admin", admin_app := FastAPI(title="DC SARA777 - Admin API", version="1.0.0"))
 admin_app.add_middleware(
     CORSMiddleware,
-    allow_origins=cors_origins,
-    allow_credentials=cors_origins != ["*"],
+    allow_origins=["*"] if allow_all else cors_origins,
+    allow_credentials=not allow_all,
     allow_methods=["*"],
     allow_headers=["*"],
 )
