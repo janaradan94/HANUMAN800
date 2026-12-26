@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>HANUMAN 800 — Interactive Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #10b981;
+    --gold-dark: #047857;
+    --gold-light: #d1fae5;
+    --ink: #0a 1128;
+    --muted: #52607a;
+    --bg: #eef2ff;
+    --card: #ffffff;
+    --ok: #059669;
+    --ok-bg: #a7f3d0;
+    --bad: #e11d48;
+    --bad-bg: #ffe4e6;
+    --accent: #06b6d4;
+    --surface-dark: #070d1f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--surface-dark);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    padding-bottom: 84px;
+    box-shadow: 0 0 44px rgba(6, 182, 212, 0.22);
+    overflow-x: hidden;
+  }
+
+  .hide { display: none !important; }
+
+  /* Header */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(15, 118, 110, 0.35);
+  }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(10, 17, 40, 0.18);
+    color: #f0fdfa;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .brand {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #f8fafc;
+  }
+  .brand span {
+    background: var(--ink);
+    color: #5eead4;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+  .bal-pill {
+    background: var(--ink);
+    color: #99f6e4;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid rgba(94, 234, 212, 0.35);
+  }
+
+  /* Quick Actions */
+  .qa-wrap {
+    padding: 14px 16px 10px;
+    background: linear-gradient(180deg, #0d9488 0%, #cbd5e1 45%, var(--bg) 100%);
+  }
+  .qa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .qa-btn {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(10, 17, 40, 0.08);
+    transition: transform 0.15s ease;
+  }
+  .qa-btn:active { transform: scale(0.96); }
+  .qa-btn .circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%);
+    color: #2dd4bf;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .qa-btn span {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* 2. Scrolling Ticker Strip (Refer and Earn 200) */
+  .ticker-wrap {
+    margin: 4px 16px 14px;
+    background: linear-gradient(90deg, #0a1128 0%, #132247 100%);
+    color: #ccfbf1;
+    border-radius: 999px;
+    padding: 8px 0;
+    overflow: hidden;
+    position: relative;
+    border: 1.5px solid #14b8a6;
+    box-shadow: 0 3px 14px rgba(20, 184, 166, 0.25);
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 14s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 32px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+  }
+  .ticker-dot {
+    color: #2dd4bf;
+    font-size: 15px;
+    line-height: 1;
+  }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* 3. Section Pill Tabs (Main Markets & Result) */
+  .sec-tabs {
+    margin: 0 16px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .sec-tab {
+    flex: 1;
+    border: 1.5px solid #a5b4fc;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  .sec-tab.on {
+    background: linear-gradient(135deg, var(--ink) 0%, #1e3a8a 100%);
+    color: #5eead4;
+    border-color: var(--ink);
+    box-shadow: 0 4px 12px rgba(10, 17, 40, 0.22);
+  }
+
+  /* Market Cards */
+  .markets {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .mcard {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 13px 14px;
+    border-left: 5px solid var(--ok);
+    box-shadow: 0 3px 12px rgba(10, 17, 40, 0.07);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .mcard:active { transform: scale(0.985); }
+  .mcard.closed { border-left-color: var(--bad); }
+
+  .m-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .m-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .m-res {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* 5. Blinking / Pulsing Status Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: #065f46;
+    text-transform: uppercase;
+  }
+  .badge.closed {
+    background: var(--bad-bg);
+    color: #9f1239;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    animation: dot-blink 1.1s ease-in-out infinite;
+  }
+  .badge.closed .pulse-dot {
+    background: var(--bad);
+  }
+  @keyframes dot-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.75); }
+  }
+
+  .play-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    color: #f8fafc;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+  }
+  .play-btn.closed {
+    background: #e2e8f0;
+    color: #64748b;
+    box-shadow: none;
+  }
+
+  /* 5. Alternating Timing Line (flips every 3s) */
+  .m-times {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .time-flip {
+    transition: opacity 0.28s ease;
+    opacity: 1;
+  }
+  .time-flip.fading {
+    opacity: 0;
+  }
+
+  /* Result Page Cards */
+  .res-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 13px 14px;
+    border-left: 5px solid var(--accent);
+    box-shadow: 0 3px 12px rgba(10, 17, 40, 0.07);
+  }
+  .res-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .res-digits {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: 1.2px;
+    margin: 6px 0 8px;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .res-pill {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0c4a6e;
+  }
+  .res-pill b {
+    display: block;
+    color: var(--ink);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+
+  /* Subhead & Deposit View */
+  .subhead {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(10, 17, 40, 0.18);
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .subhead h2 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #f8fafc;
+  }
+  .pad { padding: 16px; }
+  .u-strip {
+    background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border: 1px solid rgba(45, 212, 191, 0.25);
+  }
+  .u-strip small { color: #94a3b8; font-size: 11px; display: block; }
+  .u-strip span { color: #99f6e4; font-size: 12px; display: block; margin-top: 2px; }
+  .amt-big {
+    width: 100%;
+    font-size: 26px;
+    font-weight: 900;
+    text-align: center;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid #94a3b8;
+    background: #fff;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .preset {
+    padding: 11px 6px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .preset.on {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--gold-dark);
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.28);
+  }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px dashed #94a3b8;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* 6. Closed Market Timing Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 13, 31, 0.72);
+    backdrop-filter: blur(3px);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    z-index: 60;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    animation: pop 0.18s ease-out;
+  }
+  @keyframes pop {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .cm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+  }
+  .cm-head h3 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold-dark);
+  }
+  .cm-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .cm-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .cm-pill {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .cm-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 16px;
+    font-size: 13px;
+  }
+  .cm-table th {
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .cm-table td {
+    padding: 11px 6px;
+    border-bottom: 1px solid #f1f5f9;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cm-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+  }
+  .btn-ok {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  }
+
+  /* Bottom Nav */
+  .bnav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-top: 1px solid #cbd5e1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px 8px;
+    z-index: 25;
+  }
+  .bnav button {
+    border: none;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #64748b;
+    cursor: pointer;
+  }
+  .bnav button span { font-size: 18px; }
+  .bnav button.on { color: var(--gold-dark); }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 78px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: #99f6e4;
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  #toast.on {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HOME / RESULT SCREEN -->
+  <section id="homePage">
+    <!-- 1. Header & Quick Actions -->
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+      <div class="brand"><span>HANUMAN</span> 800</div>
+      <div class="bal-pill">₹1,250.00</div>
+    </header>
+
+    <div class="qa-wrap">
+      <div class="qa-grid">
+        <button class="qa-btn" id="goDep" type="button">
+          <div class="circle">＋</div>
+          <span>Deposit</span>
+        </button>
+        <button class="qa-btn" id="goWd" type="button">
+          <div class="circle">－</div>
+          <span>Withdraw</span>
+        </button>
+        <button class="qa-btn" id="goWa" type="button">
+          <div class="circle">💬</div>
+          <span>WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Scrolling Ticker Strip -->
+    <div class="ticker-wrap" aria-label="Announcement ticker">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot">📢</span> Refer and Earn 200</span>
+        <span class="ticker-item"><span class="ticker-dot">•</span> 📢 Refer and Earn 200</span>
+        <span class="ticker-item"><span class="ticker-dot">•</span> 📢 Refer and Earn 200</span>
+        <span class="ticker-item"><span class="ticker-dot">•</span> 📢 Refer and Earn 200</span>
+        <span class="ticker-item"><span class="ticker-dot">•</span> 📢 Refer and Earn 200</span>
+        <span class="ticker-item"><span class="ticker-dot">•</span> 📢 Refer and Earn 200</span>
+      </div>
+    </div>
+
+    <!-- 3. Section Pill Tabs -->
+    <div class="sec-tabs">
+      <button type="button" class="sec-tab on" id="tabMarkets">Main Markets</button>
+      <button type="button" class="sec-tab" id="tabResult">Result</button>
+    </div>
+
+    <!-- Main Markets List -->
+    <div class="markets" id="marketList"></div>
+
+    <!-- Dedicated Result Page View -->
+    <div class="markets hide" id="resultList"></div>
+  </section>
+
+  <!-- 7. DEPOSIT VIEW (Fixed Presets) -->
+  <section id="depPage" class="hide">
+    <header class="subhead">
+      <button class="back" id="depBack" type="button">←</button>
+      <h2>Add Fund</h2>
+    </header>
+    <div class="pad">
+      <div class="u-strip">
+        <div>
+          <b>@DemoUser</b>
+          <span>+91 9876543210</span>
+        </div>
+        <div style="text-align:right">
+          <small>Available Balance</small>
+          <b>₹1,250.00</b>
+        </div>
+      </div>
+
+      <input id="dAmt" class="amt-big" type="number" min="300" value="300" placeholder="₹ 300">
+
+      <!-- Duplicate 300 replaced with 700 -->
+      <div class="presets" id="presets">
+        <button type="button" class="preset on" data-amt="300">₹300</button>
+        <button type="button" class="preset" data-amt="500">₹500</button>
+        <button type="button" class="preset" data-amt="700">₹700</button>
+        <button type="button" class="preset" data-amt="400">₹400</button>
+        <button type="button" class="preset" data-amt="1000">₹1,000</button>
+        <button type="button" class="preset" data-amt="2000">₹2,000</button>
+      </div>
+
+      <div class="note">
+        Fixed preset list: <b>₹300, ₹500, ₹700, ₹400, ₹1,000, ₹2,000</b> (second ₹300 updated to ₹700).
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CLOSED MARKET TIMING POPUP MODAL -->
+  <div class="modal hide" id="closedModal">
+    <div class="modal-box">
+      <div class="cm-head">
+        <h3 id="cmTitle">SRIDEVI</h3>
+        <button type="button" class="cm-close" id="cmCloseBtn">✕</button>
+      </div>
+      <div class="cm-sub">
+        <span id="cmDate">📅 Monday 21 Dec 2026</span>
+        <span class="cm-pill" id="cmBadge">Closed for Today</span>
+      </div>
+      <table class="cm-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Bid Last Time</th>
+            <th>Result Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Open</td>
+            <td><span class="cm-time">🕒 <span id="cmOpenBid">11:30 AM</span></span></td>
+            <td><span class="cm-time">🕒 <span id="cmOpenRes">11:35 AM</span></span></td>
+          </tr>
+          <tr>
+            <td>Close</td>
+            <td><span class="cm-time">🕒 <span id="cmCloseBid">12:30 PM</span></span></td>
+            <td><span class="cm-time">🕒 <span id="cmCloseRes">12:35 PM</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn-ok" id="cmOkBtn">OK</button>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bnav" id="bnav">
+    <button type="button" data-toast="History view (demo)"><span>📜</span>HISTORY</button>
+    <button type="button" data-toast="Passbook view (demo)"><span>📒</span>PASSBOOK</button>
+    <button type="button" class="on" id="navHome"><span>🏠</span>HOME</button>
+    <button type="button" id="navFunds"><span>₹</span>FUNDS</button>
+    <button type="button" data-toast="WhatsApp support (demo)"><span>💬</span>SUPPORT</button>
+  </nav>
+
+  <div id="toast" role="status"></div>
+</div>
+
+<script>
+const MARKETS = [
+  { name: "SRIDEVI",          start: "06:00", bidEnd1: "11:30", res1: "11:35", open2: "11:35", close2: "12:30", res2: "12:35", days: "MON-SAT", res: "268-60-190" },
+  { name: "TIME BAZAR",       start: "06:00", bidEnd1: "12:55", res1: "13:05", open2: "13:05", close2: "13:55", res2: "14:05", days: "MON-SAT", res: "449-70-488" },
+  { name: "MADHUR DAY",       start: "06:00", bidEnd1: "13:25", res1: "13:30", open2: "13:30", close2: "14:20", res2: "14:25", days: "ALL DAY", res: "599-38-378" },
+  { name: "RAJDHANI DAY",     start: "06:00", bidEnd1: "15:15", res1: "15:20", open2: "15:20", close2: "17:15", res2: "17:20", days: "MON-SAT", res: "***_**_***" },
+  { name: "MILAN DAY",        start: "06:00", bidEnd1: "15:00", res1: "15:05", open2: "15:05", close2: "17:00", res2: "17:05", days: "MON-SAT", res: "***_**_***" },
+  { name: "KALYAN",           start: "06:00", bidEnd1: "15:25", res1: "15:30", open2: "15:30", close2: "17:30", res2: "17:35", days: "MON-SAT", res: "***_**_***" },
+  { name: "SRIDEVI NIGHT",    start: "14:00", bidEnd1: "19:10", res1: "19:15", open2: "19:15", close2: "20:10", res2: "20:15", days: "ALL DAY", res: "138-21-470" },
+  { name: "MADHUR NIGHT",     start: "14:00", bidEnd1: "20:25", res1: "20:30", open2: "20:30", close2: "22:25", res2: "22:30", days: "MON-SAT", res: "***_**_***" },
+  { name: "MILAN NIGHT",      start: "14:00", bidEnd1: "20:55", res1: "21:05", open2: "21:05", close2: "22:55", res2: "23:05", days: "MON-SAT", res: "***_**_***" },
+  { name: "RAJDHANI NIGHT",   start: "14:00", bidEnd1: "21:35", res1: "21:40", open2: "21:40", close2: "23:35", res2: "23:40", days: "MON-FRI", res: "***_**_***" },
+  { name: "KALYAN NIGHT",     start: "14:00", bidEnd1: "21:40", res1: "21:45", open2: "21:45", close2: "23:40", res2: "23:45", days: "MON-FRI", res: "***_**_***" },
+  { name: "MAIN BAZAR",       start: "14:00", bidEnd1: "21:55", res1: "22:00", open2: "22:00", close2: "23:54", res2: "23:59", days: "MON-FRI", res: "***_**_***" }
+];
+
+const $ = id => document.getElementById(id);
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2300);
+}
+
+// 4. Internal 24-hour comparison math
+function toMin(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+}
+
+// 4. 12-hour AM/PM formatter for UI display
+function fmt12(hhmm) {
+  let [h, m] = hhmm.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+}
+
+function isMarketDayActive(days) {
+  const d = new Date().getDay();
+  if (days === 'ALL DAY') return true;
+  if (days === 'MON-SAT') return d >= 1 && d <= 6;
+  if (days === 'MON-FRI') return d >= 1 && d <= 5;
+  return false;
+}
+
+function getMarketState(m) {
+  if (!isMarketDayActive(m.days)) return { open: false, label: 'CLOSED' };
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const s = toMin(m.start), b1 = toMin(m.bidEnd1), o2 = toMin(m.open2), c2 = toMin(m.close2);
+  if ((mins >= s && mins < b1) || (mins >= o2 && mins < c2)) {
+    return { open: true, label: 'OPEN' };
+  }
+  return { open: false, label: 'CLOSED' };
+}
+
+let showResultsLine = false;
+
+function renderMarkets() {
+  $('marketList').innerHTML = MARKETS.map((m, idx) => {
+    const st = getMarketState(m);
+    const closedCls = st.open ? '' : 'closed';
+    const timeText = showResultsLine
+      ? `◷ Open Results: ${fmt12(m.res1)} • Close Results: ${fmt12(m.res2)}`
+      : `◷ Open Bid: ${fmt12(m.bidEnd1)} • Close Bid: ${fmt12(m.close2)}`;
+    return `
+      <div class="mcard ${closedCls}" data-idx="${idx}">
+        <div class="m-top">
+          <div>
+            <div class="m-name">
+              ${m.name}
+              <span class="badge ${closedCls}">
+                <span class="pulse-dot"></span>${st.label}
+              </span>
+            </div>
+            <div class="m-res">${m.res}</div>
+          </div>
+          <button type="button" class="play-btn ${closedCls}">${st.open ? '▶ PLAY' : 'CLOSED'}</button>
+        </div>
+        <div class="m-times">
+          <span class="time-flip">${timeText}</span>
+          <span>• ${m.days}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderResultsPage() {
+  $('resultList').innerHTML = MARKETS.map(m => `
+    <div class="res-card">
+      <div class="res-head">
+        <div class="m-name">${m.name}</div>
+        <span class="badge"><span class="pulse-dot"></span>${m.days}</span>
+      </div>
+      <div class="res-digits">${m.res}</div>
+      <div class="res-grid">
+        <div class="res-pill">Open Result<b>${fmt12(m.res1)}</b></div>
+        <div class="res-pill">Close Result<b>${fmt12(m.res2)}</b></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Alternate timing line every 3 seconds with smooth fade
+setInterval(() => {
+  showResultsLine = !showResultsLine;
+  document.querySelectorAll('.time-flip').forEach(el => el.classList.add('fading'));
+  setTimeout(() => {
+    renderMarkets();
+  }, 250);
+}, 3000);
+
+// 6. Closed market popup modal handler
+function openClosedModal(m) {
+  const today = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+  });
+  $('cmTitle').textContent = m.name;
+  $('cmDate').textContent = '📅 ' + today;
+  $('cmOpenBid').textContent = fmt12(m.bidEnd1);
+  $('cmOpenRes').textContent = fmt12(m.res1);
+  $('cmCloseBid').textContent = fmt12(m.close2);
+  $('cmCloseRes').textContent = fmt12(m.res2);
+  $('closedModal').classList.remove('hide');
+}
+
+$('marketList').onclick = e => {
+  const card = e.target.closest('.mcard');
+  if (!card) return;
+  const m = MARKETS[+card.dataset.idx];
+  const st = getMarketState(m);
+  if (!st.open) {
+    openClosedModal(m);
+  } else {
+    toast(`${m.name} is OPEN — Bid screen would open!`);
+  }
+};
+
+$('cmCloseBtn').onclick = () => $('closedModal').classList.add('hide');
+$('cmOkBtn').onclick = () => $('closedModal').classList.add('hide');
+$('closedModal').onclick = e => {
+  if (e.target.id === 'closedModal') $('closedModal').classList.add('hide');
+};
+
+// 3. Tabs: Main Markets / Result
+function switchTab(tab) {
+  const isRes = tab === 'result';
+  $('tabMarkets').classList.toggle('on', !isRes);
+  $('tabResult').classList.toggle('on', isRes);
+  $('marketList').classList.toggle('hide', isRes);
+  $('resultList').classList.toggle('hide', !isRes);
+}
+$('tabMarkets').onclick = () => switchTab('markets');
+$('tabResult').onclick = () => switchTab('result');
+
+// 7. Deposit view toggle & presets
+function showPage(id) {
+  $('homePage').classList.toggle('hide', id !== 'homePage');
+  $('depPage').classList.toggle('hide', id !== 'depPage');
+  window.scrollTo(0, 0);
+}
+$('goDep').onclick = () => showPage('depPage');
+$('navFunds').onclick = () => showPage('depPage');
+$('depBack').onclick = () => showPage('homePage');
+$('navHome').onclick = () => { showPage('homePage'); switchTab('markets'); };
+
+$('presets').onclick = e => {
+  const b = e.target.closest('.preset');
+  if (!b) return;
+  document.querySelectorAll('.preset').forEach(x => x.classList.toggle('on', x === b));
+  $('dAmt').value = b.dataset.amt;
+};
+
+$('menuBtn').onclick = () => toast('Drawer menu (demo)');
+$('goWd').onclick = () => toast('Withdraw view (demo)');
+$('goWa').onclick = () => toast('WhatsApp support (demo)');
+document.querySelectorAll('[data-toast]').forEach(btn => {
+  btn.onclick = () => toast(btn.dataset.toast);
+});
+
+renderMarkets();
+renderResultsPage();
+</script>
+</body>
+</html>
