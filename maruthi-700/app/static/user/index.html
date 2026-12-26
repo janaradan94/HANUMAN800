@@ -84,11 +84,12 @@
   .brand span { background: var(--ink); color: #5eead4; padding: 2px 7px; border-radius: 6px; margin-right: 4px; }
   .bal-pill { background: var(--ink); color: #99f6e4; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; white-space: nowrap; border: 1px solid rgba(94, 234, 212, 0.35); }
 
-  .qa-wrap { padding: 14px 16px 10px; background: linear-gradient(180deg, #0d9488 0%, #cbd5e1 45%, var(--bg) 100%); }
-  .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .qa-btn { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(10, 17, 40, 0.08); }
-  .qa-btn .circle { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%); color: #2dd4bf; display: grid; place-items: center; font-size: 18px; font-weight: 900; }
-  .qa-btn span { font-size: 12px; font-weight: 800; color: var(--ink); }
+  .qa-wrap { padding: 14px 12px 10px; background: linear-gradient(180deg, #0d9488 0%, #cbd5e1 45%, var(--bg) 100%); }
+  .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .qa-btn { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; box-shadow: 0 4px 12px rgba(10, 17, 40, 0.08); text-decoration: none; }
+  .qa-btn .circle { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%); color: #2dd4bf; display: grid; place-items: center; font-size: 16px; font-weight: 900; }
+  .qa-btn.wa .circle { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: #fff; }
+  .qa-btn span { font-size: 11px; font-weight: 800; color: var(--ink); white-space: nowrap; }
 
   .ticker-wrap { margin: 4px 16px 14px; background: linear-gradient(90deg, #0a1128 0%, #132247 100%); color: #ccfbf1; border-radius: 999px; padding: 8px 0; overflow: hidden; border: 1.5px solid #14b8a6; }
   .ticker-track { display: flex; width: max-content; animation: ticker-scroll 14s linear infinite; }
@@ -140,6 +141,7 @@
   .card-box input, .card-box select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 600; }
   .qr-box { text-align: center; }
   .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; margin: 0 auto; display: block; }
+  .btn-upi { width: 100%; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28); }
   .hist-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
   .hist-item small { color: var(--muted); display: block; }
   .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
@@ -213,6 +215,7 @@
         <button class="qa-btn" id="goDep" type="button"><div class="circle">＋</div><span>Deposit</span></button>
         <button class="qa-btn" id="goWd" type="button"><div class="circle">－</div><span>Withdraw</span></button>
         <button class="qa-btn" id="goHist" type="button"><div class="circle">📜</div><span>Orders</span></button>
+        <button class="qa-btn wa" id="goWa" type="button"><div class="circle">💬</div><span>WhatsApp</span></button>
       </div>
     </div>
 
@@ -248,6 +251,8 @@
       <div class="card-box qr-box">
         <div id="qrWrap">Loading scanner...</div>
         <div id="upiWrap" style="font-weight:800;font-size:13px"></div>
+        <button class="btn-upi" id="payUpiBtn" type="button">Pay via PhonePe / UPI</button>
+        <small style="color:var(--muted);font-size:11.5px">Opens your UPI app with amount &amp; UPI ID, then enter UTR below.</small>
       </div>
       <form class="card-box" id="fDep">
         <input id="dAmt" class="amt-big" type="number" min="1" step="0.01" value="300" required>
@@ -476,6 +481,7 @@ function renderAll() {
     ? `<img alt="UPI QR" src="${esc(state.qr)}">`
     : `<div style="padding:18px;color:var(--muted);font-size:13px">No QR uploaded yet</div>`;
   $("upiWrap").textContent = state.upi ? "UPI: " + state.upi : "";
+  $("payUpiBtn").disabled = !(state.upi || "").trim();
 
   $("depHist").innerHTML = (state.deps || []).map(d =>
     `<div class="hist-item"><div><b>${rs(d.amt)}</b><small>UTR: ${esc(d.utr)} · ${when(d.at)}</small></div><span class="st ${esc(d.st)}">${esc(d.st)}</span></div>`
@@ -496,6 +502,22 @@ async function loadState() {
   const s = await api("/api/me/state");
   state = { ...state, ...s };
   renderAll();
+}
+
+function openUpiPayment() {
+  const upiId = (state.upi || "").trim();
+  const amtNum = Number($("dAmt").value);
+  if (!upiId) return toast("UPI ID is not set by admin yet");
+  if (!(amtNum > 0)) return toast("Enter a valid amount");
+
+  const params = new URLSearchParams({
+    pa: upiId,
+    pn: "HANUMAN 800",
+    am: amtNum.toFixed(2),
+    cu: "INR",
+    tn: "Wallet Deposit"
+  });
+  window.location.href = `upi://pay?${params.toString()}`;
 }
 
 $("tLogin").onclick = () => { $("tLogin").classList.add("on"); $("tReg").classList.remove("on"); $("fLogin").classList.remove("hide"); $("fReg").classList.add("hide"); };
@@ -564,6 +586,8 @@ $("fBid").onsubmit = async e => {
   } catch (err) { toast(err.message); }
 };
 
+$("payUpiBtn").onclick = openUpiPayment;
+
 $("fDep").onsubmit = async e => {
   e.preventDefault();
   try {
@@ -619,6 +643,7 @@ $("goDep").onclick = () => showPage("depPage");
 $("navFunds").onclick = () => showPage("depPage");
 $("goWd").onclick = () => showPage("wdPage");
 $("goHist").onclick = () => openHistory("orders");
+$("goWa").onclick = () => window.open("https://wa.me/919481360138", "_blank", "noopener,noreferrer");
 $("navHist").onclick = () => openHistory("orders");
 $("navPass").onclick = () => openHistory("pass");
 $("depBack").onclick = () => showPage("homePage");
