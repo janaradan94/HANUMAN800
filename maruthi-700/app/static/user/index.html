@@ -141,7 +141,9 @@
   .card-box input, .card-box select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 600; }
   .qr-box { text-align: center; }
   .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; margin: 0 auto; display: block; }
-  .btn-upi { width: 100%; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28); }
+  .upi-row { display: flex; gap: 8px; width: 100%; align-items: stretch; }
+  .btn-upi { flex: 2; display: grid; place-items: center; text-decoration: none; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%); color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28); }
+  .btn-copy { flex: 1; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 10px; font-size: 13px; font-weight: 800; background: #f8fafc; color: var(--ink); cursor: pointer; }
   .hist-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
   .hist-item small { color: var(--muted); display: block; }
   .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
@@ -251,8 +253,11 @@
       <div class="card-box qr-box">
         <div id="qrWrap">Loading scanner...</div>
         <div id="upiWrap" style="font-weight:800;font-size:13px"></div>
-        <button class="btn-upi" id="payUpiBtn" type="button">Pay via PhonePe / UPI</button>
-        <small style="color:var(--muted);font-size:11.5px">Opens your UPI app with amount &amp; UPI ID, then enter UTR below.</small>
+        <div class="upi-row">
+          <a id="payUpiLink" class="btn-upi" href="#" rel="nofollow">Pay via PhonePe / UPI</a>
+          <button class="btn-copy" id="copyUpiBtn" type="button">Copy UPI</button>
+        </div>
+        <small style="color:var(--muted);font-size:11.5px">Mobile browsers only: opens UPI with amount &amp; ID. If blocked or on desktop, scan QR or copy UPI, then submit UTR below.</small>
       </div>
       <form class="card-box" id="fDep">
         <input id="dAmt" class="amt-big" type="number" min="1" step="0.01" value="300" required>
@@ -436,6 +441,32 @@ function showPage(id) {
   window.scrollTo(0, 0);
 }
 
+function buildUpiUrl() {
+  const upiId = (state.upi || "").trim();
+  const amtNum = Number($("dAmt").value);
+  if (!upiId || !(amtNum > 0)) return "";
+  const params = new URLSearchParams({
+    pa: upiId,
+    pn: "HANUMAN 800",
+    am: amtNum.toFixed(2),
+    cu: "INR",
+    tn: "Wallet Deposit"
+  });
+  return `upi://pay?${params.toString()}`;
+}
+
+function syncUpiLink() {
+  const upiId = (state.upi || "").trim();
+  const url = buildUpiUrl();
+  const link = $("payUpiLink");
+  if (!link) return;
+  link.href = url || "#";
+  link.setAttribute("aria-disabled", url ? "false" : "true");
+  link.style.opacity = url ? "1" : "0.55";
+  $("copyUpiBtn").disabled = !upiId;
+  $("copyUpiBtn").style.opacity = upiId ? "1" : "0.55";
+}
+
 function renderAll() {
   const bal = rs(state.me?.bal || 0);
   $("topBal").textContent = bal;
@@ -481,7 +512,7 @@ function renderAll() {
     ? `<img alt="UPI QR" src="${esc(state.qr)}">`
     : `<div style="padding:18px;color:var(--muted);font-size:13px">No QR uploaded yet</div>`;
   $("upiWrap").textContent = state.upi ? "UPI: " + state.upi : "";
-  $("payUpiBtn").disabled = !(state.upi || "").trim();
+  syncUpiLink();
 
   $("depHist").innerHTML = (state.deps || []).map(d =>
     `<div class="hist-item"><div><b>${rs(d.amt)}</b><small>UTR: ${esc(d.utr)} · ${when(d.at)}</small></div><span class="st ${esc(d.st)}">${esc(d.st)}</span></div>`
@@ -502,22 +533,6 @@ async function loadState() {
   const s = await api("/api/me/state");
   state = { ...state, ...s };
   renderAll();
-}
-
-function openUpiPayment() {
-  const upiId = (state.upi || "").trim();
-  const amtNum = Number($("dAmt").value);
-  if (!upiId) return toast("UPI ID is not set by admin yet");
-  if (!(amtNum > 0)) return toast("Enter a valid amount");
-
-  const params = new URLSearchParams({
-    pa: upiId,
-    pn: "HANUMAN 800",
-    am: amtNum.toFixed(2),
-    cu: "INR",
-    tn: "Wallet Deposit"
-  });
-  window.location.href = `upi://pay?${params.toString()}`;
 }
 
 $("tLogin").onclick = () => { $("tLogin").classList.add("on"); $("tReg").classList.remove("on"); $("fLogin").classList.remove("hide"); $("fReg").classList.add("hide"); };
@@ -586,7 +601,28 @@ $("fBid").onsubmit = async e => {
   } catch (err) { toast(err.message); }
 };
 
-$("payUpiBtn").onclick = openUpiPayment;
+$("payUpiLink").onclick = e => {
+  const url = buildUpiUrl();
+  if (!url) {
+    e.preventDefault();
+    toast(!(state.upi || "").trim() ? "UPI ID is not set by admin yet" : "Enter a valid amount");
+    return;
+  }
+  $("payUpiLink").href = url;
+};
+
+$("copyUpiBtn").onclick = async () => {
+  const upiId = (state.upi || "").trim();
+  if (!upiId) return toast("UPI ID is not set by admin yet");
+  try {
+    await navigator.clipboard.writeText(upiId);
+    toast("UPI ID copied");
+  } catch (_) {
+    toast("UPI: " + upiId);
+  }
+};
+
+$("dAmt").addEventListener("input", syncUpiLink);
 
 $("fDep").onsubmit = async e => {
   e.preventDefault();
@@ -635,6 +671,7 @@ $("presets").onclick = e => {
   if (!b) return;
   document.querySelectorAll(".preset").forEach(x => x.classList.toggle("on", x === b));
   $("dAmt").value = b.dataset.amt;
+  syncUpiLink();
 };
 
 $("tabMarkets").onclick = () => { $("tabMarkets").classList.add("on"); $("tabResult").classList.remove("on"); $("marketList").classList.remove("hide"); $("resultList").classList.add("hide"); };
