@@ -1,7 +1,6 @@
 FROM python:3.12-slim
-WORKDIR /srv
+WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY app ./app
-EXPOSE 8000
-CMD ["uvicorn", "app.main:user_app", "--host", "0.0.0.0", "--port", "8000"]
+COPY . .
+CMD ["sh", "-c", "uvicorn main:user_app --host 0.0.0.0 --port ${PORT:-8000}"]
