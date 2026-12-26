@@ -135,7 +135,7 @@ const when=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',ye
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 const TKEY='m700-admin-token';
-const API_BASE=location.pathname.startsWith('/admin')?'/admin':'';
+const API_BASE='https://hanuman800-1.onrender.com';
 let token='';try{token=localStorage.getItem(TKEY)||''}catch(e){}
 function setToken(t){token=t||'';try{t?localStorage.setItem(TKEY,t):localStorage.removeItem(TKEY)}catch(e){}}
 async function api(path,data){
