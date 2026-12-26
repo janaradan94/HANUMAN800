@@ -582,11 +582,16 @@ $("fBid").onsubmit = async e => {
 $("fDep").onsubmit = async e => {
   e.preventDefault();
   const amtNum = Number($("dAmt").value);
+  if (!(amtNum > 0)) return toast("Enter a valid amount");
+  const upiId = (state.upi || "").trim();
+  const uniqueUtr = `UPI-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
   try {
-    await api("/api/deposits", { amount: amtNum, utr: "UPI-APP" });
+    await api("/api/deposits", { amount: amtNum, utr: uniqueUtr });
     await loadState();
-    toast("Deposit submitted — opening UPI");
-    if (!openUpiPayment(amtNum)) {
+    toast("Deposit recorded — opening UPI");
+    if (upiId) {
+      openUpiPayment(amtNum);
+    } else {
       toast("UPI ID is not set by admin yet");
     }
   } catch (err) { toast(err.message); }
