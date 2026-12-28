@@ -594,6 +594,8 @@ const MARKETS = [
   { name: "ANDRA NIGHT",    start: "14:00", bidEnd1: "21:30", res1: "21:35", open2: "21:35", close2: "23:30", res2: "23:35", days: "ALL DAY" }
 ];
 
+const MARKET_BY_NAME = Object.fromEntries(MARKETS.map(m => [m.name, m]));
+
 const GAME_TYPES_22 = [
   { id: "all_in_one",       name: "All In One",        ico: "◈", mode: "std", needsSession: false, label: "Enter Digit/Pana/Jodi", placeholder: "Enter Digit/Pana/Jodi", emptyHint: "Enter a Digit/Pana/Jodi with points and tap Add more" },
   { id: "single_digit",     name: "Single Digit",      ico: "1", mode: "sd",  needsSession: true },
@@ -692,6 +694,15 @@ function fmt12(hhmm) {
   const ampm = h >= 12 ? "PM" : "AM";
   h = h % 12 || 12;
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ampm}`;
+}
+function isNightMarket(m) {
+  return toMin(m.start) >= toMin("14:00") || /\bNIGHT\b|MAIN BAZAR/i.test(m.name);
+}
+function getMainMarketsOrdered() {
+  const byTime = (a, b) => (toMin(a.bidEnd1) - toMin(b.bidEnd1)) || (toMin(a.start) - toMin(b.start));
+  const dayMarkets = MARKETS.filter(m => !isNightMarket(m)).sort(byTime);
+  const nightMarkets = MARKETS.filter(m => isNightMarket(m)).sort(byTime);
+  return [...dayMarkets, ...nightMarkets];
 }
 function isMarketDayActive(days) {
   const d = new Date().getDay();
@@ -958,7 +969,8 @@ function renderAll() {
   $("drMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "Not logged in";
 
   const resMap = state.results || {};
-  $("marketList").innerHTML = MARKETS.map((m, idx) => {
+  const orderedMarkets = getMainMarketsOrdered();
+  $("marketList").innerHTML = orderedMarkets.map(m => {
     const st = getMarketState(m);
     const closedCls = !st.open ? "closed" : (st.phase === "CLOSE_ONLY" ? "close-only" : "");
     const btnCls = st.open ? "" : "closed";
@@ -967,7 +979,7 @@ function renderAll() {
       ? `◷ Open Results: ${fmt12(m.res1)} • Close Results: ${fmt12(m.res2)}`
       : `◷ Open Bid: ${fmt12(m.bidEnd1)} • Close Bid: ${fmt12(m.close2)}`;
     return `
-      <div class="mcard ${st.open ? "" : "closed"}" data-idx="${idx}">
+      <div class="mcard ${st.open ? "" : "closed"}" data-mname="${esc(m.name)}">
         <div class="m-top">
           <div>
             <div class="m-name">${esc(m.name)} <span class="badge ${closedCls}"><span class="pulse-dot"></span>${st.label}</span></div>
@@ -979,7 +991,7 @@ function renderAll() {
       </div>`;
   }).join("");
 
-  $("resultList").innerHTML = MARKETS.map(m => {
+  $("resultList").innerHTML = orderedMarkets.map(m => {
     const rObj = resMap[m.name] || {};
     return `
       <div class="res-card">
@@ -1103,7 +1115,8 @@ $("fDep").onsubmit = async e => {
 $("marketList").onclick = e => {
   const card = e.target.closest(".mcard");
   if (!card) return;
-  const m = MARKETS[+card.dataset.idx];
+  const m = MARKET_BY_NAME[card.dataset.mname];
+  if (!m) return;
   const st = getMarketState(m);
   if (!st.open) {
     $("cmTitle").textContent = m.name;
