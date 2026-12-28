@@ -80,7 +80,8 @@
     padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
     box-shadow: 0 2px 12px rgba(15, 118, 110, 0.35);
   }
-  .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: rgba(10, 17, 40, 0.18); color: #f0fdfa; font-size: 20px; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: rgba(10, 17, 40, 0.18); color: #f0fdfa; font-size: 20px; font-weight: 800; cursor: pointer; display: grid; place-items: center; position: relative; }
+  .notif-dot { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%; background: #f43f5e; border: 1.5px solid #fff; }
   .brand { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; color: #f8fafc; }
   .brand span { background: var(--ink); color: #5eead4; padding: 2px 7px; border-radius: 6px; margin-right: 4px; }
   .bal-pill { background: var(--ink); color: #99f6e4; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; white-space: nowrap; border: 1px solid rgba(94, 234, 212, 0.35); }
@@ -164,9 +165,37 @@
   .gtype-btn b { font-size: 12.5px; font-weight: 900; color: var(--ink); }
   .gtype-btn small { font-size: 10.5px; font-weight: 700; color: var(--muted); }
 
+  .active-banner {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+    color: #ecfdf5; border-radius: 12px; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800;
+  }
+  .active-pill { background: #a7f3d0; color: #064e3b; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900; }
+  .submit-bar {
+    position: sticky; bottom: 68px; z-index: 15;
+    background: var(--ink); color: #fff; border-radius: 14px; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 8px 20px rgba(10, 17, 40, 0.25);
+  }
+  .submit-bar small { color: #99f6e4; font-size: 11px; display: block; }
+  .submit-bar b { font-size: 14px; }
+
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .btn-sec { width: 100%; border: 1.5px solid var(--ink); border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; background: #fff; color: var(--ink); cursor: pointer; }
   .btn-del { border: none; background: var(--bad-bg); color: var(--bad); font-weight: 800; border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 11px; }
+
+  /* DRAWER */
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.62); z-index: 70; display: flex; justify-content: flex-start; }
+  .drawer { width: 82%; max-width: 310px; height: 100%; background: #fff; padding: 18px 14px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; box-shadow: 8px 0 32px rgba(0,0,0,0.35); }
+  .drawer-head { background: linear-gradient(135deg, #0f766e 0%, #10b981 100%); color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 6px; }
+  .drawer-head b { font-size: 16px; display: block; }
+  .drawer-head small { color: #ccfbf1; font-size: 12px; }
+  .d-item { border: none; background: #f8fafc; border-radius: 12px; padding: 12px; text-align: left; font-size: 13.5px; font-weight: 800; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .d-item:hover { background: var(--gold-light); }
+  .d-badge { background: var(--bad); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; }
+  .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; font-weight: 800; }
+  .guide-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--ink); }
+  .guide-list div { background: #f8fafc; border-radius: 10px; padding: 8px 10px; }
 
   .modal { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.72); display: grid; place-items: center; padding: 18px; z-index: 60; }
   .modal-box { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
@@ -224,7 +253,7 @@
   <!-- HOME -->
   <section id="homePage" class="hide">
     <header class="top">
-      <button class="icon-btn" id="menuBtn" type="button" aria-label="Refresh">↻</button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">☰<span id="notifDot" class="notif-dot hide"></span></button>
       <div class="brand"><span>HANUMAN</span> 800</div>
       <div class="bal-pill" id="topBal">₹0.00</div>
     </header>
@@ -256,7 +285,7 @@
     <div class="markets hide" id="resultList"></div>
   </section>
 
-  <!-- DEPOSIT (SCANNER + OCR SCREENSHOT UTR) -->
+  <!-- DEPOSIT (SCANNER + OCR SCREENSHOT UTR; HISTORY ONLY IN ORDERS/PASSBOOK) -->
   <section id="depPage" class="hide">
     <header class="subhead">
       <button class="back" id="depBack" type="button">←</button>
@@ -287,7 +316,6 @@
         <div id="ocrStatus" class="ocr-status">Upload screenshot after paying to auto-detect 1 UTR.</div>
         <button class="btn-ok" id="depSubmitBtn" type="submit">Submit Deposit Request</button>
       </form>
-      <div id="depHist"></div>
     </div>
   </section>
 
@@ -299,13 +327,34 @@
       <div class="bal-pill" id="gameBal">₹0.00</div>
     </header>
     <div class="pad">
+      <div class="active-banner">
+        <span id="gameSessionBanner">OPEN ACTIVE</span>
+        <span class="active-pill" id="activeGamePill">ALL IN ONE</span>
+      </div>
+
       <div class="card-box">
         <div style="font-size:12px;font-weight:900;color:var(--muted)">Select Game Type (22)</div>
         <div class="game-grid" id="gameTypeGrid"></div>
       </div>
 
-      <form class="card-box" id="fGameBid">
-        <div style="font-size:14px;font-weight:900;color:var(--gold-dark)" id="activeGameLabel">All In One</div>
+      <!-- ALL IN ONE DEDICATED FLOW -->
+      <div class="card-box" id="allInOnePanel">
+        <div style="font-size:14px;font-weight:900;color:var(--gold-dark)">All In One</div>
+        <select id="aioSession">
+          <option value="OPEN">OPEN</option>
+          <option value="CLOSE">CLOSE</option>
+        </select>
+        <div class="row-2">
+          <input id="aioNum" placeholder="Enter Digit/Pana/Jodi">
+          <input id="aioPts" type="number" min="1" step="0.01" placeholder="Points">
+        </div>
+        <button type="button" class="btn-sec" id="aioAddMore">Add more</button>
+        <div id="aioList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+
+      <!-- OTHER 21 GAME TYPES FLOW -->
+      <form class="card-box hide" id="fGameBid">
+        <div style="font-size:14px;font-weight:900;color:var(--gold-dark)" id="activeGameLabel">Single Digit</div>
         <select id="gSession">
           <option value="OPEN">OPEN</option>
           <option value="CLOSE">CLOSE</option>
@@ -321,13 +370,20 @@
         </div>
       </form>
 
-      <div class="card-box" id="cartBox">
+      <div class="card-box hide" id="cartBox">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <b style="font-size:13px">Bid Cart (<span id="cartCount">0</span>)</b>
           <button type="button" class="btn-del" id="clearCartBtn">Clear</button>
         </div>
         <div id="cartList" style="display:flex;flex-direction:column;gap:6px"></div>
-        <div style="font-size:12.5px;font-weight:800;color:var(--ink)">Total: <span id="cartTotal">₹0.00</span></div>
+      </div>
+
+      <div class="submit-bar">
+        <div>
+          <small>Bids: <b id="barBids">0</b> · Points: <b id="barPts">₹0.00</b></small>
+          <b id="barMode">All In One</b>
+        </div>
+        <button type="button" class="btn-ok" id="submitBidsBtn" style="width:auto;padding:10px 18px">Submit</button>
       </div>
     </div>
   </section>
@@ -359,6 +415,34 @@
     </header>
     <div class="pad" id="histBody"></div>
   </section>
+
+  <!-- DRAWER PAGES: PROFILE, CHANGE PASSWORD, NOTIFICATIONS, APP GUIDE, PRIVACY, SETTINGS, RATES -->
+  <section id="infoPage" class="hide">
+    <header class="subhead">
+      <button class="back" id="infoBack" type="button">←</button>
+      <h2 id="infoTitle">Menu</h2>
+    </header>
+    <div class="pad" id="infoBody"></div>
+  </section>
+
+  <!-- SLIDE-OUT DRAWER -->
+  <div class="drawer-backdrop hide" id="drawerBackdrop">
+    <aside class="drawer" id="drawerPanel">
+      <div class="drawer-head">
+        <b id="drName">HANUMAN 800 User</b>
+        <small id="drMob">+91 —</small>
+      </div>
+      <button type="button" class="d-item" data-info="profile"><span>👤 Profile</span><span>›</span></button>
+      <button type="button" class="d-item" data-info="password"><span>🔑 Change Password</span><span>›</span></button>
+      <button type="button" class="d-item" data-info="notifications"><span>🔔 Notification</span><span id="drNotifBadge" class="d-badge hide">0</span></button>
+      <button type="button" class="d-item" data-info="rates"><span>📊 Games Rates</span><span>›</span></button>
+      <button type="button" class="d-item" data-info="guide"><span>📘 App Guide</span><span>›</span></button>
+      <button type="button" class="d-item" data-info="privacy"><span>🛡️ Privacy Policy</span><span>›</span></button>
+      <button type="button" class="d-item" data-info="settings"><span>⚙️ Settings</span><span>›</span></button>
+      <button type="button" class="d-item" id="drShare"><span>📤 Share App</span><span>›</span></button>
+      <button type="button" class="d-item" id="drLogout" style="color:var(--bad)"><span>🚪 Logout</span><span>›</span></button>
+    </aside>
+  </div>
 
   <!-- CLOSED MODAL -->
   <div class="modal hide" id="closedModal">
@@ -394,6 +478,9 @@
 const API_BASE = "";
 const TKEY = "m700-user-token";
 const USED_UTR_KEY = "m700-used-utrs";
+const NOTIF_KEY = "h800-result-notifs";
+const SEEN_RES_KEY = "h800-seen-results";
+const SETTINGS_KEY = "h800-settings";
 
 const MARKETS = [
   { name: "SRIDEVI",        start: "06:00", bidEnd1: "11:30", res1: "11:35", open2: "11:35", close2: "12:30", res2: "12:35", days: "MON-SAT" },
@@ -443,14 +530,20 @@ const when = t => new Date(t).toLocaleString("en-IN", { day: "numeric", month: "
 let token = ""; try { token = localStorage.getItem(TKEY) || ""; } catch (e) {}
 function setToken(t) { token = t || ""; try { t ? localStorage.setItem(TKEY, t) : localStorage.removeItem(TKEY); } catch (e) {} }
 
-function getUsedUtrs() {
-  try { return new Set(JSON.parse(localStorage.getItem(USED_UTR_KEY) || "[]")); } catch (e) { return new Set(); }
+function loadJson(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch (e) { return fallback; }
 }
-function markUtrUsed(utr) {
-  const s = getUsedUtrs();
-  s.add(utr);
-  try { localStorage.setItem(USED_UTR_KEY, JSON.stringify([...s])); } catch (e) {}
+function saveJson(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
 }
+
+let settings = { notifyResult: true, lang: "English", biometric: false, ...loadJson(SETTINGS_KEY, {}) };
+let notifications = loadJson(NOTIF_KEY, []);
+let seenResults = loadJson(SEEN_RES_KEY, {});
+let unreadNotifs = 0;
+
+function getUsedUtrs() { return new Set(loadJson(USED_UTR_KEY, [])); }
+function markUtrUsed(utr) { const s = getUsedUtrs(); s.add(utr); saveJson(USED_UTR_KEY, [...s]); }
 function isUtrDuplicate(utr) {
   if (!utr) return false;
   if (getUsedUtrs().has(utr)) return true;
@@ -460,6 +553,7 @@ function isUtrDuplicate(utr) {
 let state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] };
 let activeMarket = "";
 let activeGameType = GAME_TYPES_22[0];
+let aioCart = [];
 let bidCart = [];
 let showResultsLine = false;
 let ocrBusy = false;
@@ -513,9 +607,42 @@ function getMarketState(m) {
 }
 
 function showPage(id) {
-  ["authPage", "homePage", "depPage", "gamePage", "wdPage", "histPage"].forEach(p => $(p).classList.toggle("hide", p !== id));
+  ["authPage", "homePage", "depPage", "gamePage", "wdPage", "histPage", "infoPage"].forEach(p => $(p).classList.toggle("hide", p !== id));
   $("bnav").classList.toggle("hide", id === "authPage");
   window.scrollTo(0, 0);
+}
+
+function detectResultChanges(newResults) {
+  const map = newResults || {};
+  const hasBaseline = Object.keys(seenResults).length > 0;
+  let added = 0;
+
+  for (const [marketName, rObj] of Object.entries(map)) {
+    const val = String(rObj?.result || "").trim();
+    if (!val) continue;
+    const prev = seenResults[marketName];
+    if (hasBaseline && prev && prev !== val) {
+      const entry = { id: Date.now() + "-" + marketName, market: marketName, oldVal: prev, newVal: val, at: Date.now() };
+      notifications.unshift(entry);
+      notifications = notifications.slice(0, 50);
+      unreadNotifs += 1;
+      added += 1;
+      if (settings.notifyResult && "Notification" in window && Notification.permission === "granted") {
+        try { new Notification(`${marketName} Result Updated`, { body: `${prev} → ${val}` }); } catch (_) {}
+      }
+    }
+    seenResults[marketName] = val;
+  }
+  saveJson(SEEN_RES_KEY, seenResults);
+  if (added) saveJson(NOTIF_KEY, notifications);
+  syncNotifBadges();
+}
+
+function syncNotifBadges() {
+  const show = settings.notifyResult && unreadNotifs > 0;
+  $("notifDot").classList.toggle("hide", !show);
+  $("drNotifBadge").classList.toggle("hide", !show);
+  $("drNotifBadge").textContent = String(unreadNotifs);
 }
 
 function renderGameTypes() {
@@ -525,21 +652,42 @@ function renderGameTypes() {
       <small>${esc(g.hint)}</small>
     </button>
   `).join("");
+  const isAio = activeGameType.id === "all_in_one";
+  $("allInOnePanel").classList.toggle("hide", !isAio);
+  $("fGameBid").classList.toggle("hide", isAio);
+  $("cartBox").classList.toggle("hide", isAio);
+  $("activeGamePill").textContent = activeGameType.name.toUpperCase();
   $("activeGameLabel").textContent = activeGameType.name;
+  $("barMode").textContent = activeGameType.name;
+  renderCarts();
 }
 
-function renderCart() {
+function renderCarts() {
+  $("aioList").innerHTML = aioCart.length
+    ? aioCart.map((x, i) => `
+      <div class="hist-item">
+        <div><b>${esc(x.session)} · ${esc(x.num)}</b><small>${rs(x.price)}</small></div>
+        <button type="button" class="btn-del" data-rm-aio="${i}">✕</button>
+      </div>
+    `).join("")
+    : `<div style="font-size:12px;color:var(--muted)">No bids added yet.</div>`;
+
   $("cartCount").textContent = bidCart.length;
-  const total = bidCart.reduce((s, x) => s + x.price * x.quantity, 0);
-  $("cartTotal").textContent = rs(total);
   $("cartList").innerHTML = bidCart.length
     ? bidCart.map((x, i) => `
       <div class="hist-item">
         <div><b>${esc(x.gameType)} · ${esc(x.num)}</b><small>${esc(x.session)} · ${x.quantity}× ${rs(x.price)}</small></div>
-        <button type="button" class="btn-del" data-rm="${i}">✕</button>
+        <button type="button" class="btn-del" data-rm-bid="${i}">✕</button>
       </div>
     `).join("")
     : `<div style="font-size:12px;color:var(--muted)">No bids in cart yet.</div>`;
+
+  const isAio = activeGameType.id === "all_in_one";
+  const list = isAio ? aioCart : bidCart;
+  const bidsCount = list.reduce((s, x) => s + (x.quantity || 1), 0);
+  const ptsTotal = list.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
+  $("barBids").textContent = String(bidsCount);
+  $("barPts").textContent = rs(ptsTotal);
 }
 
 function renderAll() {
@@ -549,6 +697,8 @@ function renderAll() {
   $("gameBal").textContent = bal;
   $("dName").textContent = state.me?.name || "User";
   $("dMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "";
+  $("drName").textContent = state.me?.name || "HANUMAN 800 User";
+  $("drMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "Not logged in";
 
   const resMap = state.results || {};
   $("marketList").innerHTML = MARKETS.map((m, idx) => {
@@ -588,25 +738,20 @@ function renderAll() {
     ? `<img alt="UPI QR" src="${esc(state.qr)}">`
     : `<div style="padding:18px;color:var(--muted);font-size:13px">No QR uploaded yet</div>`;
   $("upiWrap").textContent = state.upi ? "UPI: " + state.upi : "";
-
-  $("depHist").innerHTML = (state.deps || []).map(d =>
-    `<div class="hist-item"><div><b>${rs(d.amt)}</b><small>UTR: ${esc(d.utr)} · ${when(d.at)}</small></div><span class="st ${esc(d.st)}">${esc(d.st)}</span></div>`
-  ).join("");
-
-  $("wdHist").innerHTML = (state.wds || []).map(w =>
-    `<div class="hist-item"><div><b>${rs(w.amt)}</b><small>${esc(w.bank)} · ${esc(w.acc)} · ${when(w.at)}</small></div><span class="st ${esc(w.st)}">${esc(w.st)}</span></div>`
-  ).join("");
+  syncNotifBadges();
 }
 
 async function loadState() {
   if (!token) {
     const pub = await api("/api/results");
     state.results = pub.results || {};
+    detectResultChanges(state.results);
     renderAll();
     return;
   }
   const s = await api("/api/me/state");
   state = { ...state, ...s };
+  detectResultChanges(state.results);
   renderAll();
 }
 
@@ -621,11 +766,7 @@ function extractUtrFromText(text) {
 $("dProof").onchange = async e => {
   const file = e.target.files?.[0];
   if (!file) return;
-  if ($("dUtr").value) {
-    toast("UTR already given");
-    e.target.value = "";
-    return;
-  }
+  if ($("dUtr").value) { toast("UTR already given"); e.target.value = ""; return; }
   if (!window.Tesseract) {
     $("ocrStatus").textContent = "OCR engine unavailable. Reload page.";
     $("ocrStatus").className = "ocr-status err";
@@ -717,10 +858,11 @@ $("marketList").onclick = e => {
   }
   activeMarket = m.name;
   activeGameType = GAME_TYPES_22[0];
+  aioCart = [];
   bidCart = [];
   $("gameTitle").textContent = m.name;
+  $("gameSessionBanner").textContent = `${st.label} ACTIVE`;
   renderGameTypes();
-  renderCart();
   showPage("gamePage");
 };
 
@@ -731,6 +873,25 @@ $("gameTypeGrid").onclick = e => {
   if (!found) return;
   activeGameType = found;
   renderGameTypes();
+};
+
+$("aioAddMore").onclick = () => {
+  const num = ($("aioNum").value || "").trim();
+  const price = Number($("aioPts").value);
+  const session = $("aioSession").value;
+  if (!num || !(price > 0)) return toast("Enter Digit/Pana/Jodi and Points");
+  aioCart.push({ gameType: "All In One", session, num, price, quantity: 1 });
+  $("aioNum").value = "";
+  $("aioPts").value = "";
+  renderCarts();
+  toast("Added to bid list");
+};
+
+$("aioList").onclick = e => {
+  const btn = e.target.closest("[data-rm-aio]");
+  if (!btn) return;
+  aioCart.splice(+btn.dataset.rmAio, 1);
+  renderCarts();
 };
 
 function collectCurrentBids() {
@@ -749,37 +910,52 @@ $("addCartBtn").onclick = () => {
   if (!bids) return toast("Enter valid numbers & rate");
   bidCart.push(...bids);
   $("gNums").value = "";
-  renderCart();
+  renderCarts();
   toast(`Added ${bids.length} bid(s)`);
 };
 
-$("clearCartBtn").onclick = () => { bidCart = []; renderCart(); };
+$("clearCartBtn").onclick = () => { bidCart = []; renderCarts(); };
 $("cartList").onclick = e => {
-  const btn = e.target.closest("[data-rm]");
+  const btn = e.target.closest("[data-rm-bid]");
   if (!btn) return;
-  bidCart.splice(+btn.dataset.rm, 1);
-  renderCart();
+  bidCart.splice(+btn.dataset.rmBid, 1);
+  renderCarts();
 };
 
-$("fGameBid").onsubmit = async e => {
-  e.preventDefault();
-  const current = collectCurrentBids();
-  const queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
-  if (!queue.length) return toast("Enter valid numbers & rate");
+async function submitOrderQueue(queue) {
+  let placed = 0;
+  for (const b of queue) {
+    await api("/api/orders", {
+      category: activeMarket,
+      item: `${b.gameType} (${b.session}): ${b.num}`,
+      price: b.price,
+      quantity: b.quantity
+    });
+    placed += 1;
+  }
+  return placed;
+}
+
+$("submitBidsBtn").onclick = async () => {
+  const isAio = activeGameType.id === "all_in_one";
+  let queue = [];
+  if (isAio) {
+    const num = ($("aioNum").value || "").trim();
+    const price = Number($("aioPts").value);
+    const session = $("aioSession").value;
+    queue = [...aioCart];
+    if (num && price > 0) queue.push({ gameType: "All In One", session, num, price, quantity: 1 });
+  } else {
+    const current = collectCurrentBids();
+    queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
+  }
+  if (!queue.length) return toast("Add at least one bid first");
   let placed = 0;
   try {
-    for (const b of queue) {
-      await api("/api/orders", {
-        category: activeMarket,
-        item: `${b.gameType} (${b.session}): ${b.num}`,
-        price: b.price,
-        quantity: b.quantity
-      });
-      placed += 1;
-    }
-    bidCart = [];
-    $("gNums").value = "";
-    renderCart();
+    placed = await submitOrderQueue(queue);
+    aioCart = []; bidCart = [];
+    $("aioNum").value = ""; $("aioPts").value = ""; $("gNums").value = "";
+    renderCarts();
     await loadState();
     toast(`${placed} order(s) placed`);
   } catch (err) {
@@ -787,6 +963,113 @@ $("fGameBid").onsubmit = async e => {
     toast(placed ? `${placed} placed, then failed: ${err.message}` : err.message);
   }
 };
+
+$("fGameBid").onsubmit = async e => {
+  e.preventDefault();
+  $("submitBidsBtn").click();
+};
+
+/* DRAWER & INFO PAGES */
+function openDrawer() { $("drawerBackdrop").classList.remove("hide"); }
+function closeDrawer() { $("drawerBackdrop").classList.add("hide"); }
+
+function openInfoPage(section) {
+  closeDrawer();
+  showPage("infoPage");
+  const body = $("infoBody");
+
+  if (section === "profile") {
+    $("infoTitle").textContent = "Profile";
+    body.innerHTML = `<div class="card-box">
+      <div><b>Name:</b> ${esc(state.me?.name || "User")}</div>
+      <div><b>Mobile:</b> ${esc(state.me?.mob ? "+91 " + state.me.mob : "-")}</div>
+      <div><b>Wallet Balance:</b> ${rs(state.me?.bal || 0)}</div>
+    </div>`;
+  } else if (section === "password") {
+    $("infoTitle").textContent = "Change Password";
+    body.innerHTML = `<form class="card-box" id="fChgPw">
+      <input id="oldPw" type="password" required placeholder="Current password">
+      <input id="newPw" type="password" minlength="4" required placeholder="New password (min 4 chars)">
+      <button class="btn-ok" type="submit">Update Password</button>
+    </form>`;
+    $("fChgPw").onsubmit = async e => {
+      e.preventDefault();
+      try {
+        await api("/api/change-password", { old_password: $("oldPw").value, new_password: $("newPw").value });
+        $("fChgPw").reset();
+        toast("Password updated");
+      } catch (err) { toast(err.message); }
+    };
+  } else if (section === "notifications") {
+    $("infoTitle").textContent = "Notifications";
+    unreadNotifs = 0;
+    syncNotifBadges();
+    body.innerHTML = notifications.length
+      ? notifications.map(n => `<div class="hist-item"><div><b>${esc(n.market)} Result Changed</b><small>${esc(n.oldVal)} → ${esc(n.newVal)} · ${when(n.at)}</small></div></div>`).join("")
+      : `<div class="card-box" style="text-align:center;color:var(--muted)">No result changes yet. Alerts appear only when admin updates a result.</div>`;
+  } else if (section === "rates") {
+    $("infoTitle").textContent = "Games Rates";
+    body.innerHTML = `<div class="card-box guide-list">
+      <div><b>Single Digit:</b> 1 ka 9.5</div>
+      <div><b>Jodi Digit:</b> 1 ka 95</div>
+      <div><b>Single Panna:</b> 1 ka 140</div>
+      <div><b>Double Panna:</b> 1 ka 280</div>
+      <div><b>Triple Panna:</b> 1 ka 700</div>
+      <div><b>Half Sangam:</b> 1 ka 1000</div>
+      <div><b>Full Sangam:</b> 1 ka 10000</div>
+    </div>`;
+  } else if (section === "guide") {
+    $("infoTitle").textContent = "App Guide";
+    body.innerHTML = `<div class="card-box guide-list">
+      <div><b>Markets (12):</b> ${MARKETS.map(m => esc(m.name)).join(", ")}</div>
+      <div><b>Game Types (22):</b> ${GAME_TYPES_22.map(g => esc(g.name)).join(", ")}</div>
+      <div><b>Deposits:</b> Scan QR/UPI, pay in app, upload screenshot for auto UTR lock, and wait for admin approval.</div>
+    </div>`;
+  } else if (section === "privacy") {
+    $("infoTitle").textContent = "Privacy Policy";
+    body.innerHTML = `<div class="card-box guide-list">
+      <div>HANUMAN 800 stores account details, wallet balances, deposit UTRs, withdrawals, and order records strictly to operate your account.</div>
+      <div>Payment screenshots are processed for UTR extraction and are never sold to third parties.</div>
+    </div>`;
+  } else if (section === "settings") {
+    $("infoTitle").textContent = "Settings";
+    body.innerHTML = `<div class="card-box">
+      <div class="setting-row"><span>Result Notification</span><input type="checkbox" id="setNotif" ${settings.notifyResult ? "checked" : ""}></div>
+      <div class="setting-row"><span>Language</span>
+        <select id="setLang" style="width:auto">
+          ${["English", "Hindi", "Kannada", "Telugu"].map(l => `<option ${settings.lang === l ? "selected" : ""}>${l}</option>`).join("")}
+        </select>
+      </div>
+      <div class="setting-row"><span>Biometric Lock</span><input type="checkbox" id="setBio" ${settings.biometric ? "checked" : ""}></div>
+    </div>`;
+    $("setNotif").onchange = async e => {
+      settings.notifyResult = e.target.checked;
+      saveJson(SETTINGS_KEY, settings);
+      if (settings.notifyResult && "Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch (_) {}
+      }
+      syncNotifBadges();
+      toast(settings.notifyResult ? "Notifications ON" : "Notifications OFF");
+    };
+    $("setLang").onchange = e => { settings.lang = e.target.value; saveJson(SETTINGS_KEY, settings); toast("Language saved"); };
+    $("setBio").onchange = e => { settings.biometric = e.target.checked; saveJson(SETTINGS_KEY, settings); toast("Biometric setting saved"); };
+  }
+}
+
+$("menuBtn").onclick = openDrawer;
+$("drawerBackdrop").onclick = e => { if (e.target === $("drawerBackdrop")) closeDrawer(); };
+$("drawerPanel").onclick = e => {
+  const btn = e.target.closest("[data-info]");
+  if (btn) openInfoPage(btn.dataset.info);
+};
+$("drShare").onclick = async () => {
+  closeDrawer();
+  const url = window.location.href;
+  if (navigator.share) { try { await navigator.share({ title: "HANUMAN 800", url }); return; } catch (_) {} }
+  try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch (_) { toast(url); }
+};
+$("drLogout").onclick = () => { closeDrawer(); $("navLogout").click(); };
+$("infoBack").onclick = () => showPage("homePage");
 
 $("tLogin").onclick = () => { $("tLogin").classList.add("on"); $("tReg").classList.remove("on"); $("fLogin").classList.remove("hide"); $("fReg").classList.add("hide"); };
 $("tReg").onclick = () => { $("tReg").classList.add("on"); $("tLogin").classList.remove("on"); $("fReg").classList.remove("hide"); $("fLogin").classList.add("hide"); };
@@ -826,7 +1109,7 @@ function openHistory(mode) {
   $("histTitle").textContent = mode === "pass" ? "Passbook" : "Orders";
   const rows = mode === "pass"
     ? [
-        ...(state.deps || []).map(x => ({ at: x.at, t: `Deposit (${x.st})`, amt: "+" + rs(x.amt) })),
+        ...(state.deps || []).map(x => ({ at: x.at, t: `Deposit (${x.st}) · UTR ${x.utr}`, amt: "+" + rs(x.amt) })),
         ...(state.wds || []).map(x => ({ at: x.at, t: `Withdraw (${x.st})`, amt: "-" + rs(x.amt) })),
         ...(state.adj || []).map(x => ({ at: x.at, t: `Admin: ${x.reason}`, amt: (x.amt >= 0 ? "+" : "") + rs(x.amt) })),
         ...(state.orders || []).map(x => ({ at: x.at, t: `${x.category} · ${x.item}`, amt: "-" + rs(x.total) }))
@@ -859,7 +1142,7 @@ $("gameBack").onclick = () => showPage("homePage");
 $("wdBack").onclick = () => showPage("homePage");
 $("histBack").onclick = () => showPage("homePage");
 $("navHome").onclick = () => showPage("homePage");
-$("menuBtn").onclick = () => loadState().then(() => toast("Updated")).catch(err => toast(err.message));
+$("menuBtn").onclick = openDrawer;
 $("navLogout").onclick = () => { setToken(""); state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] }; showPage("authPage"); toast("Logged out"); };
 $("cmCloseBtn").onclick = () => $("closedModal").classList.add("hide");
 $("cmOkBtn").onclick = () => $("closedModal").classList.add("hide");
