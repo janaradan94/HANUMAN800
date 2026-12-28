@@ -337,23 +337,8 @@
         <div class="game-grid" id="gameTypeGrid"></div>
       </div>
 
-      <!-- ALL IN ONE DEDICATED FLOW -->
-      <div class="card-box" id="allInOnePanel">
-        <div style="font-size:14px;font-weight:900;color:var(--gold-dark)">All In One</div>
-        <select id="aioSession">
-          <option value="OPEN">OPEN</option>
-          <option value="CLOSE">CLOSE</option>
-        </select>
-        <div class="row-2">
-          <input id="aioNum" placeholder="Enter Digit/Pana/Jodi">
-          <input id="aioPts" type="number" min="1" step="0.01" placeholder="Points">
-        </div>
-        <button type="button" class="btn-sec" id="aioAddMore">Add more</button>
-        <div id="aioList" style="display:flex;flex-direction:column;gap:6px"></div>
-      </div>
-
       <!-- OTHER 21 GAME TYPES FLOW -->
-      <form class="card-box hide" id="fGameBid">
+      <form class="card-box" id="fGameBid">
         <div style="font-size:14px;font-weight:900;color:var(--gold-dark)" id="activeGameLabel">Single Digit</div>
         <select id="gSession">
           <option value="OPEN">OPEN</option>
@@ -370,7 +355,7 @@
         </div>
       </form>
 
-      <div class="card-box hide" id="cartBox">
+      <div class="card-box" id="cartBox">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <b style="font-size:13px">Bid Cart (<span id="cartCount">0</span>)</b>
           <button type="button" class="btn-del" id="clearCartBtn">Clear</button>
@@ -381,9 +366,45 @@
       <div class="submit-bar">
         <div>
           <small>Bids: <b id="barBids">0</b> · Points: <b id="barPts">₹0.00</b></small>
-          <b id="barMode">All In One</b>
+          <b id="barMode">Single Digit</b>
         </div>
         <button type="button" class="btn-ok" id="submitBidsBtn" style="width:auto;padding:10px 18px">Submit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL IN ONE DEDICATED PAGE -->
+  <section id="aioPage" class="hide">
+    <header class="subhead">
+      <button class="back" id="aioBack" type="button">←</button>
+      <h2 id="aioTitle">All In One</h2>
+      <div class="bal-pill" id="aioBal">₹0.00</div>
+    </header>
+    <div class="pad">
+      <div class="active-banner">
+        <span id="aioSessionBanner">OPEN ACTIVE</span>
+        <span class="active-pill">ALL IN ONE</span>
+      </div>
+
+      <div class="card-box">
+        <select id="aioPageSession">
+          <option value="OPEN">OPEN</option>
+          <option value="CLOSE">CLOSE</option>
+        </select>
+        <div class="row-2">
+          <input id="aioPageNum" placeholder="Enter Digit/Pana/Jodi">
+          <input id="aioPagePts" type="number" min="1" step="0.01" placeholder="Points">
+        </div>
+        <button type="button" class="btn-sec" id="aioPageAddMore">Add more</button>
+        <div id="aioPageList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+
+      <div class="submit-bar">
+        <div>
+          <small>Bids: <b id="aioPageBids">0</b> · Points: <b id="aioPagePtsTotal">₹0.00</b></small>
+          <b id="aioPageMarket">MARKET</b>
+        </div>
+        <button type="button" class="btn-ok" id="aioPageSubmit" style="width:auto;padding:10px 18px">Submit</button>
       </div>
     </div>
   </section>
@@ -607,7 +628,8 @@ function getMarketState(m) {
 }
 
 function showPage(id) {
-  ["authPage", "homePage", "depPage", "gamePage", "wdPage", "histPage", "infoPage"].forEach(p => $(p).classList.toggle("hide", p !== id));
+  ["authPage", "homePage", "depPage", "gamePage", "aioPage", "wdPage", "histPage", "infoPage"]
+    .forEach(p => $(p).classList.toggle("hide", p !== id));
   $("bnav").classList.toggle("hide", id === "authPage");
   window.scrollTo(0, 0);
 }
@@ -652,26 +674,27 @@ function renderGameTypes() {
       <small>${esc(g.hint)}</small>
     </button>
   `).join("");
-  const isAio = activeGameType.id === "all_in_one";
-  $("allInOnePanel").classList.toggle("hide", !isAio);
-  $("fGameBid").classList.toggle("hide", isAio);
-  $("cartBox").classList.toggle("hide", isAio);
   $("activeGamePill").textContent = activeGameType.name.toUpperCase();
   $("activeGameLabel").textContent = activeGameType.name;
   $("barMode").textContent = activeGameType.name;
   renderCarts();
 }
 
-function renderCarts() {
-  $("aioList").innerHTML = aioCart.length
+function renderAioPage() {
+  $("aioPageList").innerHTML = aioCart.length
     ? aioCart.map((x, i) => `
       <div class="hist-item">
         <div><b>${esc(x.session)} · ${esc(x.num)}</b><small>${rs(x.price)}</small></div>
-        <button type="button" class="btn-del" data-rm-aio="${i}">✕</button>
+        <button type="button" class="btn-del" data-rm-aio-page="${i}">✕</button>
       </div>
     `).join("")
     : `<div style="font-size:12px;color:var(--muted)">No bids added yet.</div>`;
+  $("aioPageBids").textContent = String(aioCart.length);
+  $("aioPagePtsTotal").textContent = rs(aioCart.reduce((s, x) => s + x.price * (x.quantity || 1), 0));
+}
 
+function renderCarts() {
+  renderAioPage();
   $("cartCount").textContent = bidCart.length;
   $("cartList").innerHTML = bidCart.length
     ? bidCart.map((x, i) => `
@@ -682,10 +705,8 @@ function renderCarts() {
     `).join("")
     : `<div style="font-size:12px;color:var(--muted)">No bids in cart yet.</div>`;
 
-  const isAio = activeGameType.id === "all_in_one";
-  const list = isAio ? aioCart : bidCart;
-  const bidsCount = list.reduce((s, x) => s + (x.quantity || 1), 0);
-  const ptsTotal = list.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
+  const bidsCount = bidCart.reduce((s, x) => s + (x.quantity || 1), 0);
+  const ptsTotal = bidCart.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
   $("barBids").textContent = String(bidsCount);
   $("barPts").textContent = rs(ptsTotal);
 }
@@ -695,6 +716,7 @@ function renderAll() {
   $("topBal").textContent = bal;
   $("dBal").textContent = bal;
   $("gameBal").textContent = bal;
+  $("aioBal").textContent = bal;
   $("dName").textContent = state.me?.name || "User";
   $("dMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "";
   $("drName").textContent = state.me?.name || "HANUMAN 800 User";
@@ -872,26 +894,72 @@ $("gameTypeGrid").onclick = e => {
   const found = GAME_TYPES_22.find(g => g.id === btn.dataset.gid);
   if (!found) return;
   activeGameType = found;
+  if (found.id === "all_in_one") {
+    $("aioTitle").textContent = `${activeMarket} · All In One`;
+    $("aioPageMarket").textContent = activeMarket;
+    $("aioSessionBanner").textContent = $("gameSessionBanner").textContent;
+    renderAioPage();
+    showPage("aioPage");
+    return;
+  }
   renderGameTypes();
 };
 
-$("aioAddMore").onclick = () => {
-  const num = ($("aioNum").value || "").trim();
-  const price = Number($("aioPts").value);
-  const session = $("aioSession").value;
+$("aioBack").onclick = () => { renderGameTypes(); showPage("gamePage"); };
+
+$("aioPageAddMore").onclick = () => {
+  const num = ($("aioPageNum").value || "").trim();
+  const price = Number($("aioPagePts").value);
+  const session = $("aioPageSession").value;
   if (!num || !(price > 0)) return toast("Enter Digit/Pana/Jodi and Points");
   aioCart.push({ gameType: "All In One", session, num, price, quantity: 1 });
-  $("aioNum").value = "";
-  $("aioPts").value = "";
+  $("aioPageNum").value = "";
+  $("aioPagePts").value = "";
   renderCarts();
   toast("Added to bid list");
 };
 
-$("aioList").onclick = e => {
-  const btn = e.target.closest("[data-rm-aio]");
+$("aioPageList").onclick = e => {
+  const btn = e.target.closest("[data-rm-aio-page]");
   if (!btn) return;
-  aioCart.splice(+btn.dataset.rmAio, 1);
+  aioCart.splice(+btn.dataset.rmAioPage, 1);
   renderCarts();
+};
+
+async function submitOrderQueue(queue) {
+  let placed = 0;
+  for (const b of queue) {
+    await api("/api/orders", {
+      category: activeMarket,
+      item: `${b.gameType} (${b.session}): ${b.num}`,
+      price: b.price,
+      quantity: b.quantity
+    });
+    placed += 1;
+  }
+  return placed;
+}
+
+$("aioPageSubmit").onclick = async () => {
+  const num = ($("aioPageNum").value || "").trim();
+  const price = Number($("aioPagePts").value);
+  const session = $("aioPageSession").value;
+  const queue = [...aioCart];
+  if (num && price > 0) queue.push({ gameType: "All In One", session, num, price, quantity: 1 });
+  if (!queue.length) return toast("Add at least one bid first");
+  let placed = 0;
+  try {
+    placed = await submitOrderQueue(queue);
+    aioCart = [];
+    $("aioPageNum").value = "";
+    $("aioPagePts").value = "";
+    renderCarts();
+    await loadState();
+    toast(`${placed} order(s) placed`);
+  } catch (err) {
+    await loadState().catch(() => {});
+    toast(placed ? `${placed} placed, then failed: ${err.message}` : err.message);
+  }
 };
 
 function collectCurrentBids() {
@@ -922,39 +990,15 @@ $("cartList").onclick = e => {
   renderCarts();
 };
 
-async function submitOrderQueue(queue) {
-  let placed = 0;
-  for (const b of queue) {
-    await api("/api/orders", {
-      category: activeMarket,
-      item: `${b.gameType} (${b.session}): ${b.num}`,
-      price: b.price,
-      quantity: b.quantity
-    });
-    placed += 1;
-  }
-  return placed;
-}
-
 $("submitBidsBtn").onclick = async () => {
-  const isAio = activeGameType.id === "all_in_one";
-  let queue = [];
-  if (isAio) {
-    const num = ($("aioNum").value || "").trim();
-    const price = Number($("aioPts").value);
-    const session = $("aioSession").value;
-    queue = [...aioCart];
-    if (num && price > 0) queue.push({ gameType: "All In One", session, num, price, quantity: 1 });
-  } else {
-    const current = collectCurrentBids();
-    queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
-  }
+  const current = collectCurrentBids();
+  const queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
   if (!queue.length) return toast("Add at least one bid first");
   let placed = 0;
   try {
     placed = await submitOrderQueue(queue);
-    aioCart = []; bidCart = [];
-    $("aioNum").value = ""; $("aioPts").value = ""; $("gNums").value = "";
+    bidCart = [];
+    $("gNums").value = "";
     renderCarts();
     await loadState();
     toast(`${placed} order(s) placed`);
