@@ -154,7 +154,6 @@
   .st.done { background: #d1fae5; color: #065f46; }
   .st.rejected { background: #ffe4e6; color: #9f1239; }
 
-  /* 22 GAME TYPES GRID */
   .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .gtype-btn {
     background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 10px;
@@ -184,7 +183,6 @@
   .btn-sec { width: 100%; border: 1.5px solid var(--ink); border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; background: #fff; color: var(--ink); cursor: pointer; }
   .btn-del { border: none; background: var(--bad-bg); color: var(--bad); font-weight: 800; border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 11px; }
 
-  /* DRAWER */
   .drawer-backdrop { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.62); z-index: 70; display: flex; justify-content: flex-start; }
   .drawer { width: 82%; max-width: 310px; height: 100%; background: #fff; padding: 18px 14px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; box-shadow: 8px 0 32px rgba(0,0,0,0.35); }
   .drawer-head { background: linear-gradient(135deg, #0f766e 0%, #10b981 100%); color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 6px; }
@@ -285,7 +283,7 @@
     <div class="markets hide" id="resultList"></div>
   </section>
 
-  <!-- DEPOSIT (SCANNER + OCR SCREENSHOT UTR; HISTORY ONLY IN ORDERS/PASSBOOK) -->
+  <!-- DEPOSIT -->
   <section id="depPage" class="hide">
     <header class="subhead">
       <button class="back" id="depBack" type="button">←</button>
@@ -337,7 +335,6 @@
         <div class="game-grid" id="gameTypeGrid"></div>
       </div>
 
-      <!-- OTHER 21 GAME TYPES FLOW -->
       <form class="card-box" id="fGameBid">
         <div style="font-size:14px;font-weight:900;color:var(--gold-dark)" id="activeGameLabel">Single Digit</div>
         <select id="gSession">
@@ -373,7 +370,7 @@
     </div>
   </section>
 
-  <!-- ALL IN ONE DEDICATED PAGE -->
+  <!-- ALL IN ONE PAGE (STEP 1: ADD BIDS -> NEXT PAGE) -->
   <section id="aioPage" class="hide">
     <header class="subhead">
       <button class="back" id="aioBack" type="button">←</button>
@@ -404,8 +401,25 @@
           <small>Bids: <b id="aioPageBids">0</b> · Points: <b id="aioPagePtsTotal">₹0.00</b></small>
           <b id="aioPageMarket">MARKET</b>
         </div>
-        <button type="button" class="btn-ok" id="aioPageSubmit" style="width:auto;padding:10px 18px">Submit</button>
+        <button type="button" class="btn-ok" id="aioNextBtn" style="width:auto;padding:10px 18px">Next →</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ALL IN ONE NEXT PAGE (CONFIRM & SUBMIT) -->
+  <section id="aioConfirmPage" class="hide">
+    <header class="subhead">
+      <button class="back" id="aioConfirmBack" type="button">←</button>
+      <h2>Confirm All In One</h2>
+      <div class="bal-pill" id="aioConfirmBal">₹0.00</div>
+    </header>
+    <div class="pad">
+      <div class="u-strip">
+        <div><b id="aioConfirmMarket">MARKET</b><span id="aioConfirmMeta">0 bids</span></div>
+        <div style="text-align:right"><small>Total Points</small><b id="aioConfirmTotal">₹0.00</b></div>
+      </div>
+      <div class="card-box" id="aioConfirmList"></div>
+      <button type="button" class="btn-ok" id="aioConfirmSubmit">Confirm &amp; Submit</button>
     </div>
   </section>
 
@@ -437,7 +451,7 @@
     <div class="pad" id="histBody"></div>
   </section>
 
-  <!-- DRAWER PAGES: PROFILE, CHANGE PASSWORD, NOTIFICATIONS, APP GUIDE, PRIVACY, SETTINGS, RATES -->
+  <!-- DRAWER PAGES -->
   <section id="infoPage" class="hide">
     <header class="subhead">
       <button class="back" id="infoBack" type="button">←</button>
@@ -628,7 +642,7 @@ function getMarketState(m) {
 }
 
 function showPage(id) {
-  ["authPage", "homePage", "depPage", "gamePage", "aioPage", "wdPage", "histPage", "infoPage"]
+  ["authPage", "homePage", "depPage", "gamePage", "aioPage", "aioConfirmPage", "wdPage", "histPage", "infoPage"]
     .forEach(p => $(p).classList.toggle("hide", p !== id));
   $("bnav").classList.toggle("hide", id === "authPage");
   window.scrollTo(0, 0);
@@ -669,7 +683,7 @@ function syncNotifBadges() {
 
 function renderGameTypes() {
   $("gameTypeGrid").innerHTML = GAME_TYPES_22.map(g => `
-    <button type="button" class="gtype-btn ${g.id === activeGameType.id ? "on" : ""}" data-gid="${g.id}">
+    <button type="button" class="gtype-btn ${g.id === activeGameType.id ? "on" : ""}" data-gid="${esc(g.id)}">
       <b>${esc(g.name)}</b>
       <small>${esc(g.hint)}</small>
     </button>
@@ -678,6 +692,15 @@ function renderGameTypes() {
   $("activeGameLabel").textContent = activeGameType.name;
   $("barMode").textContent = activeGameType.name;
   renderCarts();
+}
+
+function getAioDraftQueue() {
+  const num = ($("aioPageNum").value || "").trim();
+  const price = Number($("aioPagePts").value);
+  const session = $("aioPageSession").value;
+  const q = [...aioCart];
+  if (num && price > 0) q.push({ gameType: "All In One", session, num, price, quantity: 1 });
+  return q;
 }
 
 function renderAioPage() {
@@ -689,8 +712,20 @@ function renderAioPage() {
       </div>
     `).join("")
     : `<div style="font-size:12px;color:var(--muted)">No bids added yet.</div>`;
+  const total = aioCart.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
   $("aioPageBids").textContent = String(aioCart.length);
-  $("aioPagePtsTotal").textContent = rs(aioCart.reduce((s, x) => s + x.price * (x.quantity || 1), 0));
+  $("aioPagePtsTotal").textContent = rs(total);
+}
+
+function renderAioConfirmPage() {
+  const q = getAioDraftQueue();
+  const total = q.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
+  $("aioConfirmMarket").textContent = activeMarket || "MARKET";
+  $("aioConfirmMeta").textContent = `${q.length} bid(s) · All In One`;
+  $("aioConfirmTotal").textContent = rs(total);
+  $("aioConfirmList").innerHTML = q.length
+    ? q.map(x => `<div class="hist-item"><div><b>${esc(x.session)} · ${esc(x.num)}</b><small>All In One</small></div><b>${rs(x.price)}</b></div>`).join("")
+    : `<div style="font-size:12px;color:var(--muted)">No bids to confirm.</div>`;
 }
 
 function renderCarts() {
@@ -717,6 +752,7 @@ function renderAll() {
   $("dBal").textContent = bal;
   $("gameBal").textContent = bal;
   $("aioBal").textContent = bal;
+  $("aioConfirmBal").textContent = bal;
   $("dName").textContent = state.me?.name || "User";
   $("dMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "";
   $("drName").textContent = state.me?.name || "HANUMAN 800 User";
@@ -888,6 +924,15 @@ $("marketList").onclick = e => {
   showPage("gamePage");
 };
 
+function openAllInOnePage() {
+  if (!activeMarket) activeMarket = MARKETS[0].name;
+  $("aioTitle").textContent = `${activeMarket} · All In One`;
+  $("aioPageMarket").textContent = activeMarket;
+  $("aioSessionBanner").textContent = $("gameSessionBanner").textContent || "OPEN ACTIVE";
+  renderAioPage();
+  showPage("aioPage");
+}
+
 $("gameTypeGrid").onclick = e => {
   const btn = e.target.closest(".gtype-btn");
   if (!btn) return;
@@ -895,17 +940,14 @@ $("gameTypeGrid").onclick = e => {
   if (!found) return;
   activeGameType = found;
   if (found.id === "all_in_one") {
-    $("aioTitle").textContent = `${activeMarket} · All In One`;
-    $("aioPageMarket").textContent = activeMarket;
-    $("aioSessionBanner").textContent = $("gameSessionBanner").textContent;
-    renderAioPage();
-    showPage("aioPage");
+    openAllInOnePage();
     return;
   }
   renderGameTypes();
 };
 
 $("aioBack").onclick = () => { renderGameTypes(); showPage("gamePage"); };
+$("aioConfirmBack").onclick = () => showPage("aioPage");
 
 $("aioPageAddMore").onclick = () => {
   const num = ($("aioPageNum").value || "").trim();
@@ -926,6 +968,13 @@ $("aioPageList").onclick = e => {
   renderCarts();
 };
 
+$("aioNextBtn").onclick = () => {
+  const q = getAioDraftQueue();
+  if (!q.length) return toast("Add at least one bid first");
+  renderAioConfirmPage();
+  showPage("aioConfirmPage");
+};
+
 async function submitOrderQueue(queue) {
   let placed = 0;
   for (const b of queue) {
@@ -940,12 +989,8 @@ async function submitOrderQueue(queue) {
   return placed;
 }
 
-$("aioPageSubmit").onclick = async () => {
-  const num = ($("aioPageNum").value || "").trim();
-  const price = Number($("aioPagePts").value);
-  const session = $("aioPageSession").value;
-  const queue = [...aioCart];
-  if (num && price > 0) queue.push({ gameType: "All In One", session, num, price, quantity: 1 });
+$("aioConfirmSubmit").onclick = async () => {
+  const queue = getAioDraftQueue();
   if (!queue.length) return toast("Add at least one bid first");
   let placed = 0;
   try {
@@ -956,6 +1001,7 @@ $("aioPageSubmit").onclick = async () => {
     renderCarts();
     await loadState();
     toast(`${placed} order(s) placed`);
+    showPage("gamePage");
   } catch (err) {
     await loadState().catch(() => {});
     toast(placed ? `${placed} placed, then failed: ${err.message}` : err.message);
@@ -991,6 +1037,10 @@ $("cartList").onclick = e => {
 };
 
 $("submitBidsBtn").onclick = async () => {
+  if (activeGameType.id === "all_in_one") {
+    openAllInOnePage();
+    return;
+  }
   const current = collectCurrentBids();
   const queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
   if (!queue.length) return toast("Add at least one bid first");
