@@ -34,6 +34,34 @@ MAX_QR_CHARS = 4_000_000          # scanner image, about 3 MB
 MAX_MONEY = Decimal("10000000")   # 1 crore per entry
 
 pool = ConnectionPool(DATABASE_URL, min_size=1, max_size=10, kwargs={"row_factory": dict_row}, open=True)
+
+SETTLEMENT_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS win_settlement (
+  id BIGSERIAL PRIMARY KEY,
+  order_id BIGINT NOT NULL,
+  user_id BIGINT NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+  market TEXT NOT NULL,
+  game_type TEXT NOT NULL,
+  session TEXT NOT NULL DEFAULT 'NONE',
+  matched_number TEXT NOT NULL,
+  stake NUMERIC(12, 2) NOT NULL,
+  multiplier NUMERIC(12, 2) NOT NULL,
+  payout NUMERIC(12, 2) NOT NULL,
+  settled_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_win_settlement_order_session UNIQUE (order_id, session)
+);
+CREATE INDEX IF NOT EXISTS idx_win_settlement_user
+  ON win_settlement(user_id, settled_at DESC);
+"""
+
+
+def init_settlement_schema() -> None:
+    with pool.connection() as conn:
+        conn.execute(SETTLEMENT_SCHEMA_SQL)
+
+
+init_settlement_schema()
+
 # Two separate apps share this code and the database:
 #   user_app  -> customers (also mounts admin_app at /admin and exposes /api/admin/* for standalone admin host)
 #   admin_app -> standalone admin app (can also run as its own Render service)
@@ -42,6 +70,28 @@ admin_api = APIRouter()
 
 # Changing ADMIN_PASSWORD in .env logs the admin out everywhere.
 ADMIN_SUBJECT = "admin-" + hashlib.sha256(f"{ADMIN_USER}:{ADMIN_PASSWORD}".encode()).hexdigest()[:16]
+
+PAYOUT_MULTIPLIERS = {
+    "single_digit": Decimal("9"),
+    "single_bulk": Decimal("9"),
+    "jodi_digit": Decimal("95"),
+    "jodi_bulk": Decimal("95"),
+    "single_panna": Decimal("150"),
+    "single_panna_blk": Decimal("150"),
+    "double_panna": Decimal("300"),
+    "double_panna_blk": Decimal("300"),
+}
+
+GAME_TYPE_KEY_MAP = {
+    "single digit": "single_digit",
+    "single digit bulk": "single_bulk",
+    "jodi digit": "jodi_digit",
+    "jodi digit bulk": "jodi_bulk",
+    "single panna": "single_panna",
+    "single panna bulk": "single_panna_blk",
+    "double panna": "double_panna",
+    "double panna bulk": "double_panna_blk",
+}
 
 
 # ------------------------------------------------------------------ helpers
@@ -103,6 +153,115 @@ def market_results(cur) -> dict:
         return data if isinstance(data, dict) else {}
     except Exception:
         return {}
+
+
+def _digit_sum_mod10(pana: str) -> str:
+    digits = re.sub(r"\D", "", pana or "")
+    if len(digits) != 3:
+        return ""
+    return str(sum(int(ch) for ch in digits) % 10)
+
+
+def _parse_result_entry(entry: dict, fallback_raw: str) -> dict | None:
+    open_pana = re.sub(r"\D", "", str(entry.get("open_pana") or ""))
+    jodi = re.sub(r"\D", "", str(entry.get("jodi") or ""))
+    close_pana = re.sub(r"\D", "", str(entry.get("close_pana") or ""))
+
+    if len(open_pana) != 3 or len(jodi) != 2 or len(close_pana) != 3:
+        m = re.search(r"(\d{3})\D+(\d{2})\D+(\d{3})", fallback_raw or "")
+        if not m:
+            return None
+        open_pana, jodi, close_pana = m.group(1), m.group(2), m.group(3)
+
+    return {
+        "open_pana": open_pana,
+        "jodi": jodi,
+        "close_pana": close_pana,
+        "open_digit": _digit_sum_mod10(open_pana),
+        "close_digit": _digit_sum_mod10(close_pana),
+    }
+
+
+def _parse_order_item(item: str):
+    m = re.match(r"^([^(:]+?)(?:\s*\((OPEN|CLOSE)\))?\s*:\s*(.+)$", (item or "").strip(), re.I)
+    if not m:
+        return None
+    game_key = GAME_TYPE_KEY_MAP.get(m.group(1).strip().lower())
+    if not game_key:
+        return None
+    session = (m.group(2) or "NONE").upper()
+    num = m.group(3).strip()
+    return game_key, session, num
+
+
+def settle_market_wins(conn, market: str, entry: dict) -> int:
+    parsed = _parse_result_entry(entry, str(entry.get("result") or ""))
+    if not parsed:
+        return 0
+
+    orders = conn.execute(
+        """
+        SELECT id, user_id, item, total
+        FROM purchase_order
+        WHERE UPPER(category) = UPPER(%s)
+        """,
+        (market,),
+    ).fetchall()
+
+    settled_count = 0
+    for order in orders:
+        info = _parse_order_item(order["item"])
+        if not info:
+            continue
+        game_key, session, num = info
+        multiplier = PAYOUT_MULTIPLIERS.get(game_key)
+        if not multiplier:
+            continue
+
+        won = False
+        if game_key in ("single_digit", "single_bulk"):
+            won = (session == "OPEN" and num == parsed["open_digit"]) or (
+                session == "CLOSE" and num == parsed["close_digit"]
+            )
+        elif game_key in ("jodi_digit", "jodi_bulk"):
+            won = num == parsed["jodi"]
+        elif game_key in ("single_panna", "single_panna_blk", "double_panna", "double_panna_blk"):
+            won = (session == "OPEN" and num == parsed["open_pana"]) or (
+                session == "CLOSE" and num == parsed["close_pana"]
+            )
+
+        if not won:
+            continue
+
+        stake = Decimal(str(order["total"]))
+        payout = (stake * multiplier).quantize(Decimal("0.01"))
+
+        inserted = conn.execute(
+            """
+            INSERT INTO win_settlement
+                (order_id, user_id, market, game_type, session, matched_number, stake, multiplier, payout)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            ON CONFLICT (order_id, session) DO NOTHING
+            RETURNING id
+            """,
+            (order["id"], order["user_id"], market, game_key, session, num, stake, multiplier, payout),
+        ).fetchone()
+
+        if not inserted:
+            continue
+
+        conn.execute("SELECT id FROM app_user WHERE id = %s FOR UPDATE", (order["user_id"],))
+        conn.execute(
+            "UPDATE app_user SET balance = balance + %s, updated_at = now() WHERE id = %s",
+            (payout, order["user_id"]),
+        )
+        conn.execute(
+            "INSERT INTO wallet_adjustment (user_id, amount, reason) VALUES (%s, %s, %s)",
+            (order["user_id"], payout, f"Win {market} {order['item']}"),
+        )
+        settled_count += 1
+
+    return settled_count
 
 
 # Same field names for the user page and the admin page.
@@ -314,7 +473,7 @@ def set_result(body: ResultIn):
     result = (body.result or f"{open_pana}-{jodi}-{close_pana}").strip()
     with pool.connection() as conn, conn.cursor() as cur:
         data = market_results(cur)
-        data[market] = {
+        entry = {
             "market": market,
             "open_pana": open_pana,
             "jodi": jodi,
@@ -322,12 +481,14 @@ def set_result(body: ResultIn):
             "result": result,
             "updated_at": int(time.time() * 1000),
         }
+        data[market] = entry
         conn.execute(
             "INSERT INTO app_setting (key, value) VALUES ('results_json', %s) "
             "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
             (json.dumps(data),),
         )
-    return {"ok": True, "results": data}
+        settled_wins = settle_market_wins(conn, market, entry)
+    return {"ok": True, "results": data, "settled_wins": settled_wins}
 
 
 class ReviewIn(BaseModel):
