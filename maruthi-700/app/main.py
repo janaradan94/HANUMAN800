@@ -1,10 +1,11 @@
-"""DC SARA777 - shop with wallet, deposits, withdrawals and an admin page (FastAPI + PostgreSQL)."""
+"""HANUMAN 800 - shop with wallet, deposits, withdrawals and an admin page (FastAPI + PostgreSQL)."""
 import hashlib
 import hmac
 import json
 import mimetypes
 import os
 import re
+import time
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Literal
@@ -130,6 +131,11 @@ class LoginIn(BaseModel):
     password: str
 
 
+class ChangePasswordIn(BaseModel):
+    old_password: str = Field(min_length=1, max_length=200)
+    new_password: str = Field(min_length=4, max_length=200)
+
+
 @user_api.post("/api/register", status_code=201)
 def register(body: RegisterIn):
     mobile = body.mobile.strip()
@@ -156,6 +162,23 @@ def login(body: LoginIn):
     if not r or not verify_password(body.password, r["password_hash"]):
         raise HTTPException(401, "Wrong mobile or password")
     return {"token": make_token(f"u{r['id']}")}
+
+
+@user_api.post("/api/change-password")
+def change_password(body: ChangePasswordIn, user_id: int = Depends(current_user)):
+    with pool.connection() as conn:
+        r = conn.execute("SELECT password_hash FROM app_user WHERE id = %s FOR UPDATE", (user_id,)).fetchone()
+        if not r:
+            raise HTTPException(401, "Please log in again")
+        if not verify_password(body.old_password, r["password_hash"]):
+            raise HTTPException(400, "Current password is wrong")
+        if body.old_password == body.new_password:
+            raise HTTPException(400, "New password must be different from current password")
+        conn.execute(
+            "UPDATE app_user SET password_hash = %s, updated_at = now() WHERE id = %s",
+            (hash_password(body.new_password), user_id),
+        )
+    return {"ok": True}
 
 
 class AdminLoginIn(BaseModel):
@@ -201,11 +224,13 @@ class DepositIn(BaseModel):
 @user_api.post("/api/deposits", status_code=201)
 def new_deposit(body: DepositIn, user_id: int = Depends(current_user)):
     amt, utr = money(body.amount), body.utr.strip()
+    if not utr:
+        raise HTTPException(400, "Upload payment screenshot to detect UTR")
     try:
         with pool.connection() as conn:
             conn.execute("INSERT INTO deposit (user_id, amount, utr) VALUES (%s,%s,%s)", (user_id, amt, utr))
     except UniqueViolation:
-        raise HTTPException(409, "This UTR / transaction ID was already submitted")
+        raise HTTPException(409, "UTR already given")
     return {"ok": True}
 
 
@@ -295,6 +320,7 @@ def set_result(body: ResultIn):
             "jodi": jodi,
             "close_pana": close_pana,
             "result": result,
+            "updated_at": int(time.time() * 1000),
         }
         conn.execute(
             "INSERT INTO app_setting (key, value) VALUES ('results_json', %s) "
@@ -395,7 +421,7 @@ default_origins = [
 cors_origins = [o.strip().rstrip("/") for o in cors_raw.split(",") if o.strip()] if cors_raw else default_origins
 allow_all = "*" in cors_origins
 
-user_app = FastAPI(title="DC SARA777 - User API", version="1.0.0")
+user_app = FastAPI(title="HANUMAN 800 - User API", version="1.0.0")
 user_app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"] if allow_all else cors_origins,
@@ -405,7 +431,7 @@ user_app.add_middleware(
 )
 user_app.include_router(user_api)
 user_app.include_router(admin_api)
-user_app.mount("/admin", admin_app := FastAPI(title="DC SARA777 - Admin API", version="1.0.0"))
+user_app.mount("/admin", admin_app := FastAPI(title="HANUMAN 800 - Admin API", version="1.0.0"))
 admin_app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"] if allow_all else cors_origins,
