@@ -102,8 +102,8 @@
   .ticker-dot { color: #2dd4bf; font-size: 15px; }
   @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-  .sec-tabs { margin: 0 16px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .sec-tab { border: 1.5px solid #a5b4fc; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 800; padding: 10px 8px; border-radius: 999px; cursor: pointer; }
+  .sec-tabs { margin: 0 16px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sec-tab { border: 1.5px solid #a5b4fc; background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; padding: 10px 12px; border-radius: 999px; cursor: pointer; }
   .sec-tab.on { background: linear-gradient(135deg, var(--ink) 0%, #0f766e 100%); color: #5eead4; border-color: var(--ink); }
 
   /* MARKET CARDS */
@@ -355,8 +355,7 @@
 
     <div class="sec-tabs">
       <button type="button" class="sec-tab on" id="tabMarkets">Main Markets</button>
-      <button type="button" class="sec-tab" id="tabStarline">Starline</button>
-      <button type="button" class="sec-tab" id="tabResult">Games</button>
+      <button type="button" class="sec-tab" id="tabResult">Result</button>
     </div>
 
     <div class="markets" id="marketList"></div>
@@ -572,6 +571,7 @@ const USED_UTR_KEY = "m700-used-utrs";
 const NOTIF_KEY = "h800-result-notifs";
 const SEEN_RES_KEY = "h800-seen-results";
 const SETTINGS_KEY = "h800-settings";
+const SETTLED_UI_KEY = "h800-ui-settled-orders";
 
 const MARKETS = [
   { name: "SRIDEVI",        start: "06:00", bidEnd1: "11:30", res1: "11:35", open2: "11:35", close2: "12:30", res2: "12:35", days: "MON-SAT" },
@@ -642,6 +642,9 @@ function isUtrDuplicate(utr) {
   if (getUsedUtrs().has(utr)) return true;
   return (state.deps || []).some(d => String(d.utr || "").trim() === utr);
 }
+
+function getSettledUiSet() { return new Set(loadJson(SETTLED_UI_KEY, [])); }
+function saveSettledUiSet(set) { saveJson(SETTLED_UI_KEY, [...set]); }
 
 let state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] };
 let activeMarket = "";
@@ -731,6 +734,81 @@ function detectResultChanges(newResults) {
   saveJson(SEEN_RES_KEY, seenResults);
   if (added) saveJson(NOTIF_KEY, notifications);
   syncNotifBadges();
+}
+
+function digitSumMod10(pana) {
+  const digits = String(pana || "").replace(/\D/g, "");
+  if (digits.length !== 3) return "";
+  return String([...digits].reduce((a, b) => a + Number(b), 0) % 10);
+}
+
+function parseResultParts(raw) {
+  const m = String(raw || "").match(/(\d{3})\D+(\d{2})\D+(\d{3})/);
+  if (!m) return null;
+  return {
+    openPana: m[1],
+    jodi: m[2],
+    closePana: m[3],
+    openDigit: digitSumMod10(m[1]),
+    closeDigit: digitSumMod10(m[3]),
+  };
+}
+
+function previewUiWins() {
+  if (!state.me || !Array.isArray(state.orders) || !state.results) return;
+  const settled = getSettledUiSet();
+  let added = 0;
+
+  const multMap = {
+    "single digit": 9,
+    "single digit bulk": 9,
+    "jodi digit": 95,
+    "jodi digit bulk": 95,
+    "single panna": 150,
+    "single panna bulk": 150,
+    "double panna": 300,
+    "double panna bulk": 300,
+  };
+
+  for (const o of state.orders) {
+    const key = String(o.id ?? `${o.category}|${o.item}|${o.at}`);
+    if (settled.has(key)) continue;
+
+    const parts = parseResultParts(state.results[o.category]?.result);
+    if (!parts) continue;
+
+    const m = String(o.item || "").match(/^([^(:]+?)(?:\s*\((OPEN|CLOSE)\))?\s*:\s*(.+)$/i);
+    if (!m) continue;
+
+    const gKey = m[1].trim().toLowerCase();
+    const sess = (m[2] || "NONE").toUpperCase();
+    const num = m[3].trim();
+    const mult = multMap[gKey];
+    if (!mult) continue;
+
+    let won = false;
+    if (gKey.startsWith("single digit")) {
+      won = (sess === "OPEN" && num === parts.openDigit) || (sess === "CLOSE" && num === parts.closeDigit);
+    } else if (gKey.startsWith("jodi digit")) {
+      won = num === parts.jodi;
+    } else if (gKey.startsWith("single panna") || gKey.startsWith("double panna")) {
+      won = (sess === "OPEN" && num === parts.openPana) || (sess === "CLOSE" && num === parts.closePana);
+    }
+
+    if (won) {
+      const payout = Number(o.total || 0) * mult;
+      state.me.bal = Number(state.me.bal || 0) + payout;
+      state.adj = state.adj || [];
+      state.adj.unshift({ at: Date.now(), reason: `Win ${o.category} ${o.item}`, amt: payout });
+      settled.add(key);
+      added += 1;
+    }
+  }
+
+  if (added) {
+    saveSettledUiSet(settled);
+    toast(`${added} winning bid(s) matched in view`);
+  }
 }
 
 function syncNotifBadges() {
@@ -899,6 +977,7 @@ async function loadState() {
   const s = await api("/api/me/state");
   state = { ...state, ...s };
   detectResultChanges(state.results);
+  previewUiWins();
   renderAll();
 }
 
@@ -1131,13 +1210,13 @@ function openInfoPage(section) {
   } else if (section === "rates") {
     $("infoTitle").textContent = "Games Rates";
     body.innerHTML = `<div class="card-box guide-list">
-      <div><b>Single Digit:</b> 1 ka 9.5</div>
+      <div><b>Single Digit:</b> 1 ka 9</div>
       <div><b>Jodi Digit:</b> 1 ka 95</div>
-      <div><b>Single Panna:</b> 1 ka 140</div>
-      <div><b>Double Panna:</b> 1 ka 280</div>
-      <div><b>Triple Panna:</b> 1 ka 700</div>
-      <div><b>Half Sangam:</b> 1 ka 1000</div>
-      <div><b>Full Sangam:</b> 1 ka 10000</div>
+      <div><b>Single Panna:</b> 1 ka 150</div>
+      <div><b>Double Panna:</b> 1 ka 300</div>
+      <div><b>Triple Panna:</b> </div>
+      <div><b>Half Sangam:</b> </div>
+      <div><b>Full Sangam:</b> </div>
     </div>`;
   } else if (section === "guide") {
     $("infoTitle").textContent = "App Guide";
@@ -1258,14 +1337,12 @@ $("presets").onclick = e => {
 
 function setHomeTab(tab) {
   $("tabMarkets").classList.toggle("on", tab === "markets");
-  $("tabStarline").classList.toggle("on", tab === "starline");
-  $("tabResult").classList.toggle("on", tab === "games");
-  $("marketList").classList.toggle("hide", tab === "games");
-  $("resultList").classList.toggle("hide", tab !== "games");
+  $("tabResult").classList.toggle("on", tab === "result");
+  $("marketList").classList.toggle("hide", tab === "result");
+  $("resultList").classList.toggle("hide", tab !== "result");
 }
 $("tabMarkets").onclick = () => setHomeTab("markets");
-$("tabStarline").onclick = () => { setHomeTab("starline"); toast("Starline uses Main Markets schedule"); };
-$("tabResult").onclick = () => setHomeTab("games");
+$("tabResult").onclick = () => setHomeTab("result");
 
 $("goDep").onclick = () => showPage("depPage");
 $("navFunds").onclick = () => showPage("depPage");
