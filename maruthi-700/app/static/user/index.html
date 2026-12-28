@@ -47,6 +47,7 @@
 
   .hide { display: none !important; }
 
+  /* AUTH */
   .auth {
     min-height: 100vh;
     padding: 28px 18px 40px;
@@ -74,6 +75,7 @@
     color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
   }
 
+  /* HEADER */
   .top {
     position: sticky; top: 0; z-index: 20;
     background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
@@ -86,6 +88,7 @@
   .brand span { background: var(--ink); color: #5eead4; padding: 2px 7px; border-radius: 6px; margin-right: 4px; }
   .bal-pill { background: var(--ink); color: #99f6e4; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; white-space: nowrap; border: 1px solid rgba(94, 234, 212, 0.35); }
 
+  /* QUICK ACTIONS & TICKER */
   .qa-wrap { padding: 14px 12px 10px; background: linear-gradient(180deg, #0d9488 0%, #cbd5e1 45%, var(--bg) 100%); }
   .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .qa-btn { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; box-shadow: 0 4px 12px rgba(10, 17, 40, 0.08); text-decoration: none; }
@@ -103,6 +106,7 @@
   .sec-tab { flex: 1; border: 1.5px solid #a5b4fc; background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; padding: 10px 14px; border-radius: 999px; cursor: pointer; }
   .sec-tab.on { background: linear-gradient(135deg, var(--ink) 0%, #1e3a8a 100%); color: #5eead4; border-color: var(--ink); }
 
+  /* MARKET CARDS */
   .markets { padding: 0 16px; display: flex; flex-direction: column; gap: 11px; }
   .mcard { background: var(--card); border-radius: 16px; padding: 13px 14px; border-left: 5px solid var(--ok); box-shadow: 0 3px 12px rgba(10, 17, 40, 0.07); cursor: pointer; }
   .mcard.closed { border-left-color: var(--bad); }
@@ -118,7 +122,6 @@
 
   .play-btn { border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 800; background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); color: #f8fafc; cursor: pointer; white-space: nowrap; }
   .play-btn.closed { background: #e2e8f0; color: #64748b; }
-
   .m-times { margin-top: 9px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 11.5px; font-weight: 700; color: #334155; display: flex; justify-content: space-between; gap: 8px; }
 
   .res-card { background: #fff; border-radius: 16px; padding: 13px 14px; border-left: 5px solid var(--accent); box-shadow: 0 3px 12px rgba(10, 17, 40, 0.07); }
@@ -128,10 +131,12 @@
   .res-pill { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: #0c4a6e; }
   .res-pill b { display: block; color: var(--ink); font-size: 12.5px; margin-top: 2px; }
 
+  /* SUBPAGES */
   .subhead { position: sticky; top: 0; z-index: 20; background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
   .back { width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(10, 17, 40, 0.18); color: #f8fafc; font-size: 18px; font-weight: 900; cursor: pointer; }
-  .subhead h2 { font-size: 17px; font-weight: 900; color: #f8fafc; flex: 1; }
-  .pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .subhead h2 { font-size: 16px; font-weight: 900; color: #f8fafc; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+
   .u-strip { background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%); color: #fff; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
   .u-strip small { color: #94a3b8; font-size: 11px; display: block; }
   .u-strip span { color: #99f6e4; font-size: 12px; display: block; margin-top: 2px; }
@@ -139,9 +144,9 @@
   .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .preset { padding: 10px 6px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 13px; font-weight: 800; color: var(--ink); cursor: pointer; }
   .preset.on { background: var(--gold-light); border-color: var(--gold); color: var(--gold-dark); }
-  .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .card-box input, .card-box select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 600; }
-  .utr-locked { background: #f1f5f9; color: var(--ink); font-weight: 900; letter-spacing: 0.8px; cursor: not-allowed; }
+  .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+  .card-box input, .card-box select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; }
+  .utr-locked { background: #f1f5f9 !important; color: var(--ink); font-weight: 900; letter-spacing: 0.8px; cursor: not-allowed; }
   .ocr-status { font-size: 12px; font-weight: 700; color: var(--muted); }
   .ocr-status.err { color: var(--bad); }
   .ocr-status.ok { color: var(--ok); }
@@ -149,40 +154,115 @@
   .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; margin: 0 auto; display: block; }
   .hist-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; }
   .hist-item small { color: var(--muted); display: block; }
-  .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-  .st.pending { background: #fef3c7; color: #92400e; }
-  .st.done { background: #d1fae5; color: #065f46; }
-  .st.rejected { background: #ffe4e6; color: #9f1239; }
 
-  .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-  .gtype-btn {
-    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 10px;
-    text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
-    box-shadow: 0 2px 8px rgba(10, 17, 40, 0.06);
+  /* 22 GAME TYPE VERTICAL LIST (EXACT VIDEO LAYOUT) */
+  .glist { display: flex; flex-direction: column; gap: 10px; }
+  .glist-row {
+    width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 3px 10px rgba(10, 17, 40, 0.05); cursor: pointer; text-align: left;
   }
-  .gtype-btn.on { border-color: var(--gold); background: var(--gold-light); }
-  .gtype-btn b { font-size: 12.5px; font-weight: 900; color: var(--ink); }
-  .gtype-btn small { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .glist-row:active { transform: scale(0.99); background: var(--gold-light); }
+  .glist-ico {
+    width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+    background: var(--gold-light); color: var(--gold-dark);
+    display: grid; place-items: center; font-size: 14px; font-weight: 900;
+  }
+  .glist-txt { flex: 1; }
+  .glist-txt b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .glist-txt small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .glist-arr {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--gold-light);
+    color: var(--gold-dark); display: grid; place-items: center; font-weight: 900; font-size: 15px;
+  }
 
-  .active-banner {
-    background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
-    color: #ecfdf5; border-radius: 12px; padding: 10px 12px;
-    display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800;
+  /* DEDICATED GAMEPLAY SCREEN (VIDEO STYLE) */
+  .play-top-card {
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+    border-radius: 16px; padding: 13px 14px; color: #fff;
+    display: flex; flex-direction: column; gap: 8px;
   }
-  .active-pill { background: #a7f3d0; color: #064e3b; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900; }
-  .submit-bar {
+  .play-top-card label { font-size: 12.5px; font-weight: 800; }
+  .play-top-card select {
+    width: 100%; padding: 11px 12px; border-radius: 12px; border: none;
+    background: #fff; color: var(--ink); font-size: 14px; font-weight: 800;
+  }
+  .open-banner-row {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; color: var(--ink);
+  }
+  .open-pill { background: var(--ok); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 900; white-space: nowrap; }
+
+  .entry-card {
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+    border-radius: 16px; padding: 13px; color: #fff;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .entry-card label { font-size: 12px; font-weight: 800; display: block; margin-bottom: 5px; }
+  .entry-card input {
+    width: 100%; padding: 11px 10px; border-radius: 12px; border: none;
+    background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 800;
+  }
+  .add-more-wrap { display: flex; justify-content: flex-end; }
+  .btn-add-more {
+    border: none; border-radius: 12px; padding: 11px 22px; font-size: 14px; font-weight: 900;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 100%); color: #fff; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+
+  /* SINGLE DIGIT 1..5 / 6..0 GRID (EXACT VIDEO LAYOUT) */
+  .sd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .sd-cell {
+    display: flex; align-items: stretch; border-radius: 11px; overflow: hidden;
+    border: 1.5px solid #cbd5e1; background: #fff;
+  }
+  .sd-num {
+    width: 38px; flex-shrink: 0; background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+    color: #fff; font-size: 15px; font-weight: 900; display: grid; place-items: center;
+  }
+  .sd-cell input {
+    width: 100%; border: none; padding: 10px 8px; font-size: 13px; font-weight: 800;
+    color: var(--ink); background: #fff; outline: none;
+  }
+
+  .empty-bids-box {
+    background: #fff; border: 1px dashed #cbd5e1; border-radius: 16px;
+    padding: 24px 16px; text-align: center; color: var(--muted);
+  }
+  .empty-bids-box b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+  .empty-bids-box small { font-size: 11.5px; }
+
+  .play-bottom-bar {
     position: sticky; bottom: 68px; z-index: 15;
-    background: var(--ink); color: #fff; border-radius: 14px; padding: 10px 12px;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    box-shadow: 0 8px 20px rgba(10, 17, 40, 0.25);
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 16px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 6px 20px rgba(10, 17, 40, 0.12);
   }
-  .submit-bar small { color: #99f6e4; font-size: 11px; display: block; }
-  .submit-bar b { font-size: 14px; }
+  .play-stats { display: flex; gap: 22px; }
+  .play-stats div small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .play-stats div b { display: block; font-size: 16px; font-weight: 900; color: var(--ink); }
+  .btn-submit-pill {
+    border: none; border-radius: 12px; padding: 11px 28px; font-size: 14px; font-weight: 900;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 100%); color: #fff; cursor: pointer;
+  }
+  .btn-submit-pill:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
 
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .btn-sec { width: 100%; border: 1.5px solid var(--ink); border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; background: #fff; color: var(--ink); cursor: pointer; }
+  /* SESSION POPUP MODAL (VIDEO STYLE) */
+  .sess-row {
+    width: 100%; background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 14px;
+    padding: 13px 14px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; text-align: left;
+  }
+  .sess-row b { display: block; font-size: 15px; font-weight: 900; color: var(--ink); }
+  .sess-row small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .sess-check {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--ok);
+    color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 14px;
+  }
+
   .btn-del { border: none; background: var(--bad-bg); color: var(--bad); font-weight: 800; border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 11px; }
 
+  /* DRAWER */
   .drawer-backdrop { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.62); z-index: 70; display: flex; justify-content: flex-start; }
   .drawer { width: 82%; max-width: 310px; height: 100%; background: #fff; padding: 18px 14px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; box-shadow: 8px 0 32px rgba(0,0,0,0.35); }
   .drawer-head { background: linear-gradient(135deg, #0f766e 0%, #10b981 100%); color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 6px; }
@@ -317,7 +397,7 @@
     </div>
   </section>
 
-  <!-- 22 GAME TYPES MARKET PAGE (OPEN MARKETS ONLY) -->
+  <!-- STEP 1: MARKET 22 GAME TYPES LIST (VIDEO 0:09) -->
   <section id="gamePage" class="hide">
     <header class="subhead">
       <button class="back" id="gameBack" type="button">←</button>
@@ -325,103 +405,84 @@
       <div class="bal-pill" id="gameBal">₹0.00</div>
     </header>
     <div class="pad">
-      <div class="active-banner">
-        <span id="gameSessionBanner">OPEN ACTIVE</span>
-        <span class="active-pill" id="activeGamePill">ALL IN ONE</span>
-      </div>
-
-      <div class="card-box">
-        <div style="font-size:12px;font-weight:900;color:var(--muted)">Select Game Type (22)</div>
-        <div class="game-grid" id="gameTypeGrid"></div>
-      </div>
-
-      <form class="card-box" id="fGameBid">
-        <div style="font-size:14px;font-weight:900;color:var(--gold-dark)" id="activeGameLabel">Single Digit</div>
-        <select id="gSession">
-          <option value="OPEN">OPEN</option>
-          <option value="CLOSE">CLOSE</option>
-        </select>
-        <input id="gNums" required placeholder="Numbers (e.g. 5 or 24,42 or 128)">
-        <div class="row-2">
-          <input id="gRate" type="number" min="1" step="0.01" value="10" required placeholder="Points / Rate (₹)">
-          <input id="gQty" type="number" min="1" value="1" required placeholder="Qty">
-        </div>
-        <div class="row-2">
-          <button type="button" class="btn-sec" id="addCartBtn">+ Add to Cart</button>
-          <button type="submit" class="btn-ok">Place Order(s)</button>
-        </div>
-      </form>
-
-      <div class="card-box" id="cartBox">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b style="font-size:13px">Bid Cart (<span id="cartCount">0</span>)</b>
-          <button type="button" class="btn-del" id="clearCartBtn">Clear</button>
-        </div>
-        <div id="cartList" style="display:flex;flex-direction:column;gap:6px"></div>
-      </div>
-
-      <div class="submit-bar">
-        <div>
-          <small>Bids: <b id="barBids">0</b> · Points: <b id="barPts">₹0.00</b></small>
-          <b id="barMode">Single Digit</b>
-        </div>
-        <button type="button" class="btn-ok" id="submitBidsBtn" style="width:auto;padding:10px 18px">Submit</button>
-      </div>
+      <div class="glist" id="gameTypeList"></div>
     </div>
   </section>
 
-  <!-- ALL IN ONE PAGE (STEP 1: ADD BIDS -> NEXT PAGE) -->
-  <section id="aioPage" class="hide">
+  <!-- STEP 2: DEDICATED GAMEPLAY PAGE FOR ALL 22 GAME TYPES (VIDEO 0:11 - 0:45) -->
+  <section id="playPage" class="hide">
     <header class="subhead">
-      <button class="back" id="aioBack" type="button">←</button>
-      <h2 id="aioTitle">All In One</h2>
-      <div class="bal-pill" id="aioBal">₹0.00</div>
+      <button class="back" id="playBack" type="button">←</button>
+      <h2 id="playTitle">MARKET Game</h2>
+      <div class="bal-pill" id="playBal">₹0.00</div>
     </header>
     <div class="pad">
-      <div class="active-banner">
-        <span id="aioSessionBanner">OPEN ACTIVE</span>
-        <span class="active-pill">ALL IN ONE</span>
-      </div>
-
-      <div class="card-box">
-        <select id="aioPageSession">
-          <option value="OPEN">OPEN</option>
-          <option value="CLOSE">CLOSE</option>
+      <!-- Game Type Open/Close Dropdown (shown for session-based games) -->
+      <div class="play-top-card" id="playSessionCard">
+        <label for="playSessionSelect">Game Type</label>
+        <select id="playSessionSelect">
+          <option value="Open">Open</option>
+          <option value="Close">Close</option>
         </select>
-        <div class="row-2">
-          <input id="aioPageNum" placeholder="Enter Digit/Pana/Jodi">
-          <input id="aioPagePts" type="number" min="1" step="0.01" placeholder="Points">
-        </div>
-        <button type="button" class="btn-sec" id="aioPageAddMore">Add more</button>
-        <div id="aioPageList" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
 
-      <div class="submit-bar">
-        <div>
-          <small>Bids: <b id="aioPageBids">0</b> · Points: <b id="aioPagePtsTotal">₹0.00</b></small>
-          <b id="aioPageMarket">MARKET</b>
+      <!-- OPEN ACTIVE Banner (shown for All In One) -->
+      <div class="open-banner-row hide" id="playBannerCard">
+        <span class="open-pill">OPEN ACTIVE</span>
+        <span id="playBannerText">Bidding for OPEN Session (Single, Jodi, Pana)</span>
+      </div>
+
+      <!-- MODE A: SINGLE DIGIT 1..5 / 6..0 GRID (VIDEO 0:22) -->
+      <div class="card-box hide" id="sdGridBox">
+        <div class="sd-grid" id="sdGrid"></div>
+      </div>
+
+      <!-- MODE B: STANDARD ENTRY CARD + ADD MORE (VIDEO 0:11, 0:31, 0:41) -->
+      <div id="stdEntryWrap" style="display:flex;flex-direction:column;gap:10px">
+        <div class="entry-card">
+          <div>
+            <label id="stdNumLabel" for="stdNumInput">Enter Digit/Pana/Jodi</label>
+            <input id="stdNumInput" placeholder="Enter Digit/Pana/Jodi">
+          </div>
+          <div>
+            <label for="stdPtsInput">Points</label>
+            <input id="stdPtsInput" type="number" min="1" step="0.01" placeholder="Enter points">
+          </div>
         </div>
-        <button type="button" class="btn-ok" id="aioNextBtn" style="width:auto;padding:10px 18px">Next →</button>
+        <div class="add-more-wrap">
+          <button type="button" class="btn-add-more" id="stdAddMoreBtn">Add more</button>
+        </div>
+        <div id="stdBidList"></div>
+      </div>
+
+      <!-- BOTTOM BAR: BIDS | POINTS | SUBMIT -->
+      <div class="play-bottom-bar">
+        <div class="play-stats">
+          <div><small>Bids</small><b id="playBidsCount">0</b></div>
+          <div><small>Points</small><b id="playPtsCount">0</b></div>
+        </div>
+        <button type="button" class="btn-submit-pill" id="playSubmitBtn" disabled>Submit</button>
       </div>
     </div>
   </section>
 
-  <!-- ALL IN ONE NEXT PAGE (CONFIRM & SUBMIT) -->
-  <section id="aioConfirmPage" class="hide">
-    <header class="subhead">
-      <button class="back" id="aioConfirmBack" type="button">←</button>
-      <h2>Confirm All In One</h2>
-      <div class="bal-pill" id="aioConfirmBal">₹0.00</div>
-    </header>
-    <div class="pad">
-      <div class="u-strip">
-        <div><b id="aioConfirmMarket">MARKET</b><span id="aioConfirmMeta">0 bids</span></div>
-        <div style="text-align:right"><small>Total Points</small><b id="aioConfirmTotal">₹0.00</b></div>
+  <!-- SELECT GAME TYPE POPUP MODAL (OPEN / CLOSE - VIDEO 0:17 & 0:37) -->
+  <div class="modal hide" id="sessionModal">
+    <div class="modal-box">
+      <div class="cm-head">
+        <h3>Select Game Type</h3>
+        <button type="button" class="cm-close" id="sessCloseBtn">✕</button>
       </div>
-      <div class="card-box" id="aioConfirmList"></div>
-      <button type="button" class="btn-ok" id="aioConfirmSubmit">Confirm &amp; Submit</button>
+      <button type="button" class="sess-row" data-sess="Open">
+        <div><b id="sessOpenTitle">Market Open</b><small>Bid running for Open</small></div>
+        <span class="sess-check">✓</span>
+      </button>
+      <button type="button" class="sess-row" data-sess="Close">
+        <div><b id="sessCloseTitle">Market Close</b><small>Bid running for Close</small></div>
+        <span class="sess-check">✓</span>
+      </button>
     </div>
-  </section>
+  </div>
 
   <!-- WITHDRAW -->
   <section id="wdPage" class="hide">
@@ -479,7 +540,7 @@
     </aside>
   </div>
 
-  <!-- CLOSED MODAL -->
+  <!-- CLOSED MARKET MODAL -->
   <div class="modal hide" id="closedModal">
     <div class="modal-box">
       <div class="cm-head">
@@ -533,29 +594,31 @@ const MARKETS = [
 ];
 
 const GAME_TYPES_22 = [
-  { id: "all_in_one",       name: "All In One",          hint: "Single / Jodi / Pana" },
-  { id: "single_digit",     name: "Single Digit",        hint: "0-9" },
-  { id: "single_bulk",      name: "Single Digit Bulk",   hint: "Multi 0-9" },
-  { id: "jodi_digit",       name: "Jodi Digit",          hint: "00-99" },
-  { id: "jodi_bulk",        name: "Jodi Bulk",           hint: "Multi 00-99" },
-  { id: "single_panna",     name: "Single Panna",        hint: "3-digit SP" },
-  { id: "single_panna_blk", name: "Single Panna Bulk",   hint: "Multi SP" },
-  { id: "double_panna",     name: "Double Panna",        hint: "3-digit DP" },
-  { id: "double_panna_blk", name: "Double Panna Bulk",   hint: "Multi DP" },
-  { id: "triple_panna",     name: "Triple Panna",        hint: "3-digit TP" },
-  { id: "triple_panna_blk", name: "Triple Panna Bulk",   hint: "Multi TP" },
-  { id: "sp_motor",         name: "SP Motor",            hint: "Motor SP" },
-  { id: "dp_motor",         name: "DP Motor",            hint: "Motor DP" },
-  { id: "red_brackets",     name: "Red Brackets",        hint: "Red Jodi" },
-  { id: "odd_even",         name: "Odd Even",            hint: "ODD / EVEN" },
-  { id: "group_jodi",       name: "Group Jodi",          hint: "Group Pair" },
-  { id: "digit_based_jodi", name: "Digit Based Jodi",    hint: "Digit Pair" },
-  { id: "sp_dp_tp",         name: "SP DP TP",            hint: "Combo Pana" },
-  { id: "choice_pana_spdp", name: "Choice Pana SP DP",   hint: "Choice Combo" },
-  { id: "half_sangam_a",    name: "Half Sangam A",       hint: "Open + Close Pana" },
-  { id: "half_sangam_b",    name: "Half Sangam B",       hint: "Open Pana + Close" },
-  { id: "full_sangam",      name: "Full Sangam",         hint: "Open + Close Pana" }
+  { id: "all_in_one",       name: "All In One",        ico: "◈", mode: "std", needsSession: false, label: "Enter Digit/Pana/Jodi", placeholder: "Enter Digit/Pana/Jodi", emptyHint: "Enter a Digit/Pana/Jodi with points and tap Add more" },
+  { id: "single_digit",     name: "Single Digit",      ico: "1", mode: "sd",  needsSession: true },
+  { id: "single_bulk",      name: "Single Digit Bulk", ico: "⊞", mode: "std", needsSession: true,  label: "Single Digit",          placeholder: "Enter Digit (0-9)",    emptyHint: "Enter Single Digit with points and tap Add more" },
+  { id: "jodi_digit",       name: "Jodi Digit",        ico: "2", mode: "std", needsSession: false, label: "Jodi Digit",            placeholder: "Enter Jodi Digit",     emptyHint: "Enter Jodi Digit with points and tap Add more" },
+  { id: "jodi_bulk",        name: "Jodi Digit Bulk",   ico: "▦", mode: "std", needsSession: false, label: "Jodi Digit",            placeholder: "Enter Jodi (00-99)",   emptyHint: "Enter Jodi Digit with points and tap Add more" },
+  { id: "single_panna",     name: "Single Panna",      ico: "1", mode: "std", needsSession: true,  label: "Single Pana",           placeholder: "Enter Single Pana",    emptyHint: "Enter Single Pana with points and tap Add more" },
+  { id: "single_panna_blk", name: "Single Panna Bulk", ico: "1", mode: "std", needsSession: true,  label: "Single Pana",           placeholder: "Enter Single Pana",    emptyHint: "Enter Single Pana with points and tap Add more" },
+  { id: "double_panna",     name: "Double Panna",      ico: "2", mode: "std", needsSession: true,  label: "Double Pana",           placeholder: "Enter Double Pana",    emptyHint: "Enter Double Pana with points and tap Add more" },
+  { id: "double_panna_blk", name: "Double Panna Bulk", ico: "2", mode: "std", needsSession: true,  label: "Double Pana",           placeholder: "Enter Double Pana",    emptyHint: "Enter Double Pana with points and tap Add more" },
+  { id: "triple_panna",     name: "Triple Panna",      ico: "3", mode: "std", needsSession: true,  label: "Triple Pana",           placeholder: "Enter Triple Pana",    emptyHint: "Enter Triple Pana with points and tap Add more" },
+  { id: "triple_panna_blk", name: "Triple Panna Bulk", ico: "3", mode: "std", needsSession: true,  label: "Triple Pana",           placeholder: "Enter Triple Pana",    emptyHint: "Enter Triple Pana with points and tap Add more" },
+  { id: "sp_motor",         name: "SP Motor",          ico: "⚙", mode: "std", needsSession: true,  label: "SP Motor",              placeholder: "Enter Digits",         emptyHint: "Enter SP Motor digits with points and tap Add more" },
+  { id: "dp_motor",         name: "DP Motor",          ico: "⚙", mode: "std", needsSession: true,  label: "DP Motor",              placeholder: "Enter Digits",         emptyHint: "Enter DP Motor digits with points and tap Add more" },
+  { id: "red_brackets",     name: "Red Brackets",      ico: "◈", mode: "std", needsSession: false, label: "Red Bracket",           placeholder: "Enter Red Jodi",       emptyHint: "Enter Red Bracket with points and tap Add more" },
+  { id: "odd_even",         name: "Odd Even",          ico: "⇅", mode: "std", needsSession: true,  label: "Odd / Even",            placeholder: "ODD or EVEN",          emptyHint: "Enter ODD or EVEN with points and tap Add more" },
+  { id: "group_jodi",       name: "Group Jodi",        ico: "⧉", mode: "std", needsSession: false, label: "Group Jodi",            placeholder: "Enter Jodi",           emptyHint: "Enter Group Jodi with points and tap Add more" },
+  { id: "digit_based_jodi", name: "Digit Based Jodi",  ico: "⌗", mode: "std", needsSession: false, label: "Digit Based Jodi",      placeholder: "Enter Digit / Jodi",   emptyHint: "Enter Digit Based Jodi with points and tap Add more" },
+  { id: "sp_dp_tp",         name: "SP DP TP",          ico: "✦", mode: "std", needsSession: true,  label: "SP DP TP",              placeholder: "Enter Digit",          emptyHint: "Enter Digit with points and tap Add more" },
+  { id: "choice_pana_spdp", name: "Choice Pana SP DP", ico: "❖", mode: "std", needsSession: true,  label: "Choice Pana",           placeholder: "Enter Pana",           emptyHint: "Enter Choice Pana with points and tap Add more" },
+  { id: "half_sangam_a",    name: "Half Sangam A",     ico: "◐", mode: "std", needsSession: true,  label: "Open Digit - Close Pana", placeholder: "e.g. 5-128",         emptyHint: "Enter Open Digit - Close Pana with points and tap Add more" },
+  { id: "half_sangam_b",    name: "Half Sangam B",     ico: "◑", mode: "std", needsSession: true,  label: "Open Pana - Close Digit", placeholder: "e.g. 128-5",         emptyHint: "Enter Open Pana - Close Digit with points and tap Add more" },
+  { id: "full_sangam",      name: "Full Sangam",       ico: "●", mode: "std", needsSession: false, label: "Open Pana - Close Pana",  placeholder: "e.g. 128-345",       emptyHint: "Enter Open Pana - Close Pana with points and tap Add more" }
 ];
+
+const SD_ORDER = [1, 6, 2, 7, 3, 8, 4, 9, 5, 0];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -588,8 +651,9 @@ function isUtrDuplicate(utr) {
 let state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] };
 let activeMarket = "";
 let activeGameType = GAME_TYPES_22[0];
-let aioCart = [];
-let bidCart = [];
+let activeSession = "Open";
+let pendingGameType = null;
+let playBids = [];
 let showResultsLine = false;
 let ocrBusy = false;
 let toastTimer;
@@ -642,7 +706,7 @@ function getMarketState(m) {
 }
 
 function showPage(id) {
-  ["authPage", "homePage", "depPage", "gamePage", "aioPage", "aioConfirmPage", "wdPage", "histPage", "infoPage"]
+  ["authPage", "homePage", "depPage", "gamePage", "playPage", "wdPage", "histPage", "infoPage"]
     .forEach(p => $(p).classList.toggle("hide", p !== id));
   $("bnav").classList.toggle("hide", id === "authPage");
   window.scrollTo(0, 0);
@@ -681,69 +745,106 @@ function syncNotifBadges() {
   $("drNotifBadge").textContent = String(unreadNotifs);
 }
 
-function renderGameTypes() {
-  $("gameTypeGrid").innerHTML = GAME_TYPES_22.map(g => `
-    <button type="button" class="gtype-btn ${g.id === activeGameType.id ? "on" : ""}" data-gid="${esc(g.id)}">
-      <b>${esc(g.name)}</b>
-      <small>${esc(g.hint)}</small>
+/* STEP 1: RENDER 22 GAME TYPE LIST */
+function renderGameTypeList() {
+  $("gameTypeList").innerHTML = GAME_TYPES_22.map(g => `
+    <button type="button" class="glist-row" data-gid="${esc(g.id)}">
+      <div class="glist-ico">${esc(g.ico)}</div>
+      <div class="glist-txt">
+        <b>${esc(g.name)}</b>
+      </div>
+      <div class="glist-arr">›</div>
     </button>
   `).join("");
-  $("activeGamePill").textContent = activeGameType.name.toUpperCase();
-  $("activeGameLabel").textContent = activeGameType.name;
-  $("barMode").textContent = activeGameType.name;
-  renderCarts();
 }
 
-function getAioDraftQueue() {
-  const num = ($("aioPageNum").value || "").trim();
-  const price = Number($("aioPagePts").value);
-  const session = $("aioPageSession").value;
-  const q = [...aioCart];
-  if (num && price > 0) q.push({ gameType: "All In One", session, num, price, quantity: 1 });
-  return q;
-}
+/* STEP 2: OPEN DEDICATED GAMEPLAY PAGE */
+function openPlayPage(gameType, sessionChoice) {
+  activeGameType = gameType;
+  activeSession = sessionChoice || "Open";
+  playBids = [];
 
-function renderAioPage() {
-  $("aioPageList").innerHTML = aioCart.length
-    ? aioCart.map((x, i) => `
-      <div class="hist-item">
-        <div><b>${esc(x.session)} · ${esc(x.num)}</b><small>${rs(x.price)}</small></div>
-        <button type="button" class="btn-del" data-rm-aio-page="${i}">✕</button>
+  $("playTitle").textContent = `${activeMarket} ${gameType.name}`;
+  $("playBal").textContent = rs(state.me?.bal || 0);
+
+  if (gameType.id === "all_in_one") {
+    $("playSessionCard").classList.add("hide");
+    $("playBannerCard").classList.remove("hide");
+  } else if (gameType.needsSession) {
+    $("playSessionCard").classList.remove("hide");
+    $("playBannerCard").classList.add("hide");
+    $("playSessionSelect").value = activeSession;
+  } else {
+    $("playSessionCard").classList.add("hide");
+    $("playBannerCard").classList.add("hide");
+  }
+
+  if (gameType.mode === "sd") {
+    $("sdGridBox").classList.remove("hide");
+    $("stdEntryWrap").classList.add("hide");
+    $("sdGrid").innerHTML = SD_ORDER.map(d => `
+      <div class="sd-cell">
+        <div class="sd-num">${d}</div>
+        <input type="number" min="1" step="0.01" inputmode="numeric" data-sd-digit="${d}" placeholder="Enter Points">
       </div>
-    `).join("")
-    : `<div style="font-size:12px;color:var(--muted)">No bids added yet.</div>`;
-  const total = aioCart.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
-  $("aioPageBids").textContent = String(aioCart.length);
-  $("aioPagePtsTotal").textContent = rs(total);
+    `).join("");
+  } else {
+    $("sdGridBox").classList.add("hide");
+    $("stdEntryWrap").classList.remove("hide");
+    $("stdNumLabel").textContent = gameType.label || "Number";
+    $("stdNumInput").placeholder = gameType.placeholder || "Enter Number";
+    $("stdNumInput").value = "";
+    $("stdPtsInput").value = "";
+  }
+
+  renderPlaySummary();
+  showPage("playPage");
 }
 
-function renderAioConfirmPage() {
-  const q = getAioDraftQueue();
-  const total = q.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
-  $("aioConfirmMarket").textContent = activeMarket || "MARKET";
-  $("aioConfirmMeta").textContent = `${q.length} bid(s) · All In One`;
-  $("aioConfirmTotal").textContent = rs(total);
-  $("aioConfirmList").innerHTML = q.length
-    ? q.map(x => `<div class="hist-item"><div><b>${esc(x.session)} · ${esc(x.num)}</b><small>All In One</small></div><b>${rs(x.price)}</b></div>`).join("")
-    : `<div style="font-size:12px;color:var(--muted)">No bids to confirm.</div>`;
+function getSdEntries() {
+  const out = [];
+  document.querySelectorAll("[data-sd-digit]").forEach(inp => {
+    const pts = Number(inp.value);
+    if (pts > 0) {
+      out.push({ num: inp.dataset.sdDigit, pts, session: $("playSessionSelect").value });
+    }
+  });
+  return out;
 }
 
-function renderCarts() {
-  renderAioPage();
-  $("cartCount").textContent = bidCart.length;
-  $("cartList").innerHTML = bidCart.length
-    ? bidCart.map((x, i) => `
+function renderPlaySummary() {
+  if (activeGameType.mode === "sd") {
+    const entries = getSdEntries();
+    const total = entries.reduce((s, x) => s + x.pts, 0);
+    $("playBidsCount").textContent = String(entries.length);
+    $("playPtsCount").textContent = String(total);
+    $("playSubmitBtn").disabled = entries.length === 0;
+    return;
+  }
+
+  const listEl = $("stdBidList");
+  if (!playBids.length) {
+    listEl.innerHTML = `
+      <div class="empty-bids-box">
+        <b>No bids added yet</b>
+        <small>${esc(activeGameType.emptyHint || "Enter a value with points and tap Add more")}</small>
+      </div>`;
+  } else {
+    listEl.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px">` + playBids.map((b, i) => `
       <div class="hist-item">
-        <div><b>${esc(x.gameType)} · ${esc(x.num)}</b><small>${esc(x.session)} · ${x.quantity}× ${rs(x.price)}</small></div>
-        <button type="button" class="btn-del" data-rm-bid="${i}">✕</button>
+        <div>
+          <b>${esc(b.num)} ${activeGameType.needsSession ? `(${esc(b.session)})` : ""}</b>
+          <small>${esc(activeGameType.name)} · ${rs(b.pts)}</small>
+        </div>
+        <button type="button" class="btn-del" data-rm-play="${i}">✕</button>
       </div>
-    `).join("")
-    : `<div style="font-size:12px;color:var(--muted)">No bids in cart yet.</div>`;
+    `).join("") + `</div>`;
+  }
 
-  const bidsCount = bidCart.reduce((s, x) => s + (x.quantity || 1), 0);
-  const ptsTotal = bidCart.reduce((s, x) => s + x.price * (x.quantity || 1), 0);
-  $("barBids").textContent = String(bidsCount);
-  $("barPts").textContent = rs(ptsTotal);
+  const total = playBids.reduce((s, x) => s + x.pts, 0);
+  $("playBidsCount").textContent = String(playBids.length);
+  $("playPtsCount").textContent = String(total);
+  $("playSubmitBtn").disabled = playBids.length === 0;
 }
 
 function renderAll() {
@@ -751,8 +852,7 @@ function renderAll() {
   $("topBal").textContent = bal;
   $("dBal").textContent = bal;
   $("gameBal").textContent = bal;
-  $("aioBal").textContent = bal;
-  $("aioConfirmBal").textContent = bal;
+  $("playBal").textContent = bal;
   $("dName").textContent = state.me?.name || "User";
   $("dMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "";
   $("drName").textContent = state.me?.name || "HANUMAN 800 User";
@@ -899,6 +999,7 @@ $("fDep").onsubmit = async e => {
   }
 };
 
+/* MARKET CLICK -> OPEN 22 GAME TYPE LIST */
 $("marketList").onclick = e => {
   const card = e.target.closest(".mcard");
   if (!card) return;
@@ -915,152 +1016,92 @@ $("marketList").onclick = e => {
     return;
   }
   activeMarket = m.name;
-  activeGameType = GAME_TYPES_22[0];
-  aioCart = [];
-  bidCart = [];
   $("gameTitle").textContent = m.name;
-  $("gameSessionBanner").textContent = `${st.label} ACTIVE`;
-  renderGameTypes();
+  renderGameTypeList();
   showPage("gamePage");
 };
 
-function openAllInOnePage() {
-  if (!activeMarket) activeMarket = MARKETS[0].name;
-  $("aioTitle").textContent = `${activeMarket} · All In One`;
-  $("aioPageMarket").textContent = activeMarket;
-  $("aioSessionBanner").textContent = $("gameSessionBanner").textContent || "OPEN ACTIVE";
-  renderAioPage();
-  showPage("aioPage");
-}
-
-$("gameTypeGrid").onclick = e => {
-  const btn = e.target.closest(".gtype-btn");
-  if (!btn) return;
-  const found = GAME_TYPES_22.find(g => g.id === btn.dataset.gid);
-  if (!found) return;
-  activeGameType = found;
-  if (found.id === "all_in_one") {
-    openAllInOnePage();
-    return;
+/* GAME TYPE ROW CLICK -> SESSION POPUP OR DIRECT PLAY PAGE */
+$("gameTypeList").onclick = e => {
+  const row = e.target.closest(".glist-row");
+  if (!row) return;
+  const gt = GAME_TYPES_22.find(g => g.id === row.dataset.gid);
+  if (!gt) return;
+  if (gt.needsSession) {
+    pendingGameType = gt;
+    $("sessOpenTitle").textContent = `${activeMarket} Open`;
+    $("sessCloseTitle").textContent = `${activeMarket} Close`;
+    $("sessionModal").classList.remove("hide");
+  } else {
+    openPlayPage(gt, "Open");
   }
-  renderGameTypes();
 };
 
-$("aioBack").onclick = () => { renderGameTypes(); showPage("gamePage"); };
-$("aioConfirmBack").onclick = () => showPage("aioPage");
-
-$("aioPageAddMore").onclick = () => {
-  const num = ($("aioPageNum").value || "").trim();
-  const price = Number($("aioPagePts").value);
-  const session = $("aioPageSession").value;
-  if (!num || !(price > 0)) return toast("Enter Digit/Pana/Jodi and Points");
-  aioCart.push({ gameType: "All In One", session, num, price, quantity: 1 });
-  $("aioPageNum").value = "";
-  $("aioPagePts").value = "";
-  renderCarts();
-  toast("Added to bid list");
+$("sessCloseBtn").onclick = () => $("sessionModal").classList.add("hide");
+$("sessionModal").onclick = e => {
+  if (e.target === $("sessionModal")) { $("sessionModal").classList.add("hide"); return; }
+  const row = e.target.closest("[data-sess]");
+  if (!row || !pendingGameType) return;
+  $("sessionModal").classList.add("hide");
+  openPlayPage(pendingGameType, row.dataset.sess);
 };
 
-$("aioPageList").onclick = e => {
-  const btn = e.target.closest("[data-rm-aio-page]");
+$("playBack").onclick = () => showPage("gamePage");
+
+$("playSessionSelect").onchange = () => {
+  activeSession = $("playSessionSelect").value;
+  playBids.forEach(b => { b.session = activeSession; });
+  renderPlaySummary();
+};
+
+$("sdGrid").oninput = () => renderPlaySummary();
+
+$("stdAddMoreBtn").onclick = () => {
+  const num = ($("stdNumInput").value || "").trim();
+  const pts = Number($("stdPtsInput").value);
+  if (!num || !(pts > 0)) return toast(`Enter ${activeGameType.label || "Number"} and Points`);
+  playBids.push({ num, pts, session: $("playSessionSelect").value });
+  $("stdNumInput").value = "";
+  $("stdPtsInput").value = "";
+  renderPlaySummary();
+};
+
+$("stdBidList").onclick = e => {
+  const btn = e.target.closest("[data-rm-play]");
   if (!btn) return;
-  aioCart.splice(+btn.dataset.rmAioPage, 1);
-  renderCarts();
+  playBids.splice(+btn.dataset.rmPlay, 1);
+  renderPlaySummary();
 };
 
-$("aioNextBtn").onclick = () => {
-  const q = getAioDraftQueue();
-  if (!q.length) return toast("Add at least one bid first");
-  renderAioConfirmPage();
-  showPage("aioConfirmPage");
-};
-
-async function submitOrderQueue(queue) {
-  let placed = 0;
-  for (const b of queue) {
-    await api("/api/orders", {
-      category: activeMarket,
-      item: `${b.gameType} (${b.session}): ${b.num}`,
-      price: b.price,
-      quantity: b.quantity
-    });
-    placed += 1;
-  }
-  return placed;
-}
-
-$("aioConfirmSubmit").onclick = async () => {
-  const queue = getAioDraftQueue();
+$("playSubmitBtn").onclick = async () => {
+  const queue = activeGameType.mode === "sd" ? getSdEntries() : [...playBids];
   if (!queue.length) return toast("Add at least one bid first");
+  $("playSubmitBtn").disabled = true;
   let placed = 0;
   try {
-    placed = await submitOrderQueue(queue);
-    aioCart = [];
-    $("aioPageNum").value = "";
-    $("aioPagePts").value = "";
-    renderCarts();
+    for (const b of queue) {
+      const sessTag = activeGameType.needsSession ? ` (${b.session.toUpperCase()})` : "";
+      await api("/api/orders", {
+        category: activeMarket,
+        item: `${activeGameType.name}${sessTag}: ${b.num}`,
+        price: b.pts,
+        quantity: 1
+      });
+      placed += 1;
+    }
+    if (activeGameType.mode === "sd") {
+      document.querySelectorAll("[data-sd-digit]").forEach(inp => { inp.value = ""; });
+    } else {
+      playBids = [];
+    }
+    renderPlaySummary();
     await loadState();
-    toast(`${placed} order(s) placed`);
-    showPage("gamePage");
+    toast(`${placed} bid(s) submitted`);
   } catch (err) {
     await loadState().catch(() => {});
-    toast(placed ? `${placed} placed, then failed: ${err.message}` : err.message);
+    renderPlaySummary();
+    toast(placed ? `${placed} submitted, then failed: ${err.message}` : err.message);
   }
-};
-
-function collectCurrentBids() {
-  const raw = ($("gNums").value || "").trim();
-  const price = Number($("gRate").value);
-  const qty = Math.max(1, Number($("gQty").value || 1));
-  const session = $("gSession").value;
-  if (!raw || !(price > 0)) return null;
-  const nums = raw.split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
-  if (!nums.length) return null;
-  return nums.map(num => ({ gameType: activeGameType.name, session, num, price, quantity: qty }));
-}
-
-$("addCartBtn").onclick = () => {
-  const bids = collectCurrentBids();
-  if (!bids) return toast("Enter valid numbers & rate");
-  bidCart.push(...bids);
-  $("gNums").value = "";
-  renderCarts();
-  toast(`Added ${bids.length} bid(s)`);
-};
-
-$("clearCartBtn").onclick = () => { bidCart = []; renderCarts(); };
-$("cartList").onclick = e => {
-  const btn = e.target.closest("[data-rm-bid]");
-  if (!btn) return;
-  bidCart.splice(+btn.dataset.rmBid, 1);
-  renderCarts();
-};
-
-$("submitBidsBtn").onclick = async () => {
-  if (activeGameType.id === "all_in_one") {
-    openAllInOnePage();
-    return;
-  }
-  const current = collectCurrentBids();
-  const queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
-  if (!queue.length) return toast("Add at least one bid first");
-  let placed = 0;
-  try {
-    placed = await submitOrderQueue(queue);
-    bidCart = [];
-    $("gNums").value = "";
-    renderCarts();
-    await loadState();
-    toast(`${placed} order(s) placed`);
-  } catch (err) {
-    await loadState().catch(() => {});
-    toast(placed ? `${placed} placed, then failed: ${err.message}` : err.message);
-  }
-};
-
-$("fGameBid").onsubmit = async e => {
-  e.preventDefault();
-  $("submitBidsBtn").click();
 };
 
 /* DRAWER & INFO PAGES */
@@ -1236,7 +1277,6 @@ $("gameBack").onclick = () => showPage("homePage");
 $("wdBack").onclick = () => showPage("homePage");
 $("histBack").onclick = () => showPage("homePage");
 $("navHome").onclick = () => showPage("homePage");
-$("menuBtn").onclick = openDrawer;
 $("navLogout").onclick = () => { setToken(""); state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] }; showPage("authPage"); toast("Logged out"); };
 $("cmCloseBtn").onclick = () => $("closedModal").classList.add("hide");
 $("cmOkBtn").onclick = () => $("closedModal").classList.add("hide");
