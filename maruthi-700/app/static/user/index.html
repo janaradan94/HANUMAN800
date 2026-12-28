@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>HANUMAN 800 — Main Markets</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
   :root {
     --gold: #10b981;
@@ -128,7 +129,7 @@
 
   .subhead { position: sticky; top: 0; z-index: 20; background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
   .back { width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(10, 17, 40, 0.18); color: #f8fafc; font-size: 18px; font-weight: 900; cursor: pointer; }
-  .subhead h2 { font-size: 18px; font-weight: 900; color: #f8fafc; }
+  .subhead h2 { font-size: 17px; font-weight: 900; color: #f8fafc; flex: 1; }
   .pad { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
   .u-strip { background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%); color: #fff; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
   .u-strip small { color: #94a3b8; font-size: 11px; display: block; }
@@ -139,14 +140,33 @@
   .preset.on { background: var(--gold-light); border-color: var(--gold); color: var(--gold-dark); }
   .card-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .card-box input, .card-box select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 600; }
+  .utr-locked { background: #f1f5f9; color: var(--ink); font-weight: 900; letter-spacing: 0.8px; cursor: not-allowed; }
+  .ocr-status { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ocr-status.err { color: var(--bad); }
+  .ocr-status.ok { color: var(--ok); }
   .qr-box { text-align: center; }
   .qr-box img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; background: #fff; margin: 0 auto; display: block; }
-  .hist-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .hist-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; }
   .hist-item small { color: var(--muted); display: block; }
   .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
   .st.pending { background: #fef3c7; color: #92400e; }
   .st.done { background: #d1fae5; color: #065f46; }
   .st.rejected { background: #ffe4e6; color: #9f1239; }
+
+  /* 22 GAME TYPES GRID */
+  .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .gtype-btn {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px 10px;
+    text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    box-shadow: 0 2px 8px rgba(10, 17, 40, 0.06);
+  }
+  .gtype-btn.on { border-color: var(--gold); background: var(--gold-light); }
+  .gtype-btn b { font-size: 12.5px; font-weight: 900; color: var(--ink); }
+  .gtype-btn small { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-sec { width: 100%; border: 1.5px solid var(--ink); border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; background: #fff; color: var(--ink); cursor: pointer; }
+  .btn-del { border: none; background: var(--bad-bg); color: var(--bad); font-weight: 800; border-radius: 8px; padding: 5px 8px; cursor: pointer; font-size: 11px; }
 
   .modal { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.72); display: grid; place-items: center; padding: 18px; z-index: 60; }
   .modal-box { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
@@ -236,7 +256,7 @@
     <div class="markets hide" id="resultList"></div>
   </section>
 
-  <!-- DEPOSIT -->
+  <!-- DEPOSIT (SCANNER + OCR SCREENSHOT UTR) -->
   <section id="depPage" class="hide">
     <header class="subhead">
       <button class="back" id="depBack" type="button">←</button>
@@ -261,9 +281,54 @@
           <button type="button" class="preset" data-amt="1000">₹1,000</button>
           <button type="button" class="preset" data-amt="2000">₹2,000</button>
         </div>
-        <button class="btn-ok" type="submit">Submit Deposit Request</button>
+        <label style="font-size:12px;font-weight:800">Upload Payment Screenshot (Auto UTR)</label>
+        <input id="dProof" type="file" accept="image/*" required>
+        <input id="dUtr" class="utr-locked" readonly required placeholder="Auto-detected UTR (locked)">
+        <div id="ocrStatus" class="ocr-status">Upload screenshot after paying to auto-detect 1 UTR.</div>
+        <button class="btn-ok" id="depSubmitBtn" type="submit">Submit Deposit Request</button>
       </form>
       <div id="depHist"></div>
+    </div>
+  </section>
+
+  <!-- 22 GAME TYPES MARKET PAGE (OPEN MARKETS ONLY) -->
+  <section id="gamePage" class="hide">
+    <header class="subhead">
+      <button class="back" id="gameBack" type="button">←</button>
+      <h2 id="gameTitle">MARKET</h2>
+      <div class="bal-pill" id="gameBal">₹0.00</div>
+    </header>
+    <div class="pad">
+      <div class="card-box">
+        <div style="font-size:12px;font-weight:900;color:var(--muted)">Select Game Type (22)</div>
+        <div class="game-grid" id="gameTypeGrid"></div>
+      </div>
+
+      <form class="card-box" id="fGameBid">
+        <div style="font-size:14px;font-weight:900;color:var(--gold-dark)" id="activeGameLabel">All In One</div>
+        <select id="gSession">
+          <option value="OPEN">OPEN</option>
+          <option value="CLOSE">CLOSE</option>
+        </select>
+        <input id="gNums" required placeholder="Numbers (e.g. 5 or 24,42 or 128)">
+        <div class="row-2">
+          <input id="gRate" type="number" min="1" step="0.01" value="10" required placeholder="Points / Rate (₹)">
+          <input id="gQty" type="number" min="1" value="1" required placeholder="Qty">
+        </div>
+        <div class="row-2">
+          <button type="button" class="btn-sec" id="addCartBtn">+ Add to Cart</button>
+          <button type="submit" class="btn-ok">Place Order(s)</button>
+        </div>
+      </form>
+
+      <div class="card-box" id="cartBox">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b style="font-size:13px">Bid Cart (<span id="cartCount">0</span>)</b>
+          <button type="button" class="btn-del" id="clearCartBtn">Clear</button>
+        </div>
+        <div id="cartList" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div style="font-size:12.5px;font-weight:800;color:var(--ink)">Total: <span id="cartTotal">₹0.00</span></div>
+      </div>
     </div>
   </section>
 
@@ -314,26 +379,6 @@
     </div>
   </div>
 
-  <!-- BID MODAL -->
-  <div class="modal hide" id="bidModal">
-    <form class="modal-box" id="fBid">
-      <div class="cm-head">
-        <h3 id="bidTitle">Place Bid</h3>
-        <button type="button" class="cm-close" id="bidCloseBtn">✕</button>
-      </div>
-      <select id="bCat">
-        <option value="Single Digit (Open)">Single Digit (Open)</option>
-        <option value="Single Digit (Close)">Single Digit (Close)</option>
-        <option value="Jodi">Jodi</option>
-        <option value="Pana">Pana</option>
-      </select>
-      <input id="bNum" required maxlength="10" placeholder="Enter number (e.g. 5 or 24 or 268)">
-      <input id="bPrice" type="number" min="1" step="0.01" value="10" required placeholder="Rate / Price (₹)">
-      <input id="bQty" type="number" min="1" value="1" required placeholder="Quantity">
-      <button class="btn-ok" type="submit">Confirm Order</button>
-    </form>
-  </div>
-
   <nav class="bnav hide" id="bnav">
     <button type="button" id="navHist"><span>📜</span>ORDERS</button>
     <button type="button" id="navPass"><span>📒</span>PASSBOOK</button>
@@ -348,6 +393,8 @@
 <script>
 const API_BASE = "";
 const TKEY = "m700-user-token";
+const USED_UTR_KEY = "m700-used-utrs";
+
 const MARKETS = [
   { name: "SRIDEVI",        start: "06:00", bidEnd1: "11:30", res1: "11:35", open2: "11:35", close2: "12:30", res2: "12:35", days: "MON-SAT" },
   { name: "TIME BAZAR",     start: "06:00", bidEnd1: "12:55", res1: "13:05", open2: "13:05", close2: "13:55", res2: "14:05", days: "MON-SAT" },
@@ -363,6 +410,31 @@ const MARKETS = [
   { name: "MAIN BAZAR",     start: "14:00", bidEnd1: "21:55", res1: "22:00", open2: "22:00", close2: "23:54", res2: "23:59", days: "MON-FRI" }
 ];
 
+const GAME_TYPES_22 = [
+  { id: "all_in_one",       name: "All In One",          hint: "Single / Jodi / Pana" },
+  { id: "single_digit",     name: "Single Digit",        hint: "0-9" },
+  { id: "single_bulk",      name: "Single Digit Bulk",   hint: "Multi 0-9" },
+  { id: "jodi_digit",       name: "Jodi Digit",          hint: "00-99" },
+  { id: "jodi_bulk",        name: "Jodi Bulk",           hint: "Multi 00-99" },
+  { id: "single_panna",     name: "Single Panna",        hint: "3-digit SP" },
+  { id: "single_panna_blk", name: "Single Panna Bulk",   hint: "Multi SP" },
+  { id: "double_panna",     name: "Double Panna",        hint: "3-digit DP" },
+  { id: "double_panna_blk", name: "Double Panna Bulk",   hint: "Multi DP" },
+  { id: "triple_panna",     name: "Triple Panna",        hint: "3-digit TP" },
+  { id: "triple_panna_blk", name: "Triple Panna Bulk",   hint: "Multi TP" },
+  { id: "sp_motor",         name: "SP Motor",            hint: "Motor SP" },
+  { id: "dp_motor",         name: "DP Motor",            hint: "Motor DP" },
+  { id: "red_brackets",     name: "Red Brackets",        hint: "Red Jodi" },
+  { id: "odd_even",         name: "Odd Even",            hint: "ODD / EVEN" },
+  { id: "group_jodi",       name: "Group Jodi",          hint: "Group Pair" },
+  { id: "digit_based_jodi", name: "Digit Based Jodi",    hint: "Digit Pair" },
+  { id: "sp_dp_tp",         name: "SP DP TP",            hint: "Combo Pana" },
+  { id: "choice_pana_spdp", name: "Choice Pana SP DP",   hint: "Choice Combo" },
+  { id: "half_sangam_a",    name: "Half Sangam A",       hint: "Open + Close Pana" },
+  { id: "half_sangam_b",    name: "Half Sangam B",       hint: "Open Pana + Close" },
+  { id: "full_sangam",      name: "Full Sangam",         hint: "Open + Close Pana" }
+];
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const rs = n => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -371,9 +443,26 @@ const when = t => new Date(t).toLocaleString("en-IN", { day: "numeric", month: "
 let token = ""; try { token = localStorage.getItem(TKEY) || ""; } catch (e) {}
 function setToken(t) { token = t || ""; try { t ? localStorage.setItem(TKEY, t) : localStorage.removeItem(TKEY); } catch (e) {} }
 
+function getUsedUtrs() {
+  try { return new Set(JSON.parse(localStorage.getItem(USED_UTR_KEY) || "[]")); } catch (e) { return new Set(); }
+}
+function markUtrUsed(utr) {
+  const s = getUsedUtrs();
+  s.add(utr);
+  try { localStorage.setItem(USED_UTR_KEY, JSON.stringify([...s])); } catch (e) {}
+}
+function isUtrDuplicate(utr) {
+  if (!utr) return false;
+  if (getUsedUtrs().has(utr)) return true;
+  return (state.deps || []).some(d => String(d.utr || "").trim() === utr);
+}
+
 let state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] };
 let activeMarket = "";
+let activeGameType = GAME_TYPES_22[0];
+let bidCart = [];
 let showResultsLine = false;
+let ocrBusy = false;
 let toastTimer;
 
 function toast(msg) {
@@ -394,10 +483,7 @@ async function api(path, data) {
   });
   let j = {};
   try { j = await res.json(); } catch (e) {}
-  if (res.status === 401 && token) {
-    setToken("");
-    showPage("authPage");
-  }
+  if (res.status === 401 && token) { setToken(""); showPage("authPage"); }
   if (!res.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Request failed");
   return j;
 }
@@ -427,29 +513,40 @@ function getMarketState(m) {
 }
 
 function showPage(id) {
-  ["authPage", "homePage", "depPage", "wdPage", "histPage"].forEach(p => $(p).classList.toggle("hide", p !== id));
+  ["authPage", "homePage", "depPage", "gamePage", "wdPage", "histPage"].forEach(p => $(p).classList.toggle("hide", p !== id));
   $("bnav").classList.toggle("hide", id === "authPage");
   window.scrollTo(0, 0);
 }
 
-function openUpiPayment(amtNum) {
-  const upiId = (state.upi || "").trim();
-  if (!upiId || !(amtNum > 0)) return false;
-  const params = new URLSearchParams({
-    pa: upiId,
-    pn: "HANUMAN 800",
-    am: amtNum.toFixed(2),
-    cu: "INR",
-    tn: "Wallet Deposit"
-  });
-  window.location.href = `upi://pay?${params.toString()}`;
-  return true;
+function renderGameTypes() {
+  $("gameTypeGrid").innerHTML = GAME_TYPES_22.map(g => `
+    <button type="button" class="gtype-btn ${g.id === activeGameType.id ? "on" : ""}" data-gid="${g.id}">
+      <b>${esc(g.name)}</b>
+      <small>${esc(g.hint)}</small>
+    </button>
+  `).join("");
+  $("activeGameLabel").textContent = activeGameType.name;
+}
+
+function renderCart() {
+  $("cartCount").textContent = bidCart.length;
+  const total = bidCart.reduce((s, x) => s + x.price * x.quantity, 0);
+  $("cartTotal").textContent = rs(total);
+  $("cartList").innerHTML = bidCart.length
+    ? bidCart.map((x, i) => `
+      <div class="hist-item">
+        <div><b>${esc(x.gameType)} · ${esc(x.num)}</b><small>${esc(x.session)} · ${x.quantity}× ${rs(x.price)}</small></div>
+        <button type="button" class="btn-del" data-rm="${i}">✕</button>
+      </div>
+    `).join("")
+    : `<div style="font-size:12px;color:var(--muted)">No bids in cart yet.</div>`;
 }
 
 function renderAll() {
   const bal = rs(state.me?.bal || 0);
   $("topBal").textContent = bal;
   $("dBal").textContent = bal;
+  $("gameBal").textContent = bal;
   $("dName").textContent = state.me?.name || "User";
   $("dMob").textContent = state.me?.mob ? "+91 " + state.me.mob : "";
 
@@ -513,34 +610,94 @@ async function loadState() {
   renderAll();
 }
 
-$("tLogin").onclick = () => { $("tLogin").classList.add("on"); $("tReg").classList.remove("on"); $("fLogin").classList.remove("hide"); $("fReg").classList.add("hide"); };
-$("tReg").onclick = () => { $("tReg").classList.add("on"); $("tLogin").classList.remove("on"); $("fReg").classList.remove("hide"); $("fLogin").classList.add("hide"); };
+function extractUtrFromText(text) {
+  const cleaned = String(text || "");
+  const tagged = cleaned.match(/(?:utr|upi\s*ref|ref\s*no|transaction\s*id)[^0-9]{0,12}(\d{12})/i);
+  if (tagged) return tagged[1];
+  const m12 = cleaned.match(/\b\d{12}\b/);
+  return m12 ? m12[0] : "";
+}
 
-$("fLogin").onsubmit = async e => {
-  e.preventDefault();
+$("dProof").onchange = async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  if ($("dUtr").value) {
+    toast("UTR already given");
+    e.target.value = "";
+    return;
+  }
+  if (!window.Tesseract) {
+    $("ocrStatus").textContent = "OCR engine unavailable. Reload page.";
+    $("ocrStatus").className = "ocr-status err";
+    return;
+  }
+  ocrBusy = true;
+  $("depSubmitBtn").disabled = true;
+  $("ocrStatus").textContent = "Reading UTR from screenshot...";
+  $("ocrStatus").className = "ocr-status";
   try {
-    const j = await api("/api/login", { mobile: $("lMob").value.trim(), password: $("lPw").value });
-    setToken(j.token);
-    await loadState();
-    showPage("homePage");
-    toast("Logged in");
-  } catch (err) { toast(err.message); }
+    const { data } = await Tesseract.recognize(file, "eng");
+    const utr = extractUtrFromText(data?.text || "");
+    if (!utr) {
+      $("ocrStatus").textContent = "Could not detect 12-digit UTR. Upload a clearer screenshot.";
+      $("ocrStatus").className = "ocr-status err";
+      e.target.value = "";
+      return;
+    }
+    if (isUtrDuplicate(utr)) {
+      $("ocrStatus").textContent = "UTR already given";
+      $("ocrStatus").className = "ocr-status err";
+      toast("UTR already given");
+      e.target.value = "";
+      return;
+    }
+    $("dUtr").value = utr;
+    $("dProof").disabled = true;
+    $("ocrStatus").textContent = `Detected & locked UTR: ${utr}`;
+    $("ocrStatus").className = "ocr-status ok";
+    toast("UTR detected");
+  } catch (err) {
+    $("ocrStatus").textContent = "OCR failed. Try another screenshot.";
+    $("ocrStatus").className = "ocr-status err";
+    e.target.value = "";
+  } finally {
+    ocrBusy = false;
+    $("depSubmitBtn").disabled = false;
+  }
 };
 
-$("fReg").onsubmit = async e => {
+$("fDep").onsubmit = async e => {
   e.preventDefault();
+  if (ocrBusy) return toast("Reading screenshot...");
+  const amtNum = Number($("dAmt").value);
+  const utrVal = ($("dUtr").value || "").trim();
+  if (!(amtNum > 0)) return toast("Enter a valid amount");
+  if (!utrVal) return toast("Upload screenshot to detect UTR");
+  if (isUtrDuplicate(utrVal)) {
+    $("ocrStatus").textContent = "UTR already given";
+    $("ocrStatus").className = "ocr-status err";
+    return toast("UTR already given");
+  }
   try {
-    const j = await api("/api/register", {
-      full_name: $("rName").value.trim(),
-      mobile: $("rMob").value.trim(),
-      email: $("rMail").value.trim(),
-      password: $("rPw").value
-    });
-    setToken(j.token);
+    await api("/api/deposits", { amount: amtNum, utr: utrVal });
+    markUtrUsed(utrVal);
+    $("dUtr").value = "";
+    $("dProof").disabled = false;
+    $("dProof").value = "";
+    $("ocrStatus").textContent = "Deposit submitted. Upload next screenshot for a new deposit.";
+    $("ocrStatus").className = "ocr-status ok";
     await loadState();
-    showPage("homePage");
-    toast("Account created");
-  } catch (err) { toast(err.message); }
+    toast("Deposit submitted");
+  } catch (err) {
+    if (/already|duplicate/i.test(err.message)) {
+      markUtrUsed(utrVal);
+      $("ocrStatus").textContent = "UTR already given";
+      $("ocrStatus").className = "ocr-status err";
+      toast("UTR already given");
+    } else {
+      toast(err.message);
+    }
+  }
 };
 
 $("marketList").onclick = e => {
@@ -559,41 +716,97 @@ $("marketList").onclick = e => {
     return;
   }
   activeMarket = m.name;
-  $("bidTitle").textContent = m.name;
-  $("bidModal").classList.remove("hide");
+  activeGameType = GAME_TYPES_22[0];
+  bidCart = [];
+  $("gameTitle").textContent = m.name;
+  renderGameTypes();
+  renderCart();
+  showPage("gamePage");
 };
 
-$("fBid").onsubmit = async e => {
+$("gameTypeGrid").onclick = e => {
+  const btn = e.target.closest(".gtype-btn");
+  if (!btn) return;
+  const found = GAME_TYPES_22.find(g => g.id === btn.dataset.gid);
+  if (!found) return;
+  activeGameType = found;
+  renderGameTypes();
+};
+
+function collectCurrentBids() {
+  const raw = ($("gNums").value || "").trim();
+  const price = Number($("gRate").value);
+  const qty = Math.max(1, Number($("gQty").value || 1));
+  const session = $("gSession").value;
+  if (!raw || !(price > 0)) return null;
+  const nums = raw.split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
+  if (!nums.length) return null;
+  return nums.map(num => ({ gameType: activeGameType.name, session, num, price, quantity: qty }));
+}
+
+$("addCartBtn").onclick = () => {
+  const bids = collectCurrentBids();
+  if (!bids) return toast("Enter valid numbers & rate");
+  bidCart.push(...bids);
+  $("gNums").value = "";
+  renderCart();
+  toast(`Added ${bids.length} bid(s)`);
+};
+
+$("clearCartBtn").onclick = () => { bidCart = []; renderCart(); };
+$("cartList").onclick = e => {
+  const btn = e.target.closest("[data-rm]");
+  if (!btn) return;
+  bidCart.splice(+btn.dataset.rm, 1);
+  renderCart();
+};
+
+$("fGameBid").onsubmit = async e => {
+  e.preventDefault();
+  const current = collectCurrentBids();
+  const queue = bidCart.length ? [...bidCart, ...(current || [])] : (current || []);
+  if (!queue.length) return toast("Enter valid numbers & rate");
+  let placed = 0;
+  try {
+    for (const b of queue) {
+      await api("/api/orders", {
+        category: activeMarket,
+        item: `${b.gameType} (${b.session}): ${b.num}`,
+        price: b.price,
+        quantity: b.quantity
+      });
+      placed += 1;
+    }
+    bidCart = [];
+    $("gNums").value = "";
+    renderCart();
+    await loadState();
+    toast(`${placed} order(s) placed`);
+  } catch (err) {
+    await loadState().catch(() => {});
+    toast(placed ? `${placed} placed, then failed: ${err.message}` : err.message);
+  }
+};
+
+$("tLogin").onclick = () => { $("tLogin").classList.add("on"); $("tReg").classList.remove("on"); $("fLogin").classList.remove("hide"); $("fReg").classList.add("hide"); };
+$("tReg").onclick = () => { $("tReg").classList.add("on"); $("tLogin").classList.remove("on"); $("fReg").classList.remove("hide"); $("fLogin").classList.add("hide"); };
+
+$("fLogin").onsubmit = async e => {
   e.preventDefault();
   try {
-    await api("/api/orders", {
-      category: activeMarket,
-      item: `${$("bCat").value}: ${$("bNum").value.trim()}`,
-      price: Number($("bPrice").value),
-      quantity: Number($("bQty").value)
-    });
-    $("bidModal").classList.add("hide");
-    $("fBid").reset();
-    await loadState();
-    toast("Order placed");
+    const j = await api("/api/login", { mobile: $("lMob").value.trim(), password: $("lPw").value });
+    setToken(j.token); await loadState(); showPage("homePage"); toast("Logged in");
   } catch (err) { toast(err.message); }
 };
 
-$("fDep").onsubmit = async e => {
+$("fReg").onsubmit = async e => {
   e.preventDefault();
-  const amtNum = Number($("dAmt").value);
-  if (!(amtNum > 0)) return toast("Enter a valid amount");
-  const upiId = (state.upi || "").trim();
-  const uniqueUtr = `UPI-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
   try {
-    await api("/api/deposits", { amount: amtNum, utr: uniqueUtr });
-    await loadState();
-    toast("Deposit recorded — opening UPI");
-    if (upiId) {
-      openUpiPayment(amtNum);
-    } else {
-      toast("UPI ID is not set by admin yet");
-    }
+    const j = await api("/api/register", {
+      full_name: $("rName").value.trim(), mobile: $("rMob").value.trim(),
+      email: $("rMail").value.trim(), password: $("rPw").value
+    });
+    setToken(j.token); await loadState(); showPage("homePage"); toast("Account created");
   } catch (err) { toast(err.message); }
 };
 
@@ -601,15 +814,11 @@ $("fWd").onsubmit = async e => {
   e.preventDefault();
   try {
     await api("/api/withdrawals", {
-      amount: Number($("wAmt").value),
-      account_name: $("wName").value.trim(),
-      account_number: $("wAcc").value.trim(),
-      bank_name: $("wBank").value.trim(),
+      amount: Number($("wAmt").value), account_name: $("wName").value.trim(),
+      account_number: $("wAcc").value.trim(), bank_name: $("wBank").value.trim(),
       ifsc: $("wIfsc").value.trim().toUpperCase()
     });
-    $("fWd").reset();
-    await loadState();
-    toast("Withdrawal requested");
+    $("fWd").reset(); await loadState(); toast("Withdrawal requested");
   } catch (err) { toast(err.message); }
 };
 
@@ -646,6 +855,7 @@ $("goWa").onclick = () => window.open("https://wa.me/919481360138", "_blank", "n
 $("navHist").onclick = () => openHistory("orders");
 $("navPass").onclick = () => openHistory("pass");
 $("depBack").onclick = () => showPage("homePage");
+$("gameBack").onclick = () => showPage("homePage");
 $("wdBack").onclick = () => showPage("homePage");
 $("histBack").onclick = () => showPage("homePage");
 $("navHome").onclick = () => showPage("homePage");
@@ -653,7 +863,6 @@ $("menuBtn").onclick = () => loadState().then(() => toast("Updated")).catch(err 
 $("navLogout").onclick = () => { setToken(""); state = { me: null, qr: "", upi: "", results: {}, deps: [], wds: [], orders: [], adj: [] }; showPage("authPage"); toast("Logged out"); };
 $("cmCloseBtn").onclick = () => $("closedModal").classList.add("hide");
 $("cmOkBtn").onclick = () => $("closedModal").classList.add("hide");
-$("bidCloseBtn").onclick = () => $("bidModal").classList.add("hide");
 
 setInterval(() => { showResultsLine = !showResultsLine; renderAll(); }, 3000);
 setInterval(() => { if (token && !document.hidden) loadState().catch(() => {}); }, 15000);
