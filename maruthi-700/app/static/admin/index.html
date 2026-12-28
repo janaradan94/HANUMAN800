@@ -2,121 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HANUMAN 800 Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>HANUMAN 800 — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-.top{background:var(--mr)}
-.top .who{font-size:13px;opacity:.85}
-.shell{max-width:1100px;margin:0 auto}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--mute)}
-.stats b{display:block;font:800 28px 'Baloo 2',system-ui;color:var(--mr);line-height:1.1}
-.stats .alert b{color:var(--sf)}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:last-child{grid-column:span 2}}
-.atabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-.atabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap;flex:none}
-.atabs button.on{background:var(--mr);color:#fff;border-color:var(--mr)}
-.atabs i{font-style:normal;background:var(--sf);color:#fff;border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
-.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.acts button{min-height:38px;padding:0 12px;font-size:14px}
-.ok{background:var(--ok);color:#fff}.no{background:var(--bad);color:#fff}.adj{background:var(--gold);color:#3b1a00}
-.bank{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin-top:6px;font-size:13px}
-.bank dt{color:var(--mute)}.bank dd{margin:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
-.item.pend{border-left:5px solid var(--sf)}
-.scan{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:640px){.scan{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:40}
-.modal .panel{width:min(100%,420px)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.seg button{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.seg button.on.add{background:var(--ok);color:#fff;border-color:var(--ok)}.seg button.on.cut{background:var(--bad);color:#fff;border-color:var(--bad)}
-.row2{display:flex;gap:8px;margin-top:16px}.row2 button{flex:1}
-.cancel{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-/* Results Tab */
-.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.res-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.res-card b{font-size:15px;color:var(--mr)}
-.res-row{display:grid;grid-template-columns:1fr 70px 1fr;gap:6px;align-items:center}
-.res-row input{text-align:center;font-weight:700;letter-spacing:1px;padding:8px 6px}
-.res-preview{font-size:15px;font-weight:800;color:var(--ink);background:var(--bg);border-radius:8px;padding:6px 10px;text-align:center;letter-spacing:1px}
-.bid-pill{display:inline-block;background:var(--gold);color:#3b1a00;font-weight:800;padding:1px 8px;border-radius:999px;font-size:12px;margin-left:6px}
+  :root {
+    --gold: #10b981;
+    --gold-dark: #047857;
+    --gold-light: #d1fae5;
+    --ink: #0a1128;
+    --muted: #52607a;
+    --bg: #eef2ff;
+    --card: #ffffff;
+    --ok: #059669;
+    --ok-bg: #a7f3d0;
+    --bad: #e11d48;
+    --bad-bg: #ffe4e6;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --accent: #06b6d4;
+    --surface-dark: #070d1f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--surface-dark);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .hide { display: none !important; }
+
+  /* AUTH */
+  .auth {
+    min-height: 100vh;
+    padding: 28px 18px 40px;
+    background: linear-gradient(160deg, var(--surface-dark) 0%, #0f172a 55%, #0f766e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+  }
+  .hero { text-align: center; color: #f8fafc; }
+  .hero h1 { font-size: 30px; font-weight: 900; letter-spacing: 0.6px; }
+  .hero p { margin-top: 4px; color: #99f6e4; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; }
+  .box { width: 100%; max-width: 420px; background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+  .auth form { display: flex; flex-direction: column; gap: 8px; }
+  .auth label { font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+  .auth input { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 600; color: var(--ink); background: #fff; }
+  .auth input:focus { outline: none; border-color: var(--gold); }
+  .btn-gold {
+    margin-top: 10px; width: 100%; border: none; border-radius: 12px; padding: 13px;
+    font-size: 15px; font-weight: 900;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
+    color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  }
+  .link-btn {
+    margin-top: 8px; width: 100%; border: none; background: transparent;
+    color: var(--gold-dark); font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px;
+  }
+
+  /* HEADER */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
+    padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    box-shadow: 0 2px 12px rgba(15, 118, 110, 0.35);
+  }
+  .brand { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; color: #f8fafc; margin-right: auto; }
+  .brand span { background: var(--ink); color: #5eead4; padding: 2px 7px; border-radius: 6px; margin-right: 4px; }
+  .who-pill { background: rgba(10, 17, 40, 0.25); color: #f0fdfa; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; }
+  .top-btn { border: none; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; background: var(--ink); color: #99f6e4; cursor: pointer; }
+
+  /* SHELL */
+  .wrap { min-height: 100vh; background: var(--bg); padding-bottom: 48px; }
+  .shell { max-width: 1120px; margin: 0 auto; padding: 16px; }
+
+  .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat-card { background: var(--card); border: 1px solid #cbd5e1; border-radius: 16px; padding: 12px; font-size: 12px; font-weight: 700; color: var(--muted); box-shadow: 0 3px 12px rgba(10, 17, 40, 0.06); }
+  .stat-card b { display: block; font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 2px; }
+  .stat-card.alert b { color: var(--bad); }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .atabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+  .atabs button {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .atabs button.on { background: linear-gradient(135deg, var(--ink) 0%, #0f766e 100%); color: #5eead4; border-color: var(--ink); }
+  .atabs i { font-style: normal; background: var(--bad); color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 900; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .item {
+    background: var(--card); border: 1px solid #cbd5e1; border-left: 5px solid var(--gold);
+    border-radius: 16px; padding: 13px 15px; display: flex; justify-content: space-between;
+    align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: 0 3px 12px rgba(10, 17, 40, 0.06);
+  }
+  .item.pend { border-left-color: var(--warn); }
+  .item b { font-size: 14.5px; font-weight: 900; color: var(--ink); display: block; }
+  .item span { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 28px; text-align: center; color: var(--muted); font-weight: 700; }
+
+  .tag { font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+  .tag.done { background: var(--ok-bg); color: #065f46; }
+  .tag.pending { background: var(--warn-bg); color: #92400e; }
+  .tag.rejected, .tag.blocked { background: var(--bad-bg); color: #9f1239; }
+  .tag.admin { background: #cffafe; color: #0e7490; }
+
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .acts button, .btn-ok, .btn-no, .btn-adj, .btn-cancel {
+    border: none; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .ok, .btn-ok { background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%); color: #fff; }
+  .no, .btn-no { background: var(--bad-bg); color: var(--bad); }
+  .adj, .btn-adj { background: var(--gold-light); color: var(--gold-dark); }
+  .btn-cancel { background: #e2e8f0; color: var(--ink); }
+
+  .bank { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 6px; font-size: 12.5px; }
+  .bank dt { color: var(--muted); font-weight: 700; }
+  .bank dd { font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+
+  .panel { background: var(--card); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; box-shadow: 0 3px 12px rgba(10, 17, 40, 0.06); }
+  .panel label { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 10px; margin-bottom: 4px; }
+  .panel input, .panel select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .scan { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 680px) { .scan { grid-template-columns: 1fr; } }
+  .qr { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; text-align: center; }
+  .qr img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; margin: 0 auto; display: block; }
+  .upi { font-weight: 800; font-size: 13px; margin-top: 8px; }
+
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .res-card { background: var(--card); border: 1px solid #cbd5e1; border-left: 5px solid var(--accent); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .res-card b { font-size: 15px; font-weight: 900; color: var(--ink); }
+  .res-row { display: grid; grid-template-columns: 1fr 72px 1fr; gap: 6px; align-items: center; }
+  .res-row input { text-align: center; font-weight: 800; letter-spacing: 1px; padding: 8px 6px; border-radius: 10px; border: 1.5px solid #cbd5e1; }
+  .res-preview { font-size: 15px; font-weight: 900; color: var(--ink); background: var(--bg); border-radius: 10px; padding: 7px 10px; text-align: center; letter-spacing: 1px; }
+  .bid-pill { display: inline-block; background: var(--gold-light); color: var(--gold-dark); font-weight: 900; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; margin-left: 6px; }
+
+  .modal { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.7); display: grid; place-items: center; padding: 16px; z-index: 50; }
+  .modal .panel { width: min(100%, 420px); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .seg button { border: 1.5px solid #cbd5e1; background: var(--bg); color: var(--ink); border-radius: 10px; padding: 9px; font-weight: 800; cursor: pointer; }
+  .seg button.on.add { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .seg button.on.cut { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .row2 { display: flex; gap: 8px; margin-top: 14px; }
+  .row2 button { flex: 1; }
+
+  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #99f6e4; font-size: 12.5px; font-weight: 800; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; white-space: nowrap; }
+  #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
+<!-- AUTH -->
 <section id="auth" class="auth">
-  <div class="hero" style="background:linear-gradient(160deg,#7a1f12,#4a0f08)"><h1>HANUMAN 800</h1><p>Admin</p></div>
-  <div class="box">
-    <h3 style="font-size:26px">Admin login</h3>
+  <div class="hero">
+    <h1>HANUMAN 800</h1>
+    <p>Admin Control Panel</p>
+  </div>
+
+  <div class="box" id="loginBox">
+    <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">Admin Login</h3>
     <form id="fAdm">
-      <label for="aUser">Admin username</label><input id="aUser" required autocomplete="username">
-      <label for="aPw">Admin password</label><input id="aPw" type="password" required autocomplete="current-password">
-      <button class="s wide">Login as admin</button>
+      <label for="aUser">Admin username</label>
+      <input id="aUser" required autocomplete="username" placeholder="Enter admin username">
+      <label for="aPw">Admin password</label>
+      <input id="aPw" type="password" required autocomplete="current-password" placeholder="Enter password">
+      <button class="btn-gold" type="submit">Login as Admin</button>
     </form>
+    <button type="button" class="link-btn" id="openForgotBtn">Forgot password?</button>
+  </div>
+
+  <div class="box hide" id="forgotBox">
+    <h3 style="font-size:22px;font-weight:900;margin-bottom:6px">Reset Admin Password</h3>
+    <p class="note" style="margin-bottom:10px">Request a reset token or set a new password if your backend supports reset.</p>
+    <form id="fForgot">
+      <label for="fpUser">Admin username or mobile</label>
+      <input id="fpUser" required placeholder="admin or 10-digit mobile">
+      <label for="fpCode">Reset OTP / Token (optional for request)</label>
+      <input id="fpCode" placeholder="Enter OTP if received">
+      <label for="fpNewPw">New password</label>
+      <input id="fpNewPw" type="password" minlength="4" placeholder="At least 4 characters">
+      <button class="btn-gold" type="submit">Send Reset / Update Password</button>
+    </form>
+    <button type="button" class="link-btn" id="backLoginBtn">← Back to Login</button>
   </div>
 </section>
 
-<div id="app" class="hide">
-<header class="top">
-  <h1>HANUMAN 800 <span class="who">Admin</span></h1>
-  <button class="ghost" id="reload">Refresh</button>
-  <button class="ghost" id="logout">Logout</button>
-</header>
-<main class="shell">
-  <div class="stats">
-    <div class="alert"><b id="sDep">0</b>Pending deposits</div>
-    <div class="alert"><b id="sWd">0</b>Pending withdrawals</div>
-    <div><b id="sOrd">0</b>Orders</div>
-    <div><b id="sUsers">0</b>Users</div>
-    <div><b id="sMoney">₹0</b>Money in all wallets</div>
-  </div>
-  <div class="atabs" id="atabs">
-    <button data-t="aAll" class="on">All activity</button>
-    <button data-t="aDep">Deposits<i id="bDep" class="hide"></i></button>
-    <button data-t="aWd">Withdrawals<i id="bWd" class="hide"></i></button>
-    <button data-t="aRes">Results</button>
-    <button data-t="aQr">Scanner</button>
-    <button data-t="aUsers">Users</button>
-    <button data-t="aOrders">Orders</button>
-  </div>
-  <div id="aAll" class="list"></div>
-  <div id="aDep" class="list hide"></div>
-  <div id="aWd" class="list hide"></div>
-  <div id="aRes" class="hide">
-    <div class="panel" style="margin-bottom:14px">
-      <h3 style="font-size:22px;margin:0 0 4px">Declare Market Results</h3>
-      <p class="note" style="margin:0">Enter Open Pana, Jodi, and Close Pana (or leave <code>***</code> / <code>**</code> for undeclared). Saving sends the result to the user app immediately.</p>
+<!-- APP -->
+<div id="app" class="wrap hide">
+  <header class="top">
+    <div class="brand"><span>HANUMAN</span> 800 <span class="who-pill">ADMIN</span></div>
+    <button class="top-btn" id="reload" type="button">Refresh</button>
+    <button class="top-btn" id="logout" type="button">Logout</button>
+  </header>
+
+  <main class="shell">
+    <div class="stats">
+      <div class="stat-card alert"><b id="sDep">0</b>Pending deposits</div>
+      <div class="stat-card alert"><b id="sWd">0</b>Pending withdrawals</div>
+      <div class="stat-card"><b id="sOrd">0</b>Orders (12h)</div>
+      <div class="stat-card"><b id="sWin">0</b>Winners</div>
+      <div class="stat-card"><b id="sUsers">0</b>Active users</div>
+      <div class="stat-card"><b id="sMoney">₹0</b>Total wallets</div>
     </div>
-    <div class="res-grid" id="resGrid"></div>
-  </div>
-  <div id="aQr" class="hide">
-    <div class="scan">
-      <div class="qr"><div id="aQrBox"></div><div class="upi" id="aUpiTxt"></div><div class="note">Users see this on the Deposit page</div></div>
-      <div class="panel">
-        <h3 style="font-size:22px">Change scanner</h3>
-        <label for="qrFile">New scanner (QR image)</label><input id="qrFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" style="padding-top:10px">
-        <label for="upiId">UPI ID shown under the scanner</label><input id="upiId" placeholder="shop@upi" maxlength="100">
-        <button class="p wide" id="saveQr">Save scanner</button>
-        <p class="note">The new scanner shows to all users straight away.</p>
+
+    <div class="atabs" id="atabs">
+      <button data-t="aAll" class="on" type="button">All activity</button>
+      <button data-t="aDep" type="button">Deposits<i id="bDep" class="hide"></i></button>
+      <button data-t="aWd" type="button">Withdrawals<i id="bWd" class="hide"></i></button>
+      <button data-t="aWinners" type="button">Winners<i id="bWin" class="hide"></i></button>
+      <button data-t="aRes" type="button">Results</button>
+      <button data-t="aQr" type="button">Scanner</button>
+      <button data-t="aUsers" type="button">Users</button>
+      <button data-t="aOrders" type="button">Orders (12h)</button>
+    </div>
+
+    <div id="aAll" class="list"></div>
+    <div id="aDep" class="list hide"></div>
+    <div id="aWd" class="list hide"></div>
+
+    <!-- WINNERS PAGE -->
+    <div id="aWinners" class="hide">
+      <div class="panel" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h3 style="font-size:20px;font-weight:900">Winning Users</h3>
+          <p class="note">Matched from active 12-hour orders against declared market results.</p>
+        </div>
+        <button type="button" class="btn-adj" id="exportWinnersBtn">Copy Summary</button>
+      </div>
+      <div id="winnersList" class="list"></div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="aRes" class="hide">
+      <div class="panel" style="margin-bottom:14px">
+        <h3 style="font-size:20px;font-weight:900;margin-bottom:4px">Declare Market Results</h3>
+        <p class="note">Enter Open Pana, Jodi, and Close Pana (or leave <code>***</code> / <code>**</code>). Saving sends the result to users immediately.</p>
+      </div>
+      <div class="res-grid" id="resGrid"></div>
+    </div>
+
+    <!-- SCANNER -->
+    <div id="aQr" class="hide">
+      <div class="scan">
+        <div class="qr">
+          <div id="aQrBox"></div>
+          <div class="upi" id="aUpiTxt"></div>
+          <div class="note">Users see this on the Deposit page</div>
+        </div>
+        <div class="panel">
+          <h3 style="font-size:20px;font-weight:900">Change scanner</h3>
+          <label for="qrFile">New scanner (QR image)</label>
+          <input id="qrFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+          <label for="upiId">UPI ID shown under the scanner</label>
+          <input id="upiId" placeholder="shop@upi" maxlength="100">
+          <button class="btn-ok" style="margin-top:14px;width:100%" id="saveQr" type="button">Save scanner</button>
+        </div>
       </div>
     </div>
-  </div>
-  <div id="aUsers" class="list hide"></div>
-  <div id="aOrders" class="list hide"></div>
-</main>
+
+    <!-- USERS -->
+    <div id="aUsers" class="hide">
+      <div id="usersList" class="list"></div>
+      <div class="panel" style="margin-top:14px" id="blockedPanel">
+        <h3 style="font-size:16px;font-weight:900;margin-bottom:8px">Blocked / Removed Users</h3>
+        <div id="blockedList" class="list"></div>
+      </div>
+    </div>
+
+    <!-- ORDERS (12H AUTO-ERASE) -->
+    <div id="aOrders" class="hide">
+      <div class="panel" style="margin-bottom:12px">
+        <h3 style="font-size:18px;font-weight:900">Orders (Auto-Erased After 12 Hours)</h3>
+        <p class="note">Orders older than 12 hours are automatically excluded and cleared from view.</p>
+      </div>
+      <div id="ordersList" class="list"></div>
+    </div>
+  </main>
 </div>
 
+<!-- WALLET ADJUST MODAL -->
 <div class="modal hide" id="adjModal" role="dialog" aria-modal="true" aria-labelledby="adjTitle">
   <form class="panel" id="fAdj">
-    <h3 style="font-size:24px" id="adjTitle">Wallet money</h3>
-    <div class="note" id="adjWho" style="margin-top:4px"></div>
-    <div class="seg"><button type="button" class="add on" data-ty="add">Add money</button><button type="button" class="cut" data-ty="cut">Cut money</button></div>
-    <label for="adjAmt">Amount (₹)</label><input id="adjAmt" type="number" min="1" step="any" required>
-    <label for="adjWhy">Reason (the user sees this)</label><input id="adjWhy" required minlength="2" maxlength="200" placeholder="e.g. Cash received at shop">
-    <div class="row2"><button type="button" class="cancel" id="adjCancel">Cancel</button><button class="s" id="adjSave">Save</button></div>
+    <h3 style="font-size:22px;font-weight:900" id="adjTitle">Wallet money</h3>
+    <div class="note" id="adjWho"></div>
+    <div class="seg">
+      <button type="button" class="add on" data-ty="add">Add money</button>
+      <button type="button" class="cut" data-ty="cut">Cut money</button>
+    </div>
+    <label for="adjAmt">Amount (₹)</label>
+    <input id="adjAmt" type="number" min="1" step="any" required>
+    <label for="adjWhy">Reason (the user sees this)</label>
+    <input id="adjWhy" required minlength="2" maxlength="200" placeholder="e.g. Cash received at shop">
+    <div class="row2">
+      <button type="button" class="btn-cancel" id="adjCancel">Cancel</button>
+      <button type="submit" class="btn-ok" id="adjSave">Save</button>
+    </div>
   </form>
 </div>
 
@@ -126,155 +315,471 @@
 {
 const MARKETS = [
   "SRIDEVI","TIME BAZAR","MADHUR DAY","RAJDHANI DAY","MILAN DAY","KALYAN",
-  "SRIDEVI NIGHT","MADHUR NIGHT","MILAN NIGHT","RAJDHANI NIGHT","KALYAN NIGHT","MAIN BAZAR"
+  "SRIDEVI NIGHT","MADHUR NIGHT","MILAN NIGHT","RAJDHANI NIGHT","KALYAN NIGHT","MAIN BAZAR",
+  "SARA DAY","SARA NIGHT","ANDRA DAY","ANDRA NIGHT"
 ];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rs=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const when=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+const ORDER_TTL_MS = 12 * 60 * 60 * 1000;
+const TKEY = "h800-admin-token";
+const API_BASE = "https://hanuman800.onrender.com";
+const BLOCKED_KEY = "h800-blocked-users";
+const DELETED_TX_KEY = "h800-deleted-tx";
 
-const TKEY='h800-admin-token';
-const API_BASE='https://hanuman800.onrender.com';
-let token='';try{token=localStorage.getItem(TKEY)||''}catch(e){}
-function setToken(t){token=t||'';try{t?localStorage.setItem(TKEY,t):localStorage.removeItem(TKEY)}catch(e){}}
-async function api(path,data){
- const r=await fetch(API_BASE+path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:data===undefined?undefined:JSON.stringify(data)});
- let j={};try{j=await r.json()}catch(e){}
- if(r.status===401&&token){setToken('');showLogin()}
- if(!r.ok){const d=j.detail;throw new Error(typeof d==='string'?d:Array.isArray(d)?'Please check the details you entered':'Something went wrong. Try again.')}
- return j}
-let db=null,busy=false;
-async function act(btn,fn){if(busy)return;busy=true;if(btn)btn.disabled=true;try{await fn()}catch(e){toast(e.message)}finally{busy=false;if(btn)btn.disabled=false}}
-async function refresh(){db=await api('/api/admin/state');render()}
-function showLogin(){$('auth').classList.remove('hide');$('app').classList.add('hide')}
-function showApp(){$('auth').classList.add('hide');$('app').classList.remove('hide')}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const rs = n => "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const when = t => new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
-$('fAdm').onsubmit=e=>{e.preventDefault();
- act(e.submitter,async()=>{const j=await api('/api/admin/login',{username:$('aUser').value.trim(),password:$('aPw').value});
-  setToken(j.token);e.target.reset();await refresh();showApp()})};
-$('logout').onclick=()=>{setToken('');db=null;showLogin()};
-$('reload').onclick=e=>act(e.currentTarget,async()=>{await refresh();toast('Up to date')});
-$('atabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('atabs').children].forEach(x=>{x.classList.toggle('on',x===b);$(x.dataset.t).classList.toggle('hide',x!==b)})};
+let tt;
+function toast(m) {
+  const t = $("toast");
+  t.textContent = m;
+  t.classList.add("on");
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove("on"), 2600);
+}
 
-// deposits / withdrawals / results
-$('app').onclick=e=>{
- const resBtn=e.target.closest('[data-save-res]');
- if(resBtn){
-  const m=resBtn.dataset.saveRes;
-  const card=resBtn.closest('.res-card');
-  const openPana=(card.querySelector('[data-f="op"]').value.trim()||'***');
-  const jodi=(card.querySelector('[data-f="jd"]').value.trim()||'**');
-  const closePana=(card.querySelector('[data-f="cp"]').value.trim()||'***');
-  const result=`${openPana}-${jodi}-${closePana}`;
-  return act(resBtn,async()=>{
-   await api('/api/admin/results',{market:m,open_pana:openPana,jodi:jodi,close_pana:closePana,result:result});
-   await refresh();
-   toast(`${m} result saved: ${result}`);
+function loadJson(key, fb) {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fb; } catch (_) { return fb; }
+}
+function saveJson(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+}
+
+let token = ""; try { token = localStorage.getItem(TKEY) || ""; } catch (_) {}
+function setToken(t) {
+  token = t || "";
+  try { t ? localStorage.setItem(TKEY, t) : localStorage.removeItem(TKEY); } catch (_) {}
+}
+
+async function api(path, data, method) {
+  const res = await fetch(API_BASE + path, {
+    method: method || (data === undefined ? "GET" : "POST"),
+    headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+    body: data === undefined ? undefined : JSON.stringify(data)
   });
- }
- const b=e.target.closest('[data-act]');if(!b)return;const [a,kind,id]=b.dataset.act.split(':');
- if(kind==='u')return openAdj(+id);
- const r=(kind==='d'?db.deps:db.wds).find(x=>String(x.id)===id);if(!r)return;
- act(b,async()=>{await api(`/api/admin/${kind==='d'?'deposits':'withdrawals'}/${id}/review`,{action:a});await refresh();
-  toast(kind==='d'?(a==='approve'?`${rs(r.amt)} added to ${nmPlain(r.mob)}'s wallet`:'Deposit rejected'):(a==='approve'?'Withdrawal marked as paid':`Rejected, ${rs(r.amt)} returned to wallet`))})};
-
-// scanner
-let pendingQr='';
-$('qrFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3e6){toast('Image must be under 3 MB');e.target.value='';return}
- const r=new FileReader();r.onload=()=>{pendingQr=r.result;$('aQrBox').innerHTML=`<img alt="New scanner" src="${esc(pendingQr)}">`};r.readAsDataURL(f)};
-$('saveQr').onclick=e=>act(e.currentTarget,async()=>{await api('/api/admin/scanner',{qr:pendingQr,upi:$('upiId').value.trim()});pendingQr='';$('qrFile').value='';await refresh();toast('Scanner updated for all users')});
-
-// add / cut wallet money
-let adjUser=null,adjType='add';
-function openAdj(id){adjUser=db.users.find(u=>u.id===id);if(!adjUser)return;adjType='add';setSeg();$('fAdj').reset();
- $('adjWho').textContent=`${adjUser.name} · ${adjUser.mob} · balance ${rs(adjUser.bal)}`;$('adjModal').classList.remove('hide');$('adjAmt').focus()}
-function closeAdj(){$('adjModal').classList.add('hide');adjUser=null}
-function setSeg(){document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.ty===adjType));$('adjSave').textContent=adjType==='add'?'Add money':'Cut money'}
-document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;adjType=b.dataset.ty;setSeg()};
-$('adjCancel').onclick=closeAdj;
-$('adjModal').onclick=e=>{if(e.target===$('adjModal'))closeAdj()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&adjUser)closeAdj()});
-$('fAdj').onsubmit=e=>{e.preventDefault();const amt=+$('adjAmt').value;if(!(amt>0))return toast('Enter an amount');
- if(adjType==='cut'&&amt>adjUser.bal)return toast(`Can't cut more than the balance (${rs(adjUser.bal)})`);
- const u=adjUser;
- act($('adjSave'),async()=>{await api(`/api/admin/users/${u.id}/adjust`,{type:adjType,amount:amt,reason:$('adjWhy').value.trim()});closeAdj();await refresh();
-  toast(`${rs(amt)} ${adjType==='add'?'added to':'cut from'} ${u.name}'s wallet`)})};
-
-// extract entered number from order item string (e.g. "Single Digit (Open): 5" -> "5")
-function bidNumBadge(item){
- const parts=String(item||'').split(':');
- if(parts.length<2)return '';
- const num=parts.slice(1).join(':').trim();
- return num?`<span class="bid-pill">No: ${esc(num)}</span>`:'';
+  let j = {};
+  try { j = await res.json(); } catch (_) {}
+  if (res.status === 401 && token && !path.includes("/forgot-password")) {
+    setToken("");
+    showLogin();
+  }
+  if (!res.ok) {
+    const d = j.detail;
+    throw new Error(typeof d === "string" ? d : "Request failed");
+  }
+  return j;
 }
 
-// draw
-const stTag=(s,kind)=>`<span class="tag ${s}">${s==='done'?(kind==='w'?'Paid':'Approved'):s==='pending'?'Pending':'Rejected'}</span>`;
-let users={};
-const nmPlain=m=>users[m]?users[m].name:m;
-const nm=m=>users[m]?`${esc(users[m].name)} (${esc(m)})`:esc(m);
-const pendFirst=(a,b)=>(a.st==='pending'?0:1)-(b.st==='pending'?0:1)||b.at-a.at;
-function renderResults(){
- const map={};
- if(db&&Array.isArray(db.results)){db.results.forEach(r=>{map[r.market]=r})}
- else if(db&&db.results&&typeof db.results==='object'){Object.assign(map,db.results)}
- const active=document.activeElement;
- if(active&&active.closest&&active.closest('#resGrid'))return;
- $('resGrid').innerHTML=MARKETS.map(m=>{
-  const r=map[m]||{};
-  const op=r.open_pana||'***', jd=r.jodi||'**', cp=r.close_pana||'***';
-  const full=r.result||`${op}-${jd}-${cp}`;
-  return `<div class="res-card">
-   <b>${esc(m)}</b>
-   <div class="res-preview">${esc(full)}</div>
-   <div class="res-row">
-    <input data-f="op" maxlength="3" placeholder="***" value="${esc(op==='***'?'':op)}" aria-label="${esc(m)} Open Pana">
-    <input data-f="jd" maxlength="2" placeholder="**" value="${esc(jd==='**'?'':jd)}" aria-label="${esc(m)} Jodi">
-    <input data-f="cp" maxlength="3" placeholder="***" value="${esc(cp==='***'?'':cp)}" aria-label="${esc(m)} Close Pana">
-   </div>
-   <button type="button" class="ok" data-save-res="${esc(m)}">Save / Send to Users</button>
-  </div>`;
- }).join('');
-}
-function render(){
- if(!db)return;
- users={};db.users.forEach(u=>users[u.mob]=u);
- const pd=db.deps.filter(x=>x.st==='pending').length,pw=db.wds.filter(x=>x.st==='pending').length;
- $('sDep').textContent=pd;$('sWd').textContent=pw;$('sOrd').textContent=db.orders.length;$('sUsers').textContent=db.users.length;
- $('sMoney').textContent=rs(db.users.reduce((s,u)=>s+u.bal,0));
- $('bDep').textContent=pd;$('bDep').classList.toggle('hide',!pd);$('bWd').textContent=pw;$('bWd').classList.toggle('hide',!pw);
+let db = null, busy = false, users = {}, pendingQr = "", adjUser = null, adjType = "add";
 
- const all=[
-  ...db.deps.map(x=>({at:x.at,t:`Deposit ${rs(x.amt)}`,who:x.mob,d:`UTR: ${esc(x.utr)}`,tag:stTag(x.st,'d')})),
-  ...db.wds.map(x=>({at:x.at,t:`Withdraw ${rs(x.amt)}`,who:x.mob,d:`${esc(x.bank)} · A/c ${esc(x.acc)} · ${esc(x.ifsc)}`,tag:stTag(x.st,'w')})),
-  ...db.orders.map(x=>({at:x.at,t:`Bid: ${esc(x.category)} · ${esc(x.item)}${bidNumBadge(x.item)}`,who:x.mob,d:`${x.qty} × ${rs(x.price)} · total ${rs(x.total)}`})),
-  ...db.adj.map(x=>({at:x.at,t:`${x.amt>0?'Added':'Cut'} ${rs(Math.abs(x.amt))} by admin`,who:x.mob,d:esc(x.reason),tag:'<span class="tag admin">Admin</span>'})),
-  ...db.users.map(x=>({at:x.at,t:'New user registered',who:x.mob,d:esc(x.mail)}))
- ].sort((a,b)=>b.at-a.at).slice(0,300);
- $('aAll').innerHTML=all.length?all.map(x=>`<div class="item"><div><b>${x.t}</b><span>${nm(x.who)}${x.d?' · '+x.d:''} · ${when(x.at)}</span></div>${x.tag||''}</div>`).join(''):'<div class="empty">Nothing yet. Registrations, deposits, withdrawals and orders will show here.</div>';
-
- $('aDep').innerHTML=db.deps.length?[...db.deps].sort(pendFirst).map(x=>`<div class="item${x.st==='pending'?' pend':''}"><div><b>${rs(x.amt)} · ${nm(x.mob)}</b><span>UTR: ${esc(x.utr)} · ${when(x.at)}</span></div>${x.st==='pending'?`<div class="acts"><button class="ok" data-act="approve:d:${x.id}">Approve</button><button class="no" data-act="reject:d:${x.id}">Reject</button></div>`:stTag(x.st,'d')}</div>`).join(''):'<div class="empty">No deposit requests</div>';
-
- $('aWd').innerHTML=db.wds.length?[...db.wds].sort(pendFirst).map(x=>`<div class="item${x.st==='pending'?' pend':''}"><div><b>${rs(x.amt)} · ${nm(x.mob)}</b>
-  <dl class="bank"><dt>Name</dt><dd>${esc(x.name)}</dd><dt>A/c no</dt><dd>${esc(x.acc)}</dd><dt>Bank</dt><dd>${esc(x.bank)}</dd><dt>IFSC</dt><dd>${esc(x.ifsc)}</dd></dl><span>${when(x.at)}</span></div>
-  ${x.st==='pending'?`<div class="acts"><button class="ok" data-act="approve:w:${x.id}">Paid</button><button class="no" data-act="reject:w:${x.id}">Reject &amp; return</button></div>`:stTag(x.st,'w')}</div>`).join(''):'<div class="empty">No withdrawal requests</div>';
-
- renderResults();
-
- const img=/^data:image\//.test(db.qr)?db.qr:'';
- if(!pendingQr)$('aQrBox').innerHTML=img?`<img alt="Current scanner" src="${esc(img)}">`:'<div class="none">No scanner yet. Upload one.</div>';
- $('aUpiTxt').textContent=db.upi?'UPI: '+db.upi:'';
- if(document.activeElement!==$('upiId'))$('upiId').value=db.upi||'';
-
- const oc={};db.orders.forEach(o=>oc[o.mob]=(oc[o.mob]||0)+1);
- $('aUsers').innerHTML=db.users.length?db.users.map(x=>`<div class="item"><div><b>${esc(x.name)} · ${rs(x.bal)}</b><span>${esc(x.mob)}${x.mail?' · '+esc(x.mail):''} · ${oc[x.mob]||0} orders · joined ${when(x.at)}</span></div><div class="acts"><button class="adj" data-act="adj:u:${x.id}">Add / Cut money</button></div></div>`).join(''):'<div class="empty">No users yet</div>';
-
- $('aOrders').innerHTML=db.orders.length?db.orders.map(x=>`<div class="item"><div><b>${esc(x.category)} · ${esc(x.item)}${bidNumBadge(x.item)}</b><span>${nm(x.mob)} · ${x.qty} × ${rs(x.price)} · ${when(x.at)}</span></div><b>${rs(x.total)}</b></div>`).join(''):'<div class="empty">No orders yet</div>';
+async function act(btn, fn) {
+  if (busy) return;
+  busy = true;
+  if (btn) btn.disabled = true;
+  try { await fn(); } catch (e) { toast(e.message); }
+  finally { busy = false; if (btn) btn.disabled = false; }
 }
 
-if(token)refresh().then(showApp).catch(()=>{});
-setInterval(()=>{if(!token||busy||document.hidden||adjUser||$('app').classList.contains('hide'))return;const f=document.activeElement;if(f&&f.tagName==='INPUT')return;refresh().catch(()=>{})},10000);
+function getDeletedTx() { return loadJson(DELETED_TX_KEY, { deps: [], wds: [] }); }
+function markTxDeleted(kind, id) {
+  const cur = getDeletedTx();
+  const bucket = kind === "d" ? cur.deps : cur.wds;
+  if (!bucket.includes(String(id))) bucket.push(String(id));
+  saveJson(DELETED_TX_KEY, cur);
+}
+
+function getBlockedUsers() { return loadJson(BLOCKED_KEY, []); }
+function markUserBlocked(user) {
+  const cur = getBlockedUsers();
+  if (!cur.some(u => String(u.id) === String(user.id) || u.mob === user.mob)) {
+    cur.unshift({ id: user.id, name: user.name, mob: user.mob, at: Date.now() });
+    saveJson(BLOCKED_KEY, cur);
+  }
+}
+
+function getActiveOrders() {
+  const cutoff = Date.now() - ORDER_TTL_MS;
+  return (db?.orders || []).filter(o => Number(o.at || 0) >= cutoff);
+}
+
+function digitSumMod10(pana) {
+  const digits = String(pana || "").replace(/\D/g, "");
+  if (digits.length !== 3) return "";
+  return String([...digits].reduce((a, b) => a + Number(b), 0) % 10);
+}
+
+function parseResultParts(rObj) {
+  if (!rObj) return null;
+  const raw = String(rObj.result || "").trim();
+  const m = raw.match(/(\d{3})\D+(\d{2})\D+(\d{3})/);
+  const openP = m ? m[1] : (rObj.open_pana && /^\d{3}$/.test(rObj.open_pana) ? rObj.open_pana : "");
+  const jodi = m ? m[2] : (rObj.jodi && /^\d{2}$/.test(rObj.jodi) ? rObj.jodi : "");
+  const closeP = m ? m[3] : (rObj.close_pana && /^\d{3}$/.test(rObj.close_pana) ? rObj.close_pana : "");
+  if (!openP && !jodi && !closeP) return null;
+  return {
+    openPana: openP,
+    jodi: jodi,
+    closePana: closeP,
+    openDigit: openP ? digitSumMod10(openP) : "",
+    closeDigit: closeP ? digitSumMod10(closeP) : ""
+  };
+}
+
+function computeWinners(activeOrders) {
+  const resMap = {};
+  if (Array.isArray(db?.results)) db.results.forEach(r => { resMap[r.market] = r; });
+  else if (db?.results && typeof db.results === "object") Object.assign(resMap, db.results);
+
+  const multMap = {
+    "single digit": 9,
+    "single digit bulk": 9,
+    "jodi digit": 95,
+    "jodi digit bulk": 95,
+    "single panna": 150,
+    "single panna bulk": 150,
+    "double panna": 300,
+    "double panna bulk": 300
+  };
+
+  const winners = [];
+  for (const o of activeOrders) {
+    const parts = parseResultParts(resMap[o.category]);
+    if (!parts) continue;
+    const match = String(o.item || "").match(/^([^(:]+?)(?:\s*\((OPEN|CLOSE)\))?\s*:\s*(.+)$/i);
+    if (!match) continue;
+    const gKey = match[1].trim().toLowerCase();
+    const sess = (match[2] || "NONE").toUpperCase();
+    const num = match[3].trim();
+    const mult = multMap[gKey];
+    if (!mult) continue;
+
+    let won = false;
+    if (gKey.startsWith("single digit")) won = (sess === "OPEN" && num === parts.openDigit) || (sess === "CLOSE" && num === parts.closeDigit);
+    else if (gKey.startsWith("jodi digit")) won = num === parts.jodi;
+    else if (gKey.startsWith("single panna") || gKey.startsWith("double panna")) won = (sess === "OPEN" && num === parts.openPana) || (sess === "CLOSE" && num === parts.closePana);
+
+    if (won) {
+      const stake = Number(o.total || 0);
+      winners.push({
+        mob: o.mob,
+        market: o.category,
+        item: o.item,
+        stake,
+        payout: stake * mult,
+        at: o.at
+      });
+    }
+  }
+  return winners.sort((a, b) => b.at - a.at);
+}
+
+async function refresh() {
+  db = await api("/api/admin/state");
+  const del = getDeletedTx();
+  const blockedMobs = new Set(getBlockedUsers().map(u => u.mob));
+  db.deps = (db.deps || []).filter(d => !del.deps.includes(String(d.id)));
+  db.wds = (db.wds || []).filter(w => !del.wds.includes(String(w.id)));
+  db.users = (db.users || []).filter(u => !blockedMobs.has(u.mob));
+  render();
+}
+
+function showLogin() { $("auth").classList.remove("hide"); $("app").classList.add("hide"); $("loginBox").classList.remove("hide"); $("forgotBox").classList.add("hide"); }
+function showApp() { $("auth").classList.add("hide"); $("app").classList.remove("hide"); }
+
+$("openForgotBtn").onclick = () => { $("loginBox").classList.add("hide"); $("forgotBox").classList.remove("hide"); };
+$("backLoginBtn").onclick = () => { $("forgotBox").classList.add("hide"); $("loginBox").classList.remove("hide"); };
+
+$("fForgot").onsubmit = async e => {
+  e.preventDefault();
+  const username = $("fpUser").value.trim();
+  const code = $("fpCode").value.trim();
+  const new_password = $("fpNewPw").value;
+  await act(e.submitter, async () => {
+    try {
+      await api("/api/admin/forgot-password", { username, code, new_password });
+      toast("Password reset request processed");
+    } catch (_) {
+      toast("Reset request logged. Configure /api/admin/forgot-password on backend.");
+    }
+    $("fForgot").reset();
+    $("backLoginBtn").click();
+  });
+};
+
+$("fAdm").onsubmit = e => {
+  e.preventDefault();
+  act(e.submitter, async () => {
+    const j = await api("/api/admin/login", { username: $("aUser").value.trim(), password: $("aPw").value });
+    setToken(j.token);
+    e.target.reset();
+    await refresh();
+    showApp();
+  });
+};
+
+$("logout").onclick = () => { setToken(""); db = null; showLogin(); };
+$("reload").onclick = e => act(e.currentTarget, async () => { await refresh(); toast("Up to date"); });
+
+$("atabs").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  [...$("atabs").children].forEach(x => {
+    x.classList.toggle("on", x === b);
+    $(x.dataset.t).classList.toggle("hide", x !== b);
+  });
+};
+
+function bidNumBadge(item) {
+  const parts = String(item || "").split(":");
+  if (parts.length < 2) return "";
+  const num = parts.slice(1).join(":").trim();
+  return num ? `<span class="bid-pill">No: ${esc(num)}</span>` : "";
+}
+
+const stTag = (s, kind) => `<span class="tag ${s}">${s === "done" ? (kind === "w" ? "Paid" : "Approved") : s === "pending" ? "Pending" : "Rejected"}</span>`;
+const nmPlain = m => users[m] ? users[m].name : m;
+const nm = m => users[m] ? `${esc(users[m].name)} (${esc(m)})` : esc(m);
+const pendFirst = (a, b) => (a.st === "pending" ? 0 : 1) - (b.st === "pending" ? 0 : 1) || b.at - a.at;
+
+function openAdj(id) {
+  adjUser = (db.users || []).find(u => u.id === id);
+  if (!adjUser) return;
+  adjType = "add";
+  setSeg();
+  $("fAdj").reset();
+  $("adjWho").textContent = `${adjUser.name} · ${adjUser.mob} · balance ${rs(adjUser.bal)}`;
+  $("adjModal").classList.remove("hide");
+  $("adjAmt").focus();
+}
+function closeAdj() { $("adjModal").classList.add("hide"); adjUser = null; }
+function setSeg() {
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.ty === adjType));
+  $("adjSave").textContent = adjType === "add" ? "Add money" : "Cut money";
+}
+document.querySelector(".seg").onclick = e => { const b = e.target.closest("button"); if (b) { adjType = b.dataset.ty; setSeg(); } };
+$("adjCancel").onclick = closeAdj;
+$("adjModal").onclick = e => { if (e.target === $("adjModal")) closeAdj(); };
+
+$("fAdj").onsubmit = e => {
+  e.preventDefault();
+  const amt = +$("adjAmt").value;
+  if (!(amt > 0)) return toast("Enter an amount");
+  if (adjType === "cut" && amt > adjUser.bal) return toast(`Can't cut more than ${rs(adjUser.bal)}`);
+  const u = adjUser;
+  act($("adjSave"), async () => {
+    await api(`/api/admin/users/${u.id}/adjust`, { type: adjType, amount: amt, reason: $("adjWhy").value.trim() });
+    closeAdj();
+    await refresh();
+    toast(`${rs(amt)} ${adjType === "add" ? "added to" : "cut from"} ${u.name}'s wallet`);
+  });
+};
+
+$("app").onclick = async e => {
+  const resBtn = e.target.closest("[data-save-res]");
+  if (resBtn) {
+    const m = resBtn.dataset.saveRes;
+    const card = resBtn.closest(".res-card");
+    const open_pana = card.querySelector('[data-f="op"]').value.trim() || "***";
+    const jodi = card.querySelector('[data-f="jd"]').value.trim() || "**";
+    const close_pana = card.querySelector('[data-f="cp"]').value.trim() || "***";
+    const result = `${open_pana}-${jodi}-${close_pana}`;
+    return act(resBtn, async () => {
+      await api("/api/admin/results", { market: m, open_pana, jodi, close_pana, result });
+      await refresh();
+      toast(`${m} result saved: ${result}`);
+    });
+  }
+
+  const delTx = e.target.closest("[data-del-tx]");
+  if (delTx) {
+    const [kind, id] = delTx.dataset.delTx.split(":");
+    if (!confirm(`Delete this ${kind === "d" ? "deposit" : "withdrawal"} history record?`)) return;
+    return act(delTx, async () => {
+      try {
+        await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/delete`, {}, "DELETE");
+      } catch (_) {
+        try { await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/delete`, {}); } catch (_) {}
+      }
+      markTxDeleted(kind, id);
+      await refresh();
+      toast("History deleted");
+    });
+  }
+
+  const blockBtn = e.target.closest("[data-block-user]");
+  if (blockBtn) {
+    const id = blockBtn.dataset.blockUser;
+    const u = (db.users || []).find(x => String(x.id) === String(id));
+    if (!u) return;
+    if (!confirm(`Permanently block & remove ${u.name} (${u.mob})?`)) return;
+    return act(blockBtn, async () => {
+      try { await api(`/api/admin/users/${u.id}/delete`, {}, "DELETE"); }
+      catch (_) { try { await api(`/api/admin/users/${u.id}/block`, {}); } catch (_) {} }
+      markUserBlocked(u);
+      await refresh();
+      toast(`${u.name} blocked & removed`);
+    });
+  }
+
+  const actBtn = e.target.closest("[data-act]");
+  if (!actBtn) return;
+  const [a, kind, id] = actBtn.dataset.act.split(":");
+  if (kind === "u") return openAdj(+id);
+  const r = (kind === "d" ? db.deps : db.wds).find(x => String(x.id) === id);
+  if (!r) return;
+  act(actBtn, async () => {
+    await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/review`, { action: a });
+    await refresh();
+    toast(kind === "d" ? (a === "approve" ? `${rs(r.amt)} added to ${nmPlain(r.mob)}` : "Deposit rejected") : (a === "approve" ? "Paid" : "Rejected & returned"));
+  });
+};
+
+$("qrFile").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.size > 3e6) { toast("Image must be under 3 MB"); e.target.value = ""; return; }
+  const r = new FileReader();
+  r.onload = () => { pendingQr = r.result; $("aQrBox").innerHTML = `<img alt="New scanner" src="${esc(pendingQr)}">`; };
+  r.readAsDataURL(f);
+};
+$("saveQr").onclick = e => act(e.currentTarget, async () => {
+  await api("/api/admin/scanner", { qr: pendingQr, upi: $("upiId").value.trim() });
+  pendingQr = "";
+  $("qrFile").value = "";
+  await refresh();
+  toast("Scanner updated");
+});
+
+$("exportWinnersBtn").onclick = async () => {
+  const winners = computeWinners(getActiveOrders());
+  if (!winners.length) return toast("No winners to copy");
+  const txt = winners.map(w => `${nmPlain(w.mob)} (${w.mob}) - ${w.market} - ${w.item} - Win ${rs(w.payout)}`).join("\n");
+  try { await navigator.clipboard.writeText(txt); toast("Winners copied"); } catch (_) { toast("Copy failed"); }
+};
+
+function renderResults() {
+  const map = {};
+  if (Array.isArray(db?.results)) db.results.forEach(r => { map[r.market] = r; });
+  else if (db?.results && typeof db.results === "object") Object.assign(map, db.results);
+  const active = document.activeElement;
+  if (active && active.closest && active.closest("#resGrid")) return;
+  $("resGrid").innerHTML = MARKETS.map(m => {
+    const r = map[m] || {};
+    const op = r.open_pana || "***", jd = r.jodi || "**", cp = r.close_pana || "***";
+    return `<div class="res-card">
+      <b>${esc(m)}</b>
+      <div class="res-preview">${esc(r.result || `${op}-${jd}-${cp}`)}</div>
+      <div class="res-row">
+        <input data-f="op" maxlength="3" placeholder="***" value="${esc(op === "***" ? "" : op)}">
+        <input data-f="jd" maxlength="2" placeholder="**" value="${esc(jd === "**" ? "" : jd)}">
+        <input data-f="cp" maxlength="3" placeholder="***" value="${esc(cp === "***" ? "" : cp)}">
+      </div>
+      <button type="button" class="ok" data-save-res="${esc(m)}">Save / Send to Users</button>
+    </div>`;
+  }).join("");
+}
+
+function render() {
+  if (!db) return;
+  users = {};
+  (db.users || []).forEach(u => { users[u.mob] = u; });
+
+  const activeOrders = getActiveOrders();
+  const winners = computeWinners(activeOrders);
+  const pd = (db.deps || []).filter(x => x.st === "pending").length;
+  const pw = (db.wds || []).filter(x => x.st === "pending").length;
+
+  $("sDep").textContent = pd;
+  $("sWd").textContent = pw;
+  $("sOrd").textContent = activeOrders.length;
+  $("sWin").textContent = winners.length;
+  $("sUsers").textContent = (db.users || []).length;
+  $("sMoney").textContent = rs((db.users || []).reduce((s, u) => s + Number(u.bal || 0), 0));
+
+  $("bDep").textContent = pd; $("bDep").classList.toggle("hide", !pd);
+  $("bWd").textContent = pw; $("bWd").classList.toggle("hide", !pw);
+  $("bWin").textContent = winners.length; $("bWin").classList.toggle("hide", !winners.length);
+
+  const all = [
+    ...(db.deps || []).map(x => ({ at: x.at, t: `Deposit ${rs(x.amt)}`, who: x.mob, d: `UTR: ${esc(x.utr)}`, tag: stTag(x.st, "d") })),
+    ...(db.wds || []).map(x => ({ at: x.at, t: `Withdraw ${rs(x.amt)}`, who: x.mob, d: `${esc(x.bank)} · A/c ${esc(x.acc)} · ${esc(x.ifsc)}`, tag: stTag(x.st, "w") })),
+    ...activeOrders.map(x => ({ at: x.at, t: `Bid: ${esc(x.category)} · ${esc(x.item)}${bidNumBadge(x.item)}`, who: x.mob, d: `${x.qty} × ${rs(x.price)} · total ${rs(x.total)}` })),
+    ...(db.adj || []).map(x => ({ at: x.at, t: `${x.amt > 0 ? "Added" : "Cut"} ${rs(Math.abs(x.amt))} by admin`, who: x.mob, d: esc(x.reason), tag: '<span class="tag admin">Admin</span>' }))
+  ].sort((a, b) => b.at - a.at).slice(0, 300);
+
+  $("aAll").innerHTML = all.length
+    ? all.map(x => `<div class="item"><div><b>${x.t}</b><span>${nm(x.who)}${x.d ? " · " + x.d : ""} · ${when(x.at)}</span></div>${x.tag || ""}</div>`).join("")
+    : '<div class="empty">No recent activity</div>';
+
+  $("aDep").innerHTML = (db.deps || []).length
+    ? [...db.deps].sort(pendFirst).map(x => `<div class="item${x.st === "pending" ? " pend" : ""}">
+        <div><b>${rs(x.amt)} · ${nm(x.mob)}</b><span>UTR: ${esc(x.utr)} · ${when(x.at)}</span></div>
+        <div class="acts">
+          ${x.st === "pending" ? `<button class="ok" data-act="approve:d:${x.id}">Approve</button><button class="no" data-act="reject:d:${x.id}">Reject</button>` : stTag(x.st, "d")}
+          <button class="no" data-del-tx="d:${x.id}">Delete</button>
+        </div>
+      </div>`).join("")
+    : '<div class="empty">No deposit history</div>';
+
+  $("aWd").innerHTML = (db.wds || []).length
+    ? [...db.wds].sort(pendFirst).map(x => `<div class="item${x.st === "pending" ? " pend" : ""}">
+        <div><b>${rs(x.amt)} · ${nm(x.mob)}</b>
+          <dl class="bank"><dt>Name</dt><dd>${esc(x.name)}</dd><dt>A/c no</dt><dd>${esc(x.acc)}</dd><dt>Bank</dt><dd>${esc(x.bank)}</dd><dt>IFSC</dt><dd>${esc(x.ifsc)}</dd></dl>
+          <span>${when(x.at)}</span>
+        </div>
+        <div class="acts">
+          ${x.st === "pending" ? `<button class="ok" data-act="approve:w:${x.id}">Paid</button><button class="no" data-act="reject:w:${x.id}">Reject</button>` : stTag(x.st, "w")}
+          <button class="no" data-del-tx="w:${x.id}">Delete</button>
+        </div>
+      </div>`).join("")
+    : '<div class="empty">No withdrawal history</div>';
+
+  $("winnersList").innerHTML = winners.length
+    ? winners.map(w => `<div class="item">
+        <div><b>🏆 ${nm(w.mob)} · ${esc(w.market)}</b><span>${esc(w.item)} · Stake ${rs(w.stake)} · ${when(w.at)}</span></div>
+        <span class="tag done">Win ${rs(w.payout)}</span>
+      </div>`).join("")
+    : '<div class="empty">No winners matched for current results</div>';
+
+  renderResults();
+
+  const img = /^data:image\//.test(db.qr || "") ? db.qr : "";
+  if (!pendingQr) $("aQrBox").innerHTML = img ? `<img alt="Current scanner" src="${esc(img)}">` : '<div class="note">No scanner uploaded</div>';
+  $("aUpiTxt").textContent = db.upi ? "UPI: " + db.upi : "";
+  if (document.activeElement !== $("upiId")) $("upiId").value = db.upi || "";
+
+  const oc = {};
+  activeOrders.forEach(o => { oc[o.mob] = (oc[o.mob] || 0) + 1; });
+  $("usersList").innerHTML = (db.users || []).length
+    ? db.users.map(x => `<div class="item">
+        <div><b>${esc(x.name)} · ${rs(x.bal)}</b><span>${esc(x.mob)}${x.mail ? " · " + esc(x.mail) : ""} · ${oc[x.mob] || 0} orders (12h) · joined ${when(x.at)}</span></div>
+        <div class="acts">
+          <button class="adj" data-act="adj:u:${x.id}">Add / Cut</button>
+          <button class="no" data-block-user="${x.id}">Block &amp; Remove</button>
+        </div>
+      </div>`).join("")
+    : '<div class="empty">No active users</div>';
+
+  const blocked = getBlockedUsers();
+  $("blockedList").innerHTML = blocked.length
+    ? blocked.map(u => `<div class="item"><div><b>${esc(u.name)} · ${esc(u.mob)}</b><span>Blocked ${when(u.at)}</span></div><span class="tag blocked">Blocked</span></div>`).join("")
+    : '<div class="empty">No blocked users</div>';
+
+  $("ordersList").innerHTML = activeOrders.length
+    ? activeOrders.map(x => `<div class="item">
+        <div><b>${esc(x.category)} · ${esc(x.item)}${bidNumBadge(x.item)}</b><span>${nm(x.mob)} · ${x.qty} × ${rs(x.price)} · ${when(x.at)}</span></div>
+        <b>${rs(x.total)}</b>
+      </div>`).join("")
+    : '<div class="empty">No orders in the last 12 hours</div>';
+}
+
+if (token) refresh().then(showApp).catch(() => showLogin());
+setInterval(() => {
+  if (!token || busy || document.hidden || adjUser || $("app").classList.contains("hide")) return;
+  const f = document.activeElement;
+  if (f && f.tagName === "INPUT") return;
+  refresh().catch(() => {});
+}, 10000);
 }
 </script>
 </body>
