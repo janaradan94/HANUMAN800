@@ -696,13 +696,15 @@ function fmt12(hhmm) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ampm}`;
 }
 function isNightMarket(m) {
-  return toMin(m.start) >= toMin("14:00") || /\bNIGHT\b|MAIN BAZAR/i.test(m.name);
+  return /\bNIGHT\b|MAIN BAZAR/i.test(m.name);
 }
 function getMainMarketsOrdered() {
   const byTime = (a, b) => (toMin(a.bidEnd1) - toMin(b.bidEnd1)) || (toMin(a.start) - toMin(b.start));
-  const dayMarkets = MARKETS.filter(m => !isNightMarket(m)).sort(byTime);
+  const dayAll = MARKETS.filter(m => !isNightMarket(m)).sort(byTime);
+  const kalyan = dayAll.filter(m => m.name === "KALYAN");
+  const dayBeforeKalyan = dayAll.filter(m => m.name !== "KALYAN");
   const nightMarkets = MARKETS.filter(m => isNightMarket(m)).sort(byTime);
-  return [...dayMarkets, ...nightMarkets];
+  return [...dayBeforeKalyan, ...kalyan, ...nightMarkets];
 }
 function isMarketDayActive(days) {
   const d = new Date().getDay();
