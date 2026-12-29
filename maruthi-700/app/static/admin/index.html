@@ -26,11 +26,12 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  body {
+  html, body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: var(--surface-dark);
     color: var(--ink);
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   .hide { display: none !important; }
@@ -40,11 +41,7 @@
     min-height: 100vh;
     padding: 28px 18px 40px;
     background: linear-gradient(160deg, var(--surface-dark) 0%, #0f172a 55%, #0f766e 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px;
   }
   .hero { text-align: center; color: #f8fafc; }
   .hero h1 { font-size: 30px; font-weight: 900; letter-spacing: 0.6px; }
@@ -60,91 +57,165 @@
     background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
     color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
   }
-  .link-btn {
-    margin-top: 8px; width: 100%; border: none; background: transparent;
-    color: var(--gold-dark); font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px;
-  }
+  .link-btn { margin-top: 8px; width: 100%; border: none; background: transparent; color: var(--gold-dark); font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px; }
 
   /* HEADER */
   .top {
     position: sticky; top: 0; z-index: 20;
     background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%);
-    padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     box-shadow: 0 2px 12px rgba(15, 118, 110, 0.35);
   }
-  .brand { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; color: #f8fafc; margin-right: auto; }
+  .brand { font-size: 18px; font-weight: 900; letter-spacing: 0.4px; color: #f8fafc; margin-right: auto; }
   .brand span { background: var(--ink); color: #5eead4; padding: 2px 7px; border-radius: 6px; margin-right: 4px; }
-  .who-pill { background: rgba(10, 17, 40, 0.25); color: #f0fdfa; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; }
-  .top-btn { border: none; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; background: var(--ink); color: #99f6e4; cursor: pointer; }
+  .who-pill { background: rgba(10, 17, 40, 0.25); color: #f0fdfa; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; }
+  .top-btn { border: none; border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; background: var(--ink); color: #99f6e4; cursor: pointer; }
 
   /* SHELL */
-  .wrap { min-height: 100vh; background: var(--bg); padding-bottom: 48px; }
-  .shell { max-width: 1120px; margin: 0 auto; padding: 16px; }
+  .wrap { width: 100%; min-height: 100vh; background: var(--bg); padding-bottom: 40px; overflow-x: hidden; }
+  .shell { width: 100%; max-width: 1160px; margin: 0 auto; padding: 12px; overflow-x: hidden; }
 
-  .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .stat-card { background: var(--card); border: 1px solid #cbd5e1; border-radius: 16px; padding: 12px; font-size: 12px; font-weight: 700; color: var(--muted); box-shadow: 0 3px 12px rgba(10, 17, 40, 0.06); }
-  .stat-card b { display: block; font-size: 22px; font-weight: 900; color: var(--ink); margin-bottom: 2px; }
+  .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .stat-card { background: var(--card); border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px; font-size: 11px; font-weight: 700; color: var(--muted); min-width: 0; }
+  .stat-card b { display: block; font-size: 20px; font-weight: 900; color: var(--ink); margin-bottom: 2px; }
   .stat-card.alert b { color: var(--bad); }
   @media (max-width: 900px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .atabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+  .atabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
   .atabs button {
     border: 1.5px solid #cbd5e1; background: #fff; color: var(--ink);
-    border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 800;
-    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
   }
   .atabs button.on { background: linear-gradient(135deg, var(--ink) 0%, #0f766e 100%); color: #5eead4; border-color: var(--ink); }
-  .atabs i { font-style: normal; background: var(--bad); color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 900; }
+  .atabs i { font-style: normal; background: var(--bad); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 10.5px; font-weight: 900; }
 
-  .list { display: flex; flex-direction: column; gap: 10px; }
+  .list { display: flex; flex-direction: column; gap: 8px; }
   .item {
-    background: var(--card); border: 1px solid #cbd5e1; border-left: 5px solid var(--gold);
-    border-radius: 16px; padding: 13px 15px; display: flex; justify-content: space-between;
-    align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: 0 3px 12px rgba(10, 17, 40, 0.06);
+    background: var(--card); border: 1px solid #cbd5e1; border-left: 4px solid var(--gold);
+    border-radius: 14px; padding: 11px 13px; display: flex; justify-content: space-between;
+    align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0;
   }
   .item.pend { border-left-color: var(--warn); }
-  .item b { font-size: 14.5px; font-weight: 900; color: var(--ink); display: block; }
-  .item span { font-size: 12px; font-weight: 600; color: var(--muted); }
-  .empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 28px; text-align: center; color: var(--muted); font-weight: 700; }
+  .item b { font-size: 13.5px; font-weight: 900; color: var(--ink); display: block; }
+  .item span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px; padding: 24px; text-align: center; color: var(--muted); font-weight: 700; }
 
-  .tag { font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+  .tag { font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
   .tag.done { background: var(--ok-bg); color: #065f46; }
   .tag.pending { background: var(--warn-bg); color: #92400e; }
   .tag.rejected, .tag.blocked { background: var(--bad-bg); color: #9f1239; }
   .tag.admin { background: #cffafe; color: #0e7490; }
 
-  .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .acts { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .acts button, .btn-ok, .btn-no, .btn-adj, .btn-cancel {
-    border: none; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    border: none; border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
   }
   .ok, .btn-ok { background: linear-gradient(135deg, #0f766e 0%, #10b981 55%, #06b6d4 100%); color: #fff; }
   .no, .btn-no { background: var(--bad-bg); color: var(--bad); }
   .adj, .btn-adj { background: var(--gold-light); color: var(--gold-dark); }
   .btn-cancel { background: #e2e8f0; color: var(--ink); }
 
-  .bank { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 6px; font-size: 12.5px; }
+  .bank { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin-top: 4px; font-size: 12px; }
   .bank dt { color: var(--muted); font-weight: 700; }
   .bank dd { font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
 
-  .panel { background: var(--card); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; box-shadow: 0 3px 12px rgba(10, 17, 40, 0.06); }
-  .panel label { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 10px; margin-bottom: 4px; }
-  .panel input, .panel select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; font-weight: 700; color: var(--ink); background: #fff; }
-  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .panel { background: var(--card); border: 1px solid #cbd5e1; border-radius: 14px; padding: 11px 14px; min-width: 0; }
+  .panel label { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-top: 8px; margin-bottom: 4px; }
+  .panel input, .panel select { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #fff; min-width: 0; }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-  .scan { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .scan { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 14px; align-items: start; }
   @media (max-width: 680px) { .scan { grid-template-columns: 1fr; } }
-  .qr { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; text-align: center; }
-  .qr img { width: 200px; height: 200px; object-fit: contain; border-radius: 12px; margin: 0 auto; display: block; }
-  .upi { font-weight: 800; font-size: 13px; margin-top: 8px; }
+  .qr { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; text-align: center; }
+  .qr img { width: 180px; height: 180px; object-fit: contain; border-radius: 10px; margin: 0 auto; display: block; }
+  .upi { font-weight: 800; font-size: 12.5px; margin-top: 8px; }
 
-  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .res-card { background: var(--card); border: 1px solid #cbd5e1; border-left: 5px solid var(--accent); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .res-card b { font-size: 15px; font-weight: 900; color: var(--ink); }
-  .res-row { display: grid; grid-template-columns: 1fr 72px 1fr; gap: 6px; align-items: center; }
-  .res-row input { text-align: center; font-weight: 800; letter-spacing: 1px; padding: 8px 6px; border-radius: 10px; border: 1.5px solid #cbd5e1; }
-  .res-preview { font-size: 15px; font-weight: 900; color: var(--ink); background: var(--bg); border-radius: 10px; padding: 7px 10px; text-align: center; letter-spacing: 1px; }
-  .bid-pill { display: inline-block; background: var(--gold-light); color: var(--gold-dark); font-weight: 900; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; margin-left: 6px; }
+  /* SEPARATED, COMPACT, NON-OVERLAPPING RESULT CARDS */
+  .res-head-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  @media (max-width: 1020px) { .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px)  { .res-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .res-card {
+    background: var(--card);
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .res-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .res-top b {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .res-badge {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--gold-dark);
+    background: var(--gold-light);
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .res-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+  }
+  .res-row input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: center;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--ink);
+  }
+  .res-save-btn {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .bid-pill { display: inline-block; background: var(--gold-light); color: var(--gold-dark); font-weight: 900; padding: 1px 7px; border-radius: 999px; font-size: 11px; margin-left: 6px; }
 
   .modal { position: fixed; inset: 0; background: rgba(7, 13, 31, 0.7); display: grid; place-items: center; padding: 16px; z-index: 50; }
   .modal .panel { width: min(100%, 420px); }
@@ -155,7 +226,7 @@
   .row2 { display: flex; gap: 8px; margin-top: 14px; }
   .row2 button { flex: 1; }
 
-  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #99f6e4; font-size: 12.5px; font-weight: 800; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; white-space: nowrap; }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #99f6e4; font-size: 12.5px; font-weight: 800; padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80; white-space: nowrap; }
   #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
@@ -182,11 +253,11 @@
 
   <div class="box hide" id="forgotBox">
     <h3 style="font-size:22px;font-weight:900;margin-bottom:6px">Reset Admin Password</h3>
-    <p class="note" style="margin-bottom:10px">Request a reset token or set a new password if your backend supports reset.</p>
+    <p class="note" style="margin-bottom:10px">Request a reset token or set a new password.</p>
     <form id="fForgot">
       <label for="fpUser">Admin username or mobile</label>
       <input id="fpUser" required placeholder="admin or 10-digit mobile">
-      <label for="fpCode">Reset OTP / Token (optional for request)</label>
+      <label for="fpCode">Reset OTP / Token (optional)</label>
       <input id="fpCode" placeholder="Enter OTP if received">
       <label for="fpNewPw">New password</label>
       <input id="fpNewPw" type="password" minlength="4" placeholder="At least 4 characters">
@@ -231,21 +302,24 @@
 
     <!-- WINNERS PAGE -->
     <div id="aWinners" class="hide">
-      <div class="panel" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div class="panel" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
-          <h3 style="font-size:20px;font-weight:900">Winning Users</h3>
-          <p class="note">Matched from active 12-hour orders against declared market results.</p>
+          <h3 style="font-size:18px;font-weight:900">Winning Users</h3>
+          <p class="note">Matched from active 12-hour orders against current 6:00 AM cycle results.</p>
         </div>
         <button type="button" class="btn-adj" id="exportWinnersBtn">Copy Summary</button>
       </div>
       <div id="winnersList" class="list"></div>
     </div>
 
-    <!-- RESULTS -->
+    <!-- COMPACT RESULTS SHEET -->
     <div id="aRes" class="hide">
-      <div class="panel" style="margin-bottom:14px">
-        <h3 style="font-size:20px;font-weight:900;margin-bottom:4px">Declare Market Results</h3>
-        <p class="note">Enter Open Pana, Jodi, and Close Pana (or leave <code>***</code> / <code>**</code>). Saving sends the result to users immediately.</p>
+      <div class="panel res-head-bar">
+        <div>
+          <h3 style="font-size:17px;font-weight:900">Results (Auto-Blank Daily 6:00 AM)</h3>
+          <div class="note" id="resCycleLabel">Cycle: — · Open | Jodi | Close</div>
+        </div>
+        <button type="button" class="btn-no" id="clearResNowBtn">Clear Sheet</button>
       </div>
       <div class="res-grid" id="resGrid"></div>
     </div>
@@ -259,12 +333,12 @@
           <div class="note">Users see this on the Deposit page</div>
         </div>
         <div class="panel">
-          <h3 style="font-size:20px;font-weight:900">Change scanner</h3>
+          <h3 style="font-size:18px;font-weight:900">Change scanner</h3>
           <label for="qrFile">New scanner (QR image)</label>
           <input id="qrFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
           <label for="upiId">UPI ID shown under the scanner</label>
           <input id="upiId" placeholder="shop@upi" maxlength="100">
-          <button class="btn-ok" style="margin-top:14px;width:100%" id="saveQr" type="button">Save scanner</button>
+          <button class="btn-ok" style="margin-top:12px;width:100%" id="saveQr" type="button">Save scanner</button>
         </div>
       </div>
     </div>
@@ -272,17 +346,17 @@
     <!-- USERS -->
     <div id="aUsers" class="hide">
       <div id="usersList" class="list"></div>
-      <div class="panel" style="margin-top:14px" id="blockedPanel">
-        <h3 style="font-size:16px;font-weight:900;margin-bottom:8px">Blocked / Removed Users</h3>
+      <div class="panel" style="margin-top:12px" id="blockedPanel">
+        <h3 style="font-size:15px;font-weight:900;margin-bottom:8px">Blocked / Removed Users</h3>
         <div id="blockedList" class="list"></div>
       </div>
     </div>
 
     <!-- ORDERS (12H AUTO-ERASE) -->
     <div id="aOrders" class="hide">
-      <div class="panel" style="margin-bottom:12px">
-        <h3 style="font-size:18px;font-weight:900">Orders (Auto-Erased After 12 Hours)</h3>
-        <p class="note">Orders older than 12 hours are automatically excluded and cleared from view.</p>
+      <div class="panel" style="margin-bottom:10px">
+        <h3 style="font-size:17px;font-weight:900">Orders (Auto-Erased After 12 Hours)</h3>
+        <p class="note">Orders older than 12 hours are automatically excluded.</p>
       </div>
       <div id="ordersList" class="list"></div>
     </div>
@@ -292,7 +366,7 @@
 <!-- WALLET ADJUST MODAL -->
 <div class="modal hide" id="adjModal" role="dialog" aria-modal="true" aria-labelledby="adjTitle">
   <form class="panel" id="fAdj">
-    <h3 style="font-size:22px;font-weight:900" id="adjTitle">Wallet money</h3>
+    <h3 style="font-size:20px;font-weight:900" id="adjTitle">Wallet money</h3>
     <div class="note" id="adjWho"></div>
     <div class="seg">
       <button type="button" class="add on" data-ty="add">Add money</button>
@@ -314,15 +388,16 @@
 <script>
 {
 const MARKETS = [
-  "SRIDEVI","TIME BAZAR","MADHUR DAY","RAJDHANI DAY","MILAN DAY","KALYAN",
-  "SRIDEVI NIGHT","MADHUR NIGHT","MILAN NIGHT","RAJDHANI NIGHT","KALYAN NIGHT","MAIN BAZAR",
-  "SARA DAY","SARA NIGHT","ANDRA DAY","ANDRA NIGHT"
+  "SRIDEVI","TIME BAZAR","MADHUR DAY","SARA DAY","ANDRA DAY","RAJDHANI DAY","MILAN DAY","KALYAN",
+  "SRIDEVI NIGHT","MADHUR NIGHT","SARA NIGHT","MILAN NIGHT","ANDRA NIGHT","RAJDHANI NIGHT","KALYAN NIGHT","MAIN BAZAR"
 ];
 const ORDER_TTL_MS = 12 * 60 * 60 * 1000;
 const TKEY = "h800-admin-token";
 const API_BASE = "https://hanuman800.onrender.com";
 const BLOCKED_KEY = "h800-blocked-users";
 const DELETED_TX_KEY = "h800-deleted-tx";
+const RES_CYCLE_KEY = "h800-res-cycle-6am";
+const RES_CYCLE_MAP_KEY = "h800-res-cycle-map";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -343,6 +418,26 @@ function loadJson(key, fb) {
 }
 function saveJson(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+}
+
+function getResultCycleKey(now = new Date()) {
+  const d = new Date(now);
+  if (d.getHours() < 6) d.setDate(d.getDate() - 1);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function syncDaily6amResults() {
+  const cycle = getResultCycleKey();
+  const prevCycle = localStorage.getItem(RES_CYCLE_KEY) || "";
+  if (prevCycle !== cycle) {
+    localStorage.setItem(RES_CYCLE_KEY, cycle);
+    saveJson(RES_CYCLE_MAP_KEY, {});
+  }
+  $("resCycleLabel").textContent = `Cycle: ${cycle} (resets 6:00 AM) · Open | Jodi | Close`;
+  return loadJson(RES_CYCLE_MAP_KEY, {});
 }
 
 let token = ""; try { token = localStorage.getItem(TKEY) || ""; } catch (_) {}
@@ -416,31 +511,26 @@ function parseResultParts(rObj) {
   const jodi = m ? m[2] : (rObj.jodi && /^\d{2}$/.test(rObj.jodi) ? rObj.jodi : "");
   const closeP = m ? m[3] : (rObj.close_pana && /^\d{3}$/.test(rObj.close_pana) ? rObj.close_pana : "");
   if (!openP && !jodi && !closeP) return null;
-  return {
-    openPana: openP,
-    jodi: jodi,
-    closePana: closeP,
-    openDigit: openP ? digitSumMod10(openP) : "",
-    closeDigit: closeP ? digitSumMod10(closeP) : ""
-  };
+  return { openPana: openP, jodi, closePana: closeP, openDigit: openP ? digitSumMod10(openP) : "", closeDigit: closeP ? digitSumMod10(closeP) : "" };
+}
+
+function getEffectiveResultsMap() {
+  const cycleMap = syncDaily6amResults();
+  const out = {};
+  if (Array.isArray(db?.results)) db.results.forEach(r => { out[r.market] = r; });
+  else if (db?.results && typeof db.results === "object") Object.assign(out, db.results);
+  for (const [mkt, val] of Object.entries(cycleMap)) out[mkt] = val;
+  return out;
 }
 
 function computeWinners(activeOrders) {
-  const resMap = {};
-  if (Array.isArray(db?.results)) db.results.forEach(r => { resMap[r.market] = r; });
-  else if (db?.results && typeof db.results === "object") Object.assign(resMap, db.results);
-
+  const resMap = getEffectiveResultsMap();
   const multMap = {
-    "single digit": 9,
-    "single digit bulk": 9,
-    "jodi digit": 95,
-    "jodi digit bulk": 95,
-    "single panna": 150,
-    "single panna bulk": 150,
-    "double panna": 300,
-    "double panna bulk": 300
+    "single digit": 9, "single digit bulk": 9,
+    "jodi digit": 95, "jodi digit bulk": 95,
+    "single panna": 150, "single panna bulk": 150,
+    "double panna": 300, "double panna bulk": 300
   };
-
   const winners = [];
   for (const o of activeOrders) {
     const parts = parseResultParts(resMap[o.category]);
@@ -460,14 +550,7 @@ function computeWinners(activeOrders) {
 
     if (won) {
       const stake = Number(o.total || 0);
-      winners.push({
-        mob: o.mob,
-        market: o.category,
-        item: o.item,
-        stake,
-        payout: stake * mult,
-        at: o.at
-      });
+      winners.push({ mob: o.mob, market: o.category, item: o.item, stake, payout: stake * mult, at: o.at });
     }
   }
   return winners.sort((a, b) => b.at - a.at);
@@ -475,6 +558,7 @@ function computeWinners(activeOrders) {
 
 async function refresh() {
   db = await api("/api/admin/state");
+  syncDaily6amResults();
   const del = getDeletedTx();
   const blockedMobs = new Set(getBlockedUsers().map(u => u.mob));
   db.deps = (db.deps || []).filter(d => !del.deps.includes(String(d.id)));
@@ -495,12 +579,8 @@ $("fForgot").onsubmit = async e => {
   const code = $("fpCode").value.trim();
   const new_password = $("fpNewPw").value;
   await act(e.submitter, async () => {
-    try {
-      await api("/api/admin/forgot-password", { username, code, new_password });
-      toast("Password reset request processed");
-    } catch (_) {
-      toast("Reset request logged. Configure /api/admin/forgot-password on backend.");
-    }
+    try { await api("/api/admin/forgot-password", { username, code, new_password }); toast("Password updated"); }
+    catch (_) { toast("Reset request logged"); }
     $("fForgot").reset();
     $("backLoginBtn").click();
   });
@@ -527,6 +607,14 @@ $("atabs").onclick = e => {
     x.classList.toggle("on", x === b);
     $(x.dataset.t).classList.toggle("hide", x !== b);
   });
+};
+
+$("clearResNowBtn").onclick = () => {
+  if (!confirm("Clear all market result inputs for today's cycle?")) return;
+  saveJson(RES_CYCLE_MAP_KEY, {});
+  document.querySelectorAll("#resGrid input").forEach(inp => { inp.value = ""; });
+  renderResults();
+  toast("Result sheet cleared");
 };
 
 function bidNumBadge(item) {
@@ -585,21 +673,21 @@ $("app").onclick = async e => {
     const result = `${open_pana}-${jodi}-${close_pana}`;
     return act(resBtn, async () => {
       await api("/api/admin/results", { market: m, open_pana, jodi, close_pana, result });
+      const cycleMap = syncDaily6amResults();
+      cycleMap[m] = { market: m, open_pana, jodi, close_pana, result };
+      saveJson(RES_CYCLE_MAP_KEY, cycleMap);
       await refresh();
-      toast(`${m} result saved: ${result}`);
+      toast(`${m}: ${result}`);
     });
   }
 
   const delTx = e.target.closest("[data-del-tx]");
   if (delTx) {
     const [kind, id] = delTx.dataset.delTx.split(":");
-    if (!confirm(`Delete this ${kind === "d" ? "deposit" : "withdrawal"} history record?`)) return;
+    if (!confirm(`Delete this ${kind === "d" ? "deposit" : "withdrawal"} history?`)) return;
     return act(delTx, async () => {
-      try {
-        await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/delete`, {}, "DELETE");
-      } catch (_) {
-        try { await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/delete`, {}); } catch (_) {}
-      }
+      try { await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/delete`, {}, "DELETE"); }
+      catch (_) { try { await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/delete`, {}); } catch (_) {} }
       markTxDeleted(kind, id);
       await refresh();
       toast("History deleted");
@@ -610,8 +698,7 @@ $("app").onclick = async e => {
   if (blockBtn) {
     const id = blockBtn.dataset.blockUser;
     const u = (db.users || []).find(x => String(x.id) === String(id));
-    if (!u) return;
-    if (!confirm(`Permanently block & remove ${u.name} (${u.mob})?`)) return;
+    if (!u || !confirm(`Permanently block & remove ${u.name} (${u.mob})?`)) return;
     return act(blockBtn, async () => {
       try { await api(`/api/admin/users/${u.id}/delete`, {}, "DELETE"); }
       catch (_) { try { await api(`/api/admin/users/${u.id}/block`, {}); } catch (_) {} }
@@ -630,7 +717,7 @@ $("app").onclick = async e => {
   act(actBtn, async () => {
     await api(`/api/admin/${kind === "d" ? "deposits" : "withdrawals"}/${id}/review`, { action: a });
     await refresh();
-    toast(kind === "d" ? (a === "approve" ? `${rs(r.amt)} added to ${nmPlain(r.mob)}` : "Deposit rejected") : (a === "approve" ? "Paid" : "Rejected & returned"));
+    toast(kind === "d" ? (a === "approve" ? `${rs(r.amt)} added` : "Rejected") : (a === "approve" ? "Paid" : "Rejected & returned"));
   });
 };
 
@@ -644,10 +731,7 @@ $("qrFile").onchange = e => {
 };
 $("saveQr").onclick = e => act(e.currentTarget, async () => {
   await api("/api/admin/scanner", { qr: pendingQr, upi: $("upiId").value.trim() });
-  pendingQr = "";
-  $("qrFile").value = "";
-  await refresh();
-  toast("Scanner updated");
+  pendingQr = ""; $("qrFile").value = ""; await refresh(); toast("Scanner updated");
 });
 
 $("exportWinnersBtn").onclick = async () => {
@@ -658,23 +742,24 @@ $("exportWinnersBtn").onclick = async () => {
 };
 
 function renderResults() {
-  const map = {};
-  if (Array.isArray(db?.results)) db.results.forEach(r => { map[r.market] = r; });
-  else if (db?.results && typeof db.results === "object") Object.assign(map, db.results);
+  const cycleMap = syncDaily6amResults();
   const active = document.activeElement;
   if (active && active.closest && active.closest("#resGrid")) return;
   $("resGrid").innerHTML = MARKETS.map(m => {
-    const r = map[m] || {};
-    const op = r.open_pana || "***", jd = r.jodi || "**", cp = r.close_pana || "***";
+    const r = cycleMap[m] || {};
+    const op = r.open_pana || "", jd = r.jodi || "", cp = r.close_pana || "";
+    const badge = (op || jd || cp) ? `${op || "***"}-${jd || "**"}-${cp || "***"}` : "Blank";
     return `<div class="res-card">
-      <b>${esc(m)}</b>
-      <div class="res-preview">${esc(r.result || `${op}-${jd}-${cp}`)}</div>
-      <div class="res-row">
-        <input data-f="op" maxlength="3" placeholder="***" value="${esc(op === "***" ? "" : op)}">
-        <input data-f="jd" maxlength="2" placeholder="**" value="${esc(jd === "**" ? "" : jd)}">
-        <input data-f="cp" maxlength="3" placeholder="***" value="${esc(cp === "***" ? "" : cp)}">
+      <div class="res-top">
+        <b title="${esc(m)}">${esc(m)}</b>
+        <span class="res-badge">${esc(badge)}</span>
       </div>
-      <button type="button" class="ok" data-save-res="${esc(m)}">Save / Send to Users</button>
+      <div class="res-row">
+        <input data-f="op" maxlength="3" inputmode="numeric" placeholder="Open" value="${esc(op)}">
+        <input data-f="jd" maxlength="2" inputmode="numeric" placeholder="JD" value="${esc(jd)}">
+        <input data-f="cp" maxlength="3" inputmode="numeric" placeholder="Cls" value="${esc(cp)}">
+      </div>
+      <button type="button" class="res-save-btn" data-save-res="${esc(m)}">Save</button>
     </div>`;
   }).join("");
 }
@@ -689,10 +774,8 @@ function render() {
   const pd = (db.deps || []).filter(x => x.st === "pending").length;
   const pw = (db.wds || []).filter(x => x.st === "pending").length;
 
-  $("sDep").textContent = pd;
-  $("sWd").textContent = pw;
-  $("sOrd").textContent = activeOrders.length;
-  $("sWin").textContent = winners.length;
+  $("sDep").textContent = pd; $("sWd").textContent = pw;
+  $("sOrd").textContent = activeOrders.length; $("sWin").textContent = winners.length;
   $("sUsers").textContent = (db.users || []).length;
   $("sMoney").textContent = rs((db.users || []).reduce((s, u) => s + Number(u.bal || 0), 0));
 
@@ -774,6 +857,16 @@ function render() {
 }
 
 if (token) refresh().then(showApp).catch(() => showLogin());
+setInterval(() => {
+  if (!db) return;
+  const prevCycle = localStorage.getItem(RES_CYCLE_KEY) || "";
+  const nowCycle = getResultCycleKey();
+  if (prevCycle && prevCycle !== nowCycle) {
+    syncDaily6amResults();
+    renderResults();
+    toast("6:00 AM reset: Result sheet cleared");
+  }
+}, 30000);
 setInterval(() => {
   if (!token || busy || document.hidden || adjUser || $("app").classList.contains("hide")) return;
   const f = document.activeElement;
